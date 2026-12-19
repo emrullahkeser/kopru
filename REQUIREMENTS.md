@@ -1,0 +1,126 @@
+# REQUIREMENTS — KÖPRÜ
+
+Bu dosyanın iki amacı var:
+1. Ürünün işlevsel ve işlevsel olmayan gereksinimlerini tek yerde toplamak.
+2. Proje GitHub'dan **başka bir bilgisayara** alındığında ortamı kurup ajan orkestrasyonunun kaldığı yerden devam etmesini sağlamak.
+
+---
+
+## A. Yeni makinede kurulum ve devam
+
+### A1. Ön koşullar
+| Araç | Sürüm | Neden |
+|---|---|---|
+| Git | 2.40+ | Repo |
+| Python | 3.12+ (3.13 ile test edildi) | Backend ve AI |
+| Node.js | 20 LTS+ | Next.js frontend |
+| Docker Desktop | güncel | Docker Compose; yoksa SQLite ve doğrudan çalıştırma |
+| Claude Code | güncel sürüm | Orkestratör ve persona ajanları |
+| Claude API erişimi | — | 1. LLM katmanı; yoksa zincir yerel model → önbellek → şablon |
+| NVIDIA GPU + güncel sürücü | ≥ 12 GB VRAM önerilir (demo dizüstü: RTX 5070 Ti Laptop, 32 GB RAM) | 2. LLM katmanı (yerel model) |
+| Ollama | ≥ 0.17.1, yalnızca 127.0.0.1 | Yerel model sunucusu; model dosyası (~9 GB) önceden indirilir |
+
+Hackathon öncesi yapılacakların işaretlenebilir listesi: [docs/10-hazirlik-ve-gecis-kontrolu.md](docs/10-hazirlik-ve-gecis-kontrolu.md).
+
+### A2. Adımlar (Windows PowerShell)
+```powershell
+git clone <REPO_URL> kopru
+```
+```powershell
+cd kopru
+```
+```powershell
+python -m venv .venv
+```
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+```powershell
+pip install -r requirements.txt
+```
+```powershell
+Copy-Item .env.example .env
+```
+Ardından `.env` dosyasını düzenle. Claude API için önerilen yol tarayıcıdan giriş yapmak: `ant auth login` (Anthropic CLI). Alternatif olarak `ANTHROPIC_API_KEY` değişkenini kendin doldurabilirsin. Anahtarı kimseyle, sohbet dahil, paylaşma.
+
+Yerel model (seçilen modelin adı `docs/10` A3.2 ölçümünden sonra `.env` içindeki `OLLAMA_MODEL`'e yazılır):
+```powershell
+ollama pull qwen3:14b
+```
+```powershell
+ollama pull gemma3:12b
+```
+
+Frontend iskeleti kurulduktan sonra:
+```powershell
+cd frontend; npm install
+```
+
+macOS / Linux için aynı adımlar geçerli; yalnızca etkinleştirme komutu `source .venv/bin/activate` ve kopyalama komutu `cp .env.example .env`.
+
+### A3. Orkestrasyona devam
+1. Proje klasöründe Claude Code'u aç. `CLAUDE.md` otomatik okunur.
+2. Orkestratöre şunu yaz:
+   - Planlama fazındaysan: **"Devir protokolünü uygula; plan belgelerini güncel tut."**
+   - Kodlamaya geçmek istiyorsan: **"Kodlamaya başla."** Orkestratör önce `docs/10` B bölümündeki denetimi çalıştırır, eksikleri raporlar ve onayını bekler.
+   - Kodlama sürüyorsa: **"Devir protokolünü uygula ve süren işe devam et."**
+3. Orkestratör önce `docs/PROGRESS.md` ve `docs/DECISIONS.md` dosyalarını okur, sonra işi `.claude/agents/` altındaki personalara dağıtır.
+
+### A4. Limitler dolmadan önce yapılacaklar
+- Orkestratörden `PROGRESS.md` dosyasını güncellemesini iste.
+- `git add -A` ve `git commit` yap, ardından `git push`.
+- `.env` dosyası commit'lenmez. Yeni makinede `.env.example` dosyasından yeniden oluşturulur.
+
+---
+
+## B. İşlevsel gereksinimler (MVP)
+Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M15 ile birebir eşleşiyor.
+
+| Kod | Gereksinim |
+|---|---|
+| FR-1 | Sistem beş rolü (öğretmen, rehber, veli, öğrenci, yönetici) ayırır. Her rol farklı sol menü ve ana sayfa görür (M1) |
+| FR-2 | Sentetik veri üreteci ve eğitim betiği tek komutla model ve model kartı üretir (M2) |
+| FR-3 | Öğretmen kendi sınıfının risk seviyelerini ve öğrenci başına ilk 3 açıklayıcı faktörü görür (M3) |
+| FR-4 | Öğretmen bir öğrenciyi rehbere yönlendirir; rehber vaka listesini görür (M4) |
+| FR-5 | Rehber, katalogdan seçilmiş 1-3 müdahale içeren bir plan taslağı üretir, düzenler ve onaylar (M5) |
+| FR-6 | Rehber, velinin seçtiği dilde veli mesajı taslağı üretir (doğrulanmış: kolay okunur Türkçe, Arapça; deneysel: diğer bütün diller); Türkçe dışındakiler Türkçe geri çeviriyle gelir. Onay olmadan mesaj veliye görünmez (M6) |
+| FR-7 | Veli kendi çocuğunun durumunu ve onaylı mesajları görür, hazır yanıtla cevap verir (M7) |
+| FR-8 | Öğrenci haftalık check-in gönderir (ruh hali, aidiyet, yardım tercihi, isteğe bağlı not); yeniden skorlamaya yansır (M8) |
+| FR-9 | Yönetici grup bazında duyarlılık, YPO, ABROCA ve müdahale hunisini görür; eşiği değiştirebilir (M9) |
+| FR-10 | Demo modunda LLM çağrılmadan şablon veya önbellekle çalışılır; etkin katman ekranda görünür (M10) |
+| FR-11 | Müdahale kataloğu okul dışı kaynakları içerir ve plan bunları önerebilir (M11) |
+| FR-12 | Öğrencinin yardım tercihi plana girdi olur (M12) |
+| FR-13 | Adalet paneli kaçırılanları ve check-in doldurmayan öğrencileri gösterir (M13) |
+| FR-14 | Kırmızı bayraklı check-in acil vaka açar; o vakada hiçbir LLM katmanı çalışmaz, veliye otomatik bir şey gitmez (M14) |
+| FR-15 | İnternet yokken plan ve mesaj taslağı yerel modelden üretilir (M15) |
+
+## C. İşlevsel olmayan gereksinimler
+| Kod | Gereksinim | Ölçüt |
+|---|---|---|
+| NFR-1 Responsive | Veli ve öğrenci 375 pikselde, rehber ve yönetici 1280 pikselde kusursuz | Playwright ekran görüntüsü kontrolü |
+| NFR-2 Erişilebilirlik | WCAG 2.1 AA | Kontrast, klavye ile gezinme, etiketler |
+| NFR-3 Performans | Panel yüklemesi 2 saniyenin altında; Claude ilk token 2 saniyenin altında, plan tamamı 10 saniyenin altında; Claude zaman aşımı 8 saniye; yerel model planı 20 saniyenin altında | Demo provasında ölçülür |
+| NFR-4 Gizlilik | Gerçek kişisel veri yok; LLM'e yalnızca takma adlı özet gider; erişimler loglanır | guvenlik-etik incelemesi |
+| NFR-5 Güvenlik | RBAC + `okul_id` izolasyonu, bcrypt, kısa ömürlü JWT, oran sınırlama, sırlar `.env` dosyasında | pytest RBAC testleri |
+| NFR-6 Etik | Veli ve öğrenciye skor gösterilmez; teşhis dili yasak; insan onayı zorunlu | Testler ve inceleme |
+| NFR-7 Dayanıklılık | LLM hatası veya internet kesintisi demoyu durdurmaz | Taklit (mock) testleri, Wi-Fi kapalı prova |
+| NFR-11 Ağ güvenliği | LAN'a yalnızca Next.js (3000) açık; FastAPI, PostgreSQL ve Ollama yalnızca 127.0.0.1 | Kapı taraması, guvenlik-etik incelemesi |
+| NFR-8 Taşınabilirlik | Tek komutla kurulum; Docker yoksa SQLite | Bu dosyanın A bölümü |
+| NFR-9 Tekrarlanabilirlik | Sentetik veri ve model sabit seed ile üretilir | Aynı seed ile aynı metrikler |
+| NFR-10 Web tabanlı | Kurulum gerektirmeyen tarayıcı uygulaması (masaüstü, tablet, telefon) | — |
+
+## D. Ortam değişkenleri
+Ayrıntılar ve açıklamalar `.env.example` dosyasında.
+
+| Değişken | Açıklama |
+|---|---|
+| `ANTHROPIC_API_KEY` | Opsiyonel; `ant auth login` kullanılıyorsa boş bırak |
+| `LLM_MODEL` | Varsayılan `claude-opus-5-5` |
+| `LLM_SAGLAYICI_SIRASI` | Zincir; varsayılan `claude,yerel,onbellek,sablon` |
+| `DEMO_MODE` | `true` olursa Claude ve yerel model atlanır |
+| `OLLAMA_URL`, `OLLAMA_MODEL`, `YEREL_LLM_TIMEOUT_SECONDS` | Yerel model; URL yalnızca 127.0.0.1 |
+| `DOGRULANMIS_DILLER`, `KAPALI_DILLER`, `ORNEK_VELI_DILLERI` | Dil düzeyleri; listede olmayan her dil deneysel (ADR-014) |
+| `API_IC_URL` | Next.js'in `/api` isteklerini yönlendirdiği iç FastAPI adresi |
+| `DATABASE_URL` | PostgreSQL veya `sqlite:///./kopru.db` |
+| `JWT_SECRET` | Rastgele uzun bir dize |
+| `CORS_ORIGINS` | Frontend adresleri |

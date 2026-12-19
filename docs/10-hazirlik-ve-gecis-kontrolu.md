@@ -1,0 +1,77 @@
+# 10 — Hackathon Öncesi Hazırlık ve Kodlamaya Geçiş Denetimi
+
+> **Bu belgenin amacı:** Planlamadan kodlamaya geçerken hiçbir şeyin unutulmaması.
+> - **A bölümü:** İnsanların hackathondan **önce** yapması gerekenler. Bunların bir kısmı hackathon ağında yapılamaz.
+> - **B bölümü:** Claude Code'un klasörü aldığında, kod yazmaya başlamadan **önce** çalıştıracağı denetim (`CLAUDE.md` 0. bölüm). Eksik bulursa kullanıcıyı uyarır ve onay bekler.
+
+## A. Hackathon öncesi (insan işi)
+
+### A1. Makine ve araçlar (demo dizüstü)
+| # | Madde | Neden | Durum |
+|---|---|---|---|
+| A1.1 | Python 3.12+ kurulu | Backend ve ML | [x] Bu makinede 3.13 var |
+| A1.2 | Node.js LTS kurulu | Frontend | [ ] Bu makinede yok |
+| A1.3 | Docker Desktop kurulu ve çalışıyor | Docker Compose | [ ] |
+| A1.4 | Git ve GitHub erişimi; repo oluşturuldu | Devir ve iş birliği | [ ] Klasör henüz git deposu değil |
+| A1.5 | NVIDIA sürücüsü güncel; `nvidia-smi` GPU'yu görüyor | Yerel model | [ ] |
+| A1.6 | Ollama ≥ 0.17.1 kurulu; `OLLAMA_HOST` **ayarlanmamış** (varsayılan 127.0.0.1) | Yerel model + güvenlik (`04` 10.2) | [ ] |
+| A1.7 | Aday modeller indirildi (Qwen3-14B ve Gemma 3 12B, 4-bit; her biri yaklaşık 8-9 GB) | Hackathon ağında inmeyebilir | **Ertelendi** (kullanıcı kararı, ADR-015; ihtiyaç olursa konuşulacak) |
+| A1.8 | Docker içinden `host.docker.internal:11434` erişimi denendi | Backend konteyneri Ollama'ya ulaşabiliyor mu? | [ ] Kullanıcı deneyecek; olmazsa backend doğrudan çalıştırılır |
+| A1.9 | BitLocker açık | Kayıp veya çalınma | [ ] |
+
+### A2. Hesaplar ve kararlar
+| # | Madde | Durum |
+|---|---|---|
+| A2.1 | Claude Console hesabı ve bütçe. Dizüstünde `ant auth login` ile giriş ya da harcama limitli ayrı bir API anahtarı; hackathon sonrasında iptal edilecek | [ ] |
+| A2.2 | Toplu işlerde `claude-haiku-5-5` kullanılacak mı? (ekip kararı) | [ ] |
+| A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
+| A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
+| A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
+| A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Dış uzman görüşü gerçek kullanımdan önce (kullanıcı kararı) | [ ] |
+
+### A3. Ölçümler (hackathondan önce yapılırsa saat kazandırır)
+| # | Madde | Durum |
+|---|---|---|
+| A3.1 | 10 vakalık değerlendirme setinin ilk sürümü (sentetik vakalar) | [ ] |
+| A3.2 | (A1.7'ye bağlı, ertelendi) İki yerel aday modelle bu sette Türkçe ve Arapça çıktı: şema uyumu, yasaklı kelime ihlali, insan puanı, yanıt süresi. Kazanan `OLLAMA_MODEL` olur | [ ] |
+| A3.3 | Aynı sette Claude çıktısı (karşılaştırma ve önbellek için) | [ ] |
+
+### A4. Ağ ve demo düzeni
+| # | Madde | Durum |
+|---|---|---|
+| A4.1 | Ekibin kendi hotspot'u (WPA2/WPA3, güçlü parola) | [ ] |
+| A4.2 | Windows Güvenlik Duvarı: yalnızca 3000 kapısı, yalnızca "Özel" profil | [ ] |
+| A4.3 | Telefon → hotspot → dizüstü bağlantısı ve QR kod denendi | [ ] |
+| A4.4 | Yedek demo videosu için ekran kaydı aracı | [ ] |
+
+## B. Kodlamaya geçiş denetimi (Claude Code çalıştırır)
+Kullanıcı "kodlamaya başla" dediğinde orkestratör aşağıdakileri sırayla yapar. **Kod yazmaya ancak kullanıcı raporu onayladıktan sonra başlar.**
+
+### B1. Belgeleri oku
+`00`-`10`, `DECISIONS.md`, `PROGRESS.md`, `REQUIREMENTS.md`, `.claude/agents/*.md`.
+
+### B2. Tutarlılık denetimi (her madde "tamam / eksik / çelişkili")
+1. `05` içindeki her M-numarasının `04`'te bir uç noktası, veri modeli alanı ve rol menüsü karşılığı var mı?
+2. `04` 6. bölümdeki her uç noktanın bir rolü ve bir M-numarası var mı?
+3. Veli ve öğrenci uç noktalarının yanıt şemalarında risk skoru alanı bulunmadığı açıkça belirtilmiş mi?
+4. Kesme listesi (`05` 4. bölüm), "kesilmez" maddeleri (kırmızı bayrak, insan onayı, yasaklı kelime denetimi) ile çelişiyor mu?
+5. `CLAUDE.md` 3. bölümdeki dosya sahipliği tablosu `04` 13. bölümdeki klasör yapısını eksiksiz kapsıyor mu? (Ör. `backend/app/services/guvenlik/` ve `backend/app/onbellek/` kime ait?)
+6. `.env.example` içindeki değişkenler `REQUIREMENTS.md` ile ve `04` 8. bölümle aynı mı?
+7. `requirements.txt` içindeki sabit sürümler kurulabiliyor mu? (`pip install --dry-run`)
+8. Kaynakçada atıf yapılıp tanımlanmamış veya tanımlanıp hiç kullanılmamış kaynak var mı?
+9. `DECISIONS.md` ile diğer belgeler arasında çelişki var mı (ör. dağıtım yöntemi, dil listesi)?
+
+### B3. Ortam denetimi (A bölümündeki makine maddeleri)
+`python --version`, `node --version`, `docker --version`, `git --version`, `nvidia-smi`, `ollama --version`, `ollama list`; Claude erişimi için `ant auth status` (çıktının tamamı okunur). Bu komutlar yalnızca okur; hiçbir şey kurmaz.
+
+### B4. Rapor ve onay
+Orkestratör kullanıcıya kısa bir rapor sunar:
+- **Engelleyiciler:** kod yazmaya başlamayı imkânsız kılan eksikler (ör. Node.js yok).
+- **Riskler:** başlanabilir ama saat kaybettirebilecek eksikler (ör. yerel model indirilmemiş).
+- **Çelişkiler:** belgeler arasında; her biri için önerilen düzeltme ve gerekiyorsa yeni bir ADR.
+
+Kullanıcı onaylayınca `PROGRESS.md` içinde faz "UYGULAMA" yapılır ve ilk iş paketi başlar.
+
+## C. Bu belge nasıl güncel tutulur
+- Planlama fazında her plan değişikliği ilgili belgeye **ve** gerekiyorsa `DECISIONS.md`'ye işlenir; `PROGRESS.md` "Son güncelleme" satırı yenilenir.
+- A bölümündeki kutular yapıldıkça işaretlenir.

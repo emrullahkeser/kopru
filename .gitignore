@@ -1,0 +1,27 @@
+# Sırlar
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+
+# Model çıktıları (yeniden üretilebilir)
+ai/artifacts/
+*.joblib
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Claude Code yerel ayarları
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
