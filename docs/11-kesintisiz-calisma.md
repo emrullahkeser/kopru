@@ -15,6 +15,8 @@ Hiçbir oturumun kesilmeyeceği garanti edilemez: bağlam dolar, kullanım limit
 6. **İlk mesaj olarak aşağıdaki "ilk kez" komutunu yapıştır.** Claude `docs/10` B denetimini çalıştırır, rapor verir ve onayını bekler. Onaylayınca P0 başlar.
 
 ## 3. Başlangıç komutları
+**Kısa yol:** Yalnızca `başla` (veya `devam`) yazmak yeterlidir. `CLAUDE.md` 0. bölüm bunu faza göre yorumlar: PLANLAMA fazında geçiş denetimi (rapor + onay bekleme), UYGULAMA fazında kaldığı yerden devam. Aşağıdaki uzun komutlar aynı işi daha açık söyler; bir şey ters giderse onları kullanın.
+
 **İlk kez kodlamaya geçerken:**
 ```text
 Kodlamaya başla. CLAUDE.md'deki devir protokolünü uygula: docs/10 B bölümündeki denetimi çalıştır, eksikleri ve riskleri bana raporla, onayımı bekle. docs/arsiv/ klasörünü kaynak alma.
