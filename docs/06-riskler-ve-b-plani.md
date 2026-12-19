@@ -70,7 +70,7 @@
 | Zorbalık doğrulama görüşmelerinin rehber kapasitesini aşması | Doğrulama görüşmeleri triyaj kapasitesine dahil (7.1); süreklileşmiş ve çok kaynaklı vakalar önce |
 | Okul güvenliği modülünün "gözetim" olarak algılanması | Tahmin modeli, gizli izleme ve etiket yok; öğrenciye yalnızca olağan rehberlik görüşmesi görünür; sunumda bilerek yapılmayanlar açıkça anlatılır (ADR-027) |
 | PISA analizinin beklenen ilişkiyi göstermemesi | Analiz planı önceden yazılır; sonuç ne çıkarsa o sunulur ve tasarımın etkilenen kısmı açıkça gözden geçirilir (ADR-028). Zayıf ilişki de bir bulgudur |
-| PISA dosyasının büyüklüğü (yaklaşık 2 GB) ve değişken adlarının yanlış seçilmesi | Yalnızca gereken sütunlar okunur; değişken adları kodlama kitabından doğrulanmadan analiz başlamaz (`10` A2.9); IDB Analyzer ile bir tablonun çapraz kontrolü |
+| PISA dosyasının büyüklüğü (yaklaşık 2 GB) ve değişken adlarının yanlış seçilmesi | Yalnızca gereken sütunlar okunur; değişken adları kodlama kitabından doğrulanmadan analiz başlamaz (`10` A2.9); R paketleriyle bağımsız çapraz kontrol ve OECD değerinin yeniden üretilmesi (ADR-029) |
 | PostgreSQL kurulum sorunu | SQLModel ile tek satırlık geçişle SQLite |
 | Arapça çıktının kalitesini doğrulayamamak | Rehber ekranında Türkçe geri çeviri; anadili konuşan biri bulunamazsa Arapça da "deneysel" etiketiyle gösterilir veya kesme listesine alınır |
 | LLM'in teşhis veya suçlayıcı dil üretmesi | Sistem istemi kuralları, otomatik yasaklı kelime denetimi ve zorunlu insan onayı |
