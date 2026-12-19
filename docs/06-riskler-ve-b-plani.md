@@ -35,14 +35,14 @@
 - **Sorumlu:** P3 (AI/ML).
 
 ### Risk 3 — Beş rol arayüzünün 24 saate sığmaması ve entegrasyon kayması
-- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Kapsam 4. ve 5. turlarda bilinçli olarak genişletildi (M16-M22; ADR-018 - ADR-025). Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
+- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Kapsam 4., 5. ve 6. turlarda bilinçli olarak genişletildi (M16-M24; ADR-018 - ADR-028). Kod dışı işlerin ve analizlerin hackathondan önce yapılması bu riski azaltır (`11` 6. bölüm). Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
 - **Etkisi:** Demo sabahı yarım kalmış ekranlar.
 - **Önlem:**
   - Menüler tek bir **rol-menü tablosundan** üretiliyor; ortak bileşen kütüphanesi (shadcn) kullanılıyor.
   - OpenAPI'den otomatik üretilen tipli istemci var; sözleşme kayması derleme hatası olarak görünüyor.
   - Saat 8 ve 16'da kontrol noktaları var.
   - Saat 16'dan sonra yeni özellik dondurulur.
-- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm, 16 adım). Kırmızı bayrak, insan onayı, yasaklı kelime denetimi, rol bazlı bilgi izolasyonu ve check-in verisinin veli mesajına girmemesi hiçbir koşulda kesilmez. Veli bağlantısı kesilebilir ama yarım uygulanamaz. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
+- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm, 17 adım). Kırmızı bayrak, insan onayı, yasaklı kelime denetimi, rol bazlı bilgi izolasyonu ve check-in verisinin veli mesajına girmemesi hiçbir koşulda kesilmez. Veli bağlantısı kesilebilir ama yarım uygulanamaz. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
 - **Sorumlu:** P4 (Ürün/QA) zamanı tutar, P1 ve P2 uygular.
 
 ## Diğer riskler (daha düşük olasılık veya etki)
@@ -65,6 +65,10 @@
 | Ölçek kullanım izninin alınamaması | Altyapı ölçekten bağımsız; izin gelene kadar puanlar sentetik; gerekirse başka bir uyarlanmış ölçek |
 | Velinin serbest notunda koruma gerektiren bir ifade | Kırmızı bayrak kural listesi velinin notuna da uygulanır; not LLM'e otomatik gitmez (`04` 4.4) |
 | Müdahale adaleti panelinin küçük gruplarda kişiyi belli etmesi | 5 kişiden küçük grup ve adım gösterilmez |
+| Adsız endişe bildiriminin kötüye kullanılması (bir öğrenciyi karalamak) | Adı geçen öğrenci için hiçbir şey otomatik değişmez; kaydı yalnızca ekip görür ve doğrular; bildirim sayısı yönetici panelinde toplu izlenir (`04` 4.6) |
+| Okul güvenliği modülünün "gözetim" olarak algılanması | Tahmin modeli, gizli izleme ve etiket yok; öğrenciye yalnızca olağan rehberlik görüşmesi görünür; sunumda bilerek yapılmayanlar açıkça anlatılır (ADR-027) |
+| PISA analizinin beklenen ilişkiyi göstermemesi | Analiz planı önceden yazılır; sonuç ne çıkarsa o sunulur ve tasarımın etkilenen kısmı açıkça gözden geçirilir (ADR-028). Zayıf ilişki de bir bulgudur |
+| PISA dosyasının büyüklüğü (yaklaşık 2 GB) ve değişken adlarının yanlış seçilmesi | Yalnızca gereken sütunlar okunur; değişken adları kodlama kitabından doğrulanmadan analiz başlamaz (`10` A2.9); IDB Analyzer ile bir tablonun çapraz kontrolü |
 | PostgreSQL kurulum sorunu | SQLModel ile tek satırlık geçişle SQLite |
 | Arapça çıktının kalitesini doğrulayamamak | Rehber ekranında Türkçe geri çeviri; anadili konuşan biri bulunamazsa Arapça da "deneysel" etiketiyle gösterilir veya kesme listesine alınır |
 | LLM'in teşhis veya suçlayıcı dil üretmesi | Sistem istemi kuralları, otomatik yasaklı kelime denetimi ve zorunlu insan onayı |

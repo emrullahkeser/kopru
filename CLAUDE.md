@@ -14,10 +14,11 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
    - Bağlam dolmaya yaklaşıyorsa veya limit uyarısı geldiyse, işi yarıda bırakmadan önce "Süren" bölümüne nerede kalındığını (dosya, adım, sıradaki komut) yaz ve commit at.
    - Kalıcı her karar `DECISIONS.md`'ye, kullanıcı tercihleri ve ortam bilgisi `PROGRESS.md` "Notlar" bölümüne yazılır.
    - Commit mesajı Türkçe ve kısa: `plan: ...`, `docs: ...`, `feat(backend): ...`. Uzak depoya (GitHub) push yalnızca kullanıcı istediğinde.
-5. Hangi fazda olursa olsun: planla çelişen, eksik veya güvenlik açısından riskli bir şey görürsen sessizce düzeltme; kullanıcıyı uyar, öneriyi söyle, kararı ona bırak.
+5. **Kesintisiz çalışma:** Yeni oturum başlangıç komutları, bağlamı koruma, paket boyutu ve hackathon öncesi geliştirme sırası `docs/11-kesintisiz-calisma.md` dosyasında. Paket başında "Süren" yazılıp commit atılır.
+6. Hangi fazda olursa olsun: planla çelişen, eksik veya güvenlik açısından riskli bir şey görürsen sessizce düzeltme; kullanıcıyı uyar, öneriyi söyle, kararı ona bırak.
 
 ## 1. Proje bağlamı
-- **Ürün:** KÖPRÜ. Okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen eğitim ekosistemi; okul terki kuzey yıldızı metrik (ADR-022). İnsan denetiminde YZ. Rehber öğretmenin onayladığı müdahale planı ve veliye "tek somut adım" mesajı üretir, adaleti ölçer.
+- **Ürün:** KÖPRÜ. Okuldan kopmaya başlayan öğrenciyi erken fark eden; öğretmeni, aileyi ve rehber öğretmeni aynı somut destek planında buluşturan, insan denetimli YZ sistemi (ADR-026). Kalite, her alt sorunun gerçek veriyle sınanmış ölçülebilir sonucuyla gösterilir. Rehber öğretmenin onayladığı müdahale planı ve veliye "tek somut adım" mesajı üretir, adaleti ölçer.
 - **Kapsanan alanlar:** Okul Terkini Önleme ve Ailenin Eğitime Katılımı (çekirdek); Öğretmeni Güçlendiren YZ, Adil YZ, Duygusal ve Sosyal Destek (entegre).
 - **Hackathon:** 24 saat, 3-4 kişi, canlı demo.
 - **Kaynak belgeler:**
@@ -41,8 +42,8 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `frontend/` (aşağıdaki istisnalar hariç) | frontend |
 | `frontend/lib/menu.ts` | urun-ux |
 | `frontend/tests/`, `backend/tests/` | qa-test |
-| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/`, `aile/`, `olcek/` dahil), `docker-compose.yml` | backend |
-| `ai/` (`ai/yapisal_sinyal.py` ve `ai/guvenlik_eval/` dahil), `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
+| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/`, `aile/`, `olcek/`, `okul_guvenligi/` dahil), `docker-compose.yml` | backend |
+| `ai/` (`ai/yapisal_sinyal.py`, `ai/guvenlik_eval/` ve `ai/analiz/` dahil), `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
 | `backend/app/templates/` (mesaj ve öğretmen öneri şablonları) | backend yazar; metin içeriğini urun-ux önerir |
 | `docs/` araştırma belgeleri, `docs/kaynakca.md` | analist |
 | `docs/ux/` | urun-ux |
@@ -71,6 +72,8 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 16. **Arayüz Türkçedir;** dil seçimi yalnızca veli mesajı içindir (ADR-017). İçe aktarmada kimlik numarası alınmaz, veli bağlantısı tek kullanımlıktır (ADR-020, ADR-021).
 17. **Zekâ testi, klinik tarama aracı ve duygu tanıma kullanılmaz** (ADR-024). Bilimsel ölçüm yalnızca geçerli aidiyet/bağlılık ölçekleriyle ve modele girdi olmadan yapılır.
 18. **Yönetici görünümlerinde 5 kişiden küçük grup gösterilmez;** velinin serbest notu LLM'e otomatik gitmez ve kırmızı bayrak denetiminden geçer (ADR-022, ADR-025).
+19. **Şiddet tahmin modeli, profil skoru ve gizli izleme yoktur** (mesaj, sosyal medya, kamera taraması). Endişe bildirimi ve tehdit değerlendirme kayıtları hiçbir LLM'e gitmez, yalnızca değerlendirme ekibi görür; öğrenciye, veliye ve sınıf öğretmenine "tehdit/risk" etiketi görünmez (ADR-027).
+20. **Sunumdaki her sayı gerçek bir analizden veya doğrulanmış kaynaktan gelir;** sentetik veriden gelen oran ekranda ve slaytta "sentetik" diye etiketlenir (ADR-028).
 
 ## 5. Teknoloji yığını (özet)
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts.

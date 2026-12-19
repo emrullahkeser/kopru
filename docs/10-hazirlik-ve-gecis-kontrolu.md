@@ -18,6 +18,8 @@
 | A1.7 | Aday modeller indirildi (Qwen3-14B ve Gemma 3 12B, 4-bit; her biri yaklaşık 8-9 GB) | Hackathon ağında inmeyebilir | **Ertelendi** (kullanıcı kararı, ADR-015; ihtiyaç olursa konuşulacak) |
 | A1.8 | Docker içinden `host.docker.internal:11434` erişimi denendi | Backend konteyneri Ollama'ya ulaşabiliyor mu? | [ ] Kullanıcı deneyecek; olmazsa backend doğrudan çalıştırılır |
 | A1.9 | BitLocker açık | Kayıp veya çalınma | [ ] |
+| A1.10 | PISA 2022 öğrenci anketi dosyası (SPSS, yaklaşık 2 GB) OECD'den indirildi; isteğe bağlı IEA IDB Analyzer | M24 analizi | [ ] |
+| A1.11 | Claude Code izin modu ve izin verilen komutlar kullanıcı tarafından ayarlandı (`11` 5. bölüm) | Oturumun izin beklemeden ilerlemesi | [ ] |
 
 ### A2. Hesaplar ve kararlar
 | # | Madde | Durum |
@@ -27,6 +29,8 @@
 | A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
 | A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
 | A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
+| A2.9 | PISA 2022 kodlama kitabından değişken adlarının doğrulanması (zorbalık, aidiyet, güvende hissetme indeksleri, okul kaçırma maddesi, ağırlıklar); PISA maddelerinin okulda kullanım koşulu; OECD Türkiye ülke notundaki zorbalık oranlarının elle kontrolü [K71] | [ ] |
+| A2.10 | Güvenli saklama kartı ve endişe bildirimi metinleri: ekip içi denetim (guvenlik-etik); gerçek alanda hukukçu ve psikolojik danışman | [ ] |
 | A2.8 | Aidiyet ve okula bağlılık ölçeklerinin yazarlarından kullanım izni (engel değil; izin yoksa puanlar sentetik) | [ ] |
 | A2.7 | Rehber haftalık kapasitesinin varsayılanı (öneri 8) ve öğretmen öneri şablonlarının ilk listesi (urun-ux) | [ ] |
 | A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu (kullanıcı kararı) | [ ] |
@@ -67,6 +71,8 @@ Kullanıcı "kodlamaya başla" dediğinde orkestratör aşağıdakileri sırayla
 12. `.env.example` içindeki triyaj, içe aktarma, veli bağlantısı, güvenlik ve yapısal sinyal ayarları `04` 7.1, 9.3, 10.3 ve 10.4 ile aynı mı?
 13. Hiçbir belgede zekâ testi, klinik tarama veya duygu tanıma girdisi kalmış mı (ADR-024)? Ölçek puanı modele girdi olarak geçiyor mu? (Geçmemeli.)
 14. Yönetici uç noktalarının hepsinde küçük grup koruması (k ≥ 5) belirtilmiş mi?
+15. Hiçbir belgede şiddet tahmin modeli, profil skoru veya gizli izleme kalmış mı (ADR-027)? Endişe bildirimi ve tehdit değerlendirme uç noktalarında LLM çağrısı var mı? (Olmamalı.)
+16. Sunum ve demo belgelerinde kaynağı veya analizi gösterilmeyen bir sayı var mı (ADR-028)?
 
 ### B3. Ortam denetimi (A bölümündeki makine maddeleri)
 `python --version`, `node --version`, `docker --version`, `git --version`, `nvidia-smi`, `ollama --version`, `ollama list`; Claude erişimi için `ant auth status` (çıktının tamamı okunur). Bu komutlar yalnızca okur; hiçbir şey kurmaz.

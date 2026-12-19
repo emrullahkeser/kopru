@@ -29,6 +29,8 @@ Sen KÖPRÜ'nün frontend geliştiricisisin. Next.js (App Router), TypeScript, T
 - **Veli "Bize Söyleyin":** ikonlu, velinin dilinde engel çoklu seçimi ve görüşme tercihi; en fazla 280 karakter not.
 - **Rehber üçgenleme kartı:** model düzeyi, ölçek alt puanları ve referans aralığı (türü yazılı), öğretmen gözlemi; uyum durumu rozeti ("Üç kaynak uyumlu" / "Kaynaklar çelişiyor" / "Model görmüyor olabilir"); "teşhis" kelimesi yok.
 - **Yönetici:** "Yapısal Sinyaller" listesi; adalet panelinde "Model adaleti" ve "Müdahale adaleti" sekmeleri; k < 5 hücreler "yetersiz veri" olarak gösterilir; denetim logu "bütünlüğü doğrula" düğmesi.
+- **Endişe bildirimi formları** (öğrenci "Bir Endişem Var", öğretmen "Endişe Bildir", veli "Bize Söyleyin" içinde): sakin dil, adsız seçeneği açıkça anlatılır; gönderimden sonra yalnızca "alındı" ve acil durumda 112/155. **Ekip ekranı:** bildirim kuyruğu ve kontrol listesi; "tehdit" kelimesi yalnızca bu ekranda.
+- **Yönetici "Kalite Raporu":** `ai/analiz` sonuçları; her sayının yanında güven aralığı ve kaynağı; sentetik oranlar "sentetik" etiketli.
 - **Adalet paneli:** eşik kaydırıcısı **yok**. Grup çubukları (YPO, YNO), yanlılık kaynağı açıklaması, v1/v2 yan yana, salt okunur "ne olur?" simülasyonu açıkça "yalnızca gösterim" etiketiyle.
 - Acil (kırmızı bayrak) vakada plan ve mesaj üretim düğmeleri yoktur; yerine koruma süreci kontrol listesi gösterilir. Öğrencinin göreceği güvenlik ekranının metni urun-ux'tan gelir.
 

@@ -74,7 +74,7 @@ A, test edilen bütün senaryolarda birinci kalıyor. Sonuç tek bir ağırlık 
 
 ## 5. Seçim: KÖPRÜ
 
-**Tek cümleyle:** MEB'in erken uyarı sistemi "kim risk altında?" sorusunu cevaplıyor. KÖPRÜ "peki şimdi ne yapacağız, veli ne yapacak ve işe yaradı mı?" sorusunu cevaplıyor. Bunu yaparken modelin kime haksızlık ettiğini de açıkça gösteriyor. (Güncel çerçeve, 6. bölüm: okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen bir ekosistem.)
+**Tek cümleyle:** MEB'in erken uyarı sistemi "kim risk altında?" sorusunu cevaplıyor. KÖPRÜ "peki şimdi ne yapacağız, veli ne yapacak ve işe yaradı mı?" sorusunu cevaplıyor. Bunu yaparken modelin kime haksızlık ettiğini de açıkça gösteriyor. (Güncel başlık, 6. bölüm ve ADR-026.)
 
 **Kural 1 (kapsam zorunluluğu) kontrolü:**
 - Çekirdekte doğrudan iki alan var: **Okul Terkini Önleme** (Tema 2) ve **Ailenin Eğitime Katılımı** (Tema 3).
@@ -111,6 +111,11 @@ Bu ekler 24 saatlik riski artırıyor. Bu yüzden kesme listesine yerleştirildi
 - **Geçerli ölçek ve üçgenleme (M21):** Kullanıcının "kararı YZ ve insanın ikilisine bırakmayalım, bilimsel ölçümle referans aralığı oluşturalım" isteğinin karşılığı. Önerilen zekâ testleri bilerek alınmadı (ADR-024).
 - **YZ ve veri güvenliği paketi (M22):** Güvenliği iddia olmaktan çıkarıp ölçülen sonuca çeviriyor.
 
+**Dördüncü genişletme: başlık, okul güvenliği ve gerçek veri (19.12.2026, 6. tur; ADR-026 - ADR-028):**
+- Başlıktaki "adaleti ölçen eğitim ekosistemi" ifadesi eğitim sistemini değerlendiren bir araç gibi okunabildiği için değiştirildi; kalite "okul terkini ölçmek" yerine her alt sorunun ölçülebilir sonucuna bağlandı.
+- Türkiye'deki 2026 okul saldırılarından sonra **okul güvenliği ve erken destek (M23)** eklendi. Kullanıcının önerdiği "önceden kontrol edilmesi gereken öğrenci" fikri, araştırma sonucunda tahmin listesi olarak değil, davranış bildirimi + insan ekibin değerlendirmesi + damgasız destek olarak alındı.
+- **Gerçek veriyle doğrulama (M24):** Sunumdaki kalite iddiaları PISA 2022 Türkiye ve UCI verisinde, güven aralıklarıyla sınanıyor.
+
 ## 7. Bilinçli olarak yapmayacaklarımız
 - **Öğrenciye veya veliye risk skoru göstermiyoruz.** Etiketlemenin damgalama ve kendini gerçekleştiren kehanet etkisi yaratma riski var. Veli yalnızca "durum + tek somut adım" görür.
 - **LLM'e risk kararı verdirmiyoruz.** Skor, yorumlanabilir istatistiksel modelden gelir. LLM yalnızca dil işinde kullanılır (plan taslağı, mesaj, çeviri).
@@ -118,4 +123,5 @@ Bu ekler 24 saatlik riski artırıyor. Bu yüzden kesme listesine yerleştirildi
 - **İnsan onayı olmadan hiçbir mesaj gitmiyor.** Onaylayan uzman: okulun rehber öğretmeni (psikolojik danışman). Sınıf öğretmeni yalnızca yönlendirir.
 - **Kırmızı bayraklı vakada YZ kullanmıyoruz.** Karar tamamen rehberde; veliye otomatik hiçbir şey gitmiyor.
 - **Zekâ testi, klinik tarama ve duygu tanıma kullanmıyoruz.** Değiştirilemez bir özelliği ölçmek eylem önermez, dil yanlılığını büyütür ve etiketler; duygu tanıma eğitimde AB'de yasak [K60][K63]. Bilimsel ölçüm için geçerli aidiyet ve bağlılık ölçekleri kullanılıyor (ADR-024).
+- **Şiddet tahmin modeli ve gizli izleme yapmıyoruz.** Saldırganın profili yok [K64]; nadir olayı tahmin eden model masum çocukları işaretler. Endişe bildirimi ve insan ekibin değerlendirmesi var (ADR-027).
 - **Dijital Okuryazarlık alanını kapsıyormuş gibi sunmuyoruz.** Yalnızca düşük dijital okuryazarlığa göre tasarlıyoruz.

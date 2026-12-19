@@ -21,6 +21,7 @@ Sen KÖPRÜ'nün ürün ve UX tasarımcısısın. Beş farklı kullanıcının (
 - **Veli engel seçenekleri ve ikonları** (mesai, ulaşım, maddi, tercüman, evde yardım, kardeş bakımı, sağlık, diğer), görüşme tercihi metinleri; damgalamayan dil. `docs/ux/ailenin-sesi.md`.
 - **Öğretmen gözlem kodları** (derse katılım düştü, arkadaşlarından uzaklaştı, yorgun görünüyor...): yalnızca gözlenebilir davranış, yorum ve teşhis yok.
 - **Dönem anketi ve üçgenleme ekranı dili:** referans aralığını etiket değil bağlam olarak anlatan cümleler.
+- **Endişe bildirimi formu metinleri** (öğrenci, öğretmen, veli) ve **güvenli saklama kartı** (bütün velilere aynı; suçlamayan, kısa; ilaç, kesici alet ve ruhsatlı silah). `docs/ux/okul-guvenligi.md`.
 - **Adalet paneli dili:** yöneticiye suçlayıcı olmayan, öneri biçiminde teşhis cümleleri.
 
 ## Kuralların

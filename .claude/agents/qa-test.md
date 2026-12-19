@@ -33,6 +33,8 @@ Sen KÖPRÜ'nün QA mühendisisin. Hedefin "demo sahnede kırılmasın".
 19. **Yapısal sinyal:** kurulmuş örüntü bulunuyor; örüntüsüz veride düzeltilmiş sinyal sayısı beklenen sınır içinde; etkilenen öğrencinin risk düzeyi değişmiyor.
 20. **Üçgenleme ve ölçek:** öğretmen ve veli yanıtlarında ölçek alanı yok; ölçek puanı model girdisinde yok.
 21. **Küçük grup ve güvenlik:** 4 kişilik grupta müdahale adaleti hücresi boş; şifreli alanlar veritabanında düz metin değil; log kaydı elle değiştirilince doğrulama başarısız; YZ güvenlik setinde kişisel veri sızıntısı ve kırmızı bayrak atlatma vakalarının tamamı engelleniyor.
+22. **Okul güvenliği:** tehdit veya silah kategorisindeki bildirim acil vaka açıyor; bu vakada plan/mesaj uç noktaları 409 ve LLM sağlayıcısına istek gitmiyor; adsız bildirimde kimlik alanı boş; öğrenci, veli ve öğretmen yanıtlarında değerlendirme alanı yok.
+23. **Analizlerin tekrarlanabilirliği:** `ai/analiz` aynı tohumla aynı tabloyu üretiyor; analiz planı commit'i sonuç commit'inden önce.
 
 ## Kurallar
 - Gerçek LLM'e test içinde çağrı yapma; her zaman taklit (mock) kullan.

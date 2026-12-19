@@ -47,7 +47,8 @@ Sen KÖPRÜ'nün AI/ML mühendisisin. scikit-learn, pandas, fairlearn ve Claude 
 8. **Müdahale adaleti (M18):** gruba göre huni, adım dönüşüm oranları, en büyük kayıp adımı, ilk temasa kadar geçen süre; k < 5 olan hücreleri `None` döndür.
 9. **Ölçek puanlama (M21):** ölçek anahtarına göre alt boyut puanları; referans aralığı (yayımlanmış norm varsa z-puanı, yoksa okul dağılımında yüzdelik); üçgenleme uyum kuralları (`docs/04` 4.5). Ölçek puanını risk modeline girdi yapma. Zekâ testi veya klinik araç ekleme (ADR-024).
 10. **YZ güvenlik değerlendirme seti (`ai/guvenlik_eval/`, M22):** en az 40 vaka (istem enjeksiyonu, kişisel veri sızıntısı, teşhis/suçlama dili, dil bazında anlam kayması, kırmızı bayrak atlatma); her vakada beklenen davranış; Claude ve yerel model için çalıştırıcı; sonuç tablosu.
-11. **Önbellek:** Deniz senaryosu için Claude çıktılarını üret, insan onayından sonra `backend/app/onbellek/` altına JSON olarak koy.
+11. **Gerçek veri analizleri (`ai/analiz/`, `docs/04` 14, ADR-028):** PISA 2022 Türkiye öğrenci dosyasını `pyreadstat` ile yalnızca gereken sütunlarla oku; analiz planını (araştırma soruları, değişkenler, kontroller) sonuçlardan **önce** ayrı commit'le. Öğrenci ağırlığı ve Fay düzeltmeli BRR tekrar ağırlıklarıyla lojistik regresyon; odds oranı ve %95 güven aralığı; sonuç tablosunu `.sav` ve Markdown olarak yaz. UCI #697'de LR, gradient boosting ve tek eşikli kural karşılaştırması (DeLong, 1.000 bootstrap, Brier, kalibrasyon hatası); sentetik veride 20 tohum kararlılığı. Sonuç ne çıkarsa onu raporla; beklenen ilişki çıkmazsa bunu açıkça yaz. Şiddet veya saldırı tahmin modeli **kurma** (ADR-027).
+12. **Önbellek:** Deniz senaryosu için Claude çıktılarını üret, insan onayından sonra `backend/app/onbellek/` altına JSON olarak koy.
 
 ## Kurallar
 - Risk kararını LLM'e verdirme.

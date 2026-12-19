@@ -8,7 +8,8 @@ python-multipart==0.0.37   # dosya yükleme (M16)
 openpyxl==3.1.5           # XLSX okuma, salt okunur (M16)
 cryptography==51.0.1      # alan düzeyinde şifreleme (M22)
 scipy==1.18.1             # binom testi (M20)
-statsmodels==0.15.0       # Benjamini-Hochberg (M20)
+statsmodels==0.15.0       # Benjamini-Hochberg (M20), ağırlıklı lojistik regresyon (M24)
+pyreadstat==1.3.8         # PISA SPSS (.sav) okuma/yazma (M24)
 uvicorn[standard]==0.58.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
