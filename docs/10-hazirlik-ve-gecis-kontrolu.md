@@ -27,6 +27,7 @@
 | A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
 | A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
 | A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
+| A2.8 | Aidiyet ve okula bağlılık ölçeklerinin yazarlarından kullanım izni (engel değil; izin yoksa puanlar sentetik) | [ ] |
 | A2.7 | Rehber haftalık kapasitesinin varsayılanı (öneri 8) ve öğretmen öneri şablonlarının ilk listesi (urun-ux) | [ ] |
 | A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu (kullanıcı kararı) | [ ] |
 
@@ -63,7 +64,9 @@ Kullanıcı "kodlamaya başla" dediğinde orkestratör aşağıdakileri sırayla
 9. `DECISIONS.md` ile diğer belgeler arasında çelişki var mı (ör. dağıtım yöntemi, dil listesi)?
 10. `04` 4.1'deki rol bazlı bilgi izolasyonu tablosu ile `04` 6. bölümdeki yanıt açıklamaları ve menü tablosu uyumlu mu? Öğretmene skor veya check-in gösteren bir ekran ya da uç nokta kalmış mı?
 11. Adalet paneli ile ilgili hiçbir belgede yöneticinin değiştirebileceği bir eşik veya gruba özel eşik kalmış mı (ADR-019)?
-12. `.env.example` içindeki triyaj, içe aktarma ve veli bağlantısı ayarları `04` 7.1 ve 10.3 ile aynı mı?
+12. `.env.example` içindeki triyaj, içe aktarma, veli bağlantısı, güvenlik ve yapısal sinyal ayarları `04` 7.1, 9.3, 10.3 ve 10.4 ile aynı mı?
+13. Hiçbir belgede zekâ testi, klinik tarama veya duygu tanıma girdisi kalmış mı (ADR-024)? Ölçek puanı modele girdi olarak geçiyor mu? (Geçmemeli.)
+14. Yönetici uç noktalarının hepsinde küçük grup koruması (k ≥ 5) belirtilmiş mi?
 
 ### B3. Ortam denetimi (A bölümündeki makine maddeleri)
 `python --version`, `node --version`, `docker --version`, `git --version`, `nvidia-smi`, `ollama --version`, `ollama list`; Claude erişimi için `ant auth status` (çıktının tamamı okunur). Bu komutlar yalnızca okur; hiçbir şey kurmaz.

@@ -5,7 +5,7 @@
 ---
 
 ## 1. Sistemin tek paragrafta özeti
-Okulun öğrenci verisi sisteme girer: özürlü ve özürsüz devamsızlık, ders notları, disiplin kayıtları ve öğrencinin gönüllü haftalık check-in'i. Veri okul idaresinin yüklediği CSV/Excel dosyasıyla toplu olarak alınır; demoda bu dosya sentetik. **Risk servisi** yorumlanabilir bir modelle her öğrenci için risk düzeyini ve onu oluşturan ilk üç faktörü hesaplar. **Triyaj servisi** öğrencileri rehberin haftalık kapasitesine göre kademelendirir: acil, rehber vakası, sınıf öğretmeni takibi, izleme. Sınıf öğretmeni skor görmez; yalnızca somut gözlem ve kısa bir destek önerisi görür, gerekirse rehbere danışır. Rehber öğretmen **müdahale servisi** ile plan taslağı üretir. LLM bu taslağı okulun kaynak kataloğundan seçerek yazar; rehber düzenleyip onaylar. **İletişim servisi** veliye kendi dilinde ve "tek somut adım" içeren bir mesaj taslağı hazırlar; mesaj onaydan sonra veli paneline düşer. Veli, şifre gerektirmeyen tek kullanımlık bir bağlantı ve kısa bir kodla mesajı açar ve yanıt verir ("görüşmeye geleceğim"). Müdahale takip edilir. **Adalet servisi** modelin gruplar arası hata oranlarını ve bu farkın hangi özellikten kaynaklandığını yöneticiye gösterir. Her görüntüleme ve onay **denetim loguna** yazılır.
+Okulun öğrenci verisi sisteme girer: özürlü ve özürsüz devamsızlık, ders notları, disiplin kayıtları ve öğrencinin gönüllü haftalık check-in'i. Veri okul idaresinin yüklediği CSV/Excel dosyasıyla toplu olarak alınır; demoda bu dosya sentetik. **Risk servisi** yorumlanabilir bir modelle her öğrenci için risk düzeyini ve onu oluşturan ilk üç faktörü hesaplar. **Triyaj servisi** öğrencileri rehberin haftalık kapasitesine göre kademelendirir: acil, rehber vakası, sınıf öğretmeni takibi, izleme. Sınıf öğretmeni skor görmez; yalnızca somut gözlem ve kısa bir destek önerisi görür, gerekirse rehbere danışır. Rehber öğretmen **müdahale servisi** ile plan taslağı üretir. LLM bu taslağı okulun kaynak kataloğundan seçerek yazar; rehber düzenleyip onaylar. **İletişim servisi** veliye kendi dilinde ve "tek somut adım" içeren bir mesaj taslağı hazırlar; mesaj onaydan sonra veli paneline düşer. Veli, şifre gerektirmeyen tek kullanımlık bir bağlantı ve kısa bir kodla mesajı açar ve yanıt verir ("görüşmeye geleceğim"). Müdahale takip edilir. Veli yalnızca mesaj almaz; kendi dilinde engelini (mesai saati, ulaşım, maddi, dil) ve görüşme tercihini okula söyler. **Adalet servisi** iki soruyu birlikte cevaplar: model kime haksızlık ediyor (ve hangi özellik yüzünden), destek her gruba eşit ulaşıyor mu (müdahale adaleti). **Yapısal sinyal servisi** aynı sınıfta, derste veya servis güzergâhında birlikte kötüleşen öğrencileri bulur; sorun bireyde değil sistemdeyse bunu yöneticiye söyler. Rehber kararını üç bağımsız kaynakla verir: model, geçerliği gösterilmiş bir ölçek ve öğretmen gözlemi (üçgenleme). Her görüntüleme ve onay **denetim loguna** yazılır.
 
 ## 2. Mimari diyagram
 ```mermaid
@@ -26,7 +26,10 @@ flowchart LR
     TRI[Triyaj servisi\nkapasite kotası]
     MUD[Müdahale servisi]
     ILT[İletişim servisi]
-    ADL[Adalet servisi]
+    ADL[Adalet servisi\nmodel adaleti + müdahale adaleti]
+    AILE[Aile servisi\nengel + görüşme tercihi]
+    OLC[Ölçek ve üçgenleme\nkural tabanlı puanlama]
+    YS[Yapısal sinyal\nbinom + Benjamini-Hochberg]
     LOG[Denetim logu]
     KB[Kırmızı bayrak denetimi\nkural tabanlı, LLM'siz]
     LLMGW[LLM geçidi\nPII maskeleme + doğrulayıcı + devre kesici]
@@ -44,6 +47,12 @@ flowchart LR
   Y -->|dosya| ICE --> DB
   AUTH --> RISK & MUD & ILT & ADL
   RISK --> TRI --> DB
+  V -->|engel, görüşme tercihi| AILE --> KB
+  AILE --> DB
+  O -->|dönem anketi| OLC --> DB
+  YS --> DB
+  AILE -.engel kodları.-> MUD
+  AILE -.gruba göre engel.-> ADL
   O -->|check-in| KB
   KB -->|acil vaka, LLM kapalı| MUD
   RISK --> MODEL
@@ -95,11 +104,11 @@ Her rol kendi Next.js route grubunda ve kendi layout'unda: `app/(ogretmen)`, `(r
 
 | Rol | Sol menü (MVP'de olanlar kalın) | Ne görmez |
 |---|---|---|
-| **Sınıf öğretmeni** | **Sınıfım**, **Destek Önerileri**, **Rehbere Danıştıklarım**, Haftalık özet | Risk skoru ve risk seviyesi, check-in cevapları, başka sınıflar, rehber görüşme notları |
-| **Rehber öğretmen** | **Acil** (kırmızı bayrak, en üstte), **Haftalık Triyaj** (kapasite kadar vaka + bekleyenler), **Vaka Listesi**, **Sessiz Öğrenciler**, **Müdahale Planları**, **Veli Mesajları (onay kuyruğu)**, **Veli Bağlantıları**, Müdahale Kataloğu, Görüşme Notları | Sayısal olasılık (hiçbir rolde gösterilmez; 4.1), yöneticinin model ayarları |
-| **Veli** (telefon öncelikli, şifresiz giriş) | **Mesaj kartı** (tek ekran, velinin dilinde), **Çocuğum** (sade durum), **Yapabilecekleriniz** (rehberin onayladığı okul dışı destekler dahil: etüt merkezi, burs, servis), Dil seçimi | Risk skoru ve seviyesi, check-in cevapları, diğer öğrenciler, öğretmen notları |
-| **Öğrenci** | **Haftalık Check-in** (gönüllü; gizlilik açıklamasıyla; "bana en çok ne yardımcı olur?" dahil), Hedeflerim, Rehberime yaz | Risk skoru ve seviyesi, kendi hakkındaki model açıklaması |
-| **Okul yöneticisi** | **Okul Paneli**, **Veri İçe Aktarma**, **Adalet Paneli** (yanlılık teşhisi ve kör nokta dahil), **Kapasite ve Huni**, **Sistem Durumu** (etkin LLM katmanı), Denetim Logu, Kullanıcılar | Bireysel check-in cevapları ve görüşme notlarının içeriği (yalnızca toplu ve en az 5 kişilik gruplar) |
+| **Sınıf öğretmeni** | **Sınıfım** (sınıf düzeyi yapısal sinyaller dahil), **Destek Önerileri**, **Rehbere Danıştıklarım**, Haftalık özet | Risk skoru ve risk seviyesi, check-in cevapları, başka sınıflar, rehber görüşme notları |
+| **Rehber öğretmen** | **Acil** (kırmızı bayrak, en üstte), **Haftalık Triyaj** (kapasite kadar vaka + bekleyenler), **Vaka Listesi** (üçgenleme görünümüyle), **Görüşmeler** (velinin seçtiği saat ve biçim), **Aile Engelleri**, **Sessiz Öğrenciler**, **Müdahale Planları**, **Veli Mesajları (onay kuyruğu)**, **Veli Bağlantıları**, Müdahale Kataloğu, Görüşme Notları | Sayısal olasılık (hiçbir rolde gösterilmez; 4.1), yöneticinin model ayarları |
+| **Veli** (telefon öncelikli, şifresiz giriş) | **Mesaj kartı** (tek ekran, velinin dilinde), **Bize Söyleyin** (engel ve görüşme tercihi, velinin dilinde), **Çocuğum** (sade durum), **Yapabilecekleriniz** (rehberin onayladığı okul dışı destekler dahil: etüt merkezi, burs, servis), Dil seçimi | Risk skoru ve seviyesi, check-in cevapları, diğer öğrenciler, öğretmen notları |
+| **Öğrenci** | **Haftalık Check-in** (gönüllü; gizlilik açıklamasıyla; "bana en çok ne yardımcı olur?" dahil), **Dönem Anketi** (geçerli ölçek, dönemde bir, gönüllü), Hedeflerim, Rehberime yaz | Risk skoru ve seviyesi, kendi hakkındaki model açıklaması |
+| **Okul yöneticisi** | **Okul Paneli**, **Veri İçe Aktarma**, **Adalet Paneli** (model adaleti, müdahale adaleti, kör nokta), **Yapısal Sinyaller**, **Kapasite ve Huni**, **Sistem Durumu** (etkin LLM katmanı), **Denetim Logu** (bütünlük doğrulamalı), Kullanıcılar | Bireysel check-in cevapları ve görüşme notlarının içeriği (yalnızca toplu ve en az 5 kişilik gruplar) |
 
 Bütün arayüz metinleri Türkçe (ADR-017). Dil seçimi yalnızca veli mesajının dilini belirler.
 
@@ -116,6 +125,9 @@ Gerekçe: Öğretmen bir öğrencinin "riskli" olduğunu bildiğinde farkında o
 | Check-in cevapları (ruh hali, aidiyet, not) | **Hayır** | **Evet** | Yalnızca toplu, en az 5 kişilik gruplar | **Asla** | Kendi cevapları |
 | Kırmızı bayrak kaydı | Hayır | Evet | Yetkili yönetici | Hayır (rehberin kararı) | Hayır |
 | Öğrencinin "önce yalnızca rehberle konuşmak istiyorum" tercihi | Hayır | Evet | Hayır | Hayır | Kendi tercihi |
+| Geçerli ölçek puanı ve referans aralığı | Hayır | **Evet** | Yalnızca toplu, en az 5 kişilik gruplar | Hayır | Hayır (yalnızca "teşekkürler, cevapların rehber öğretmenine ulaştı") |
+| Velinin bildirdiği engel ve görüşme tercihi | Hayır | **Evet** | Yalnızca toplu, en az 5 kişilik gruplar | Kendi bildirdiği | Hayır |
+| Yapısal sinyal | Kendi sınıfı/dersi için, öğrenci adı olmadan | Evet, öğrenci listesiyle | Evet, öğrenci adı olmadan | Hayır | Hayır |
 | Özürlü devamsızlığın **sebebi** (rapor, hastalık) | Sisteme hiç alınmaz (yalnızca gün sayısı) | — | — | — | — |
 
 Öğretmen ekranında "riskli öğrenci listesi" yok. Yalnızca bir eylemi olan öğrenciler, nötr renkli kartlarda görünüyor: "Son 2 haftada 4 gün özürsüz devamsızlık (önceki ay: 0). Öneri: Ders çıkışında 2 dakikalık kısa bir sohbet." Öğretmen "Yaptım" veya "Rehbere danış" der. Öneri metinleri şablondan gelir, LLM kullanılmaz.
@@ -147,18 +159,59 @@ Gerekçe: Öğretmen bir öğrencinin "riskli" olduğunu bildiğinde farkında o
 - Yönetici ve rehber ekranları 1280 piksel ve üstünde çok sütunlu paneldir.
 - Erişilebilirlik hedefi WCAG 2.1 AA: kontrast, klavye ile gezinme, ekran okuyucu etiketleri.
 
+### 4.4 Ailenin sesi: çift yönlü veli kanalı (M19)
+**Sorun:** Tek yönlü bir mesaj veliyi bilgilendirir ama okul, velinin neden gelemediğini hiç öğrenmez. Veli katılımının önündeki engellerin önemli bir kısmı aileden değil koşullardan geliyor: iş saatleri, ulaşım, dil, okulun aileye bakışı [K59].
+
+**Tasarım:**
+- Mesaj kartının altında, velinin dilinde ve ikonlu: **"Size nasıl daha kolay ulaşabiliriz?"**
+  - **Engel (çoklu seçim):** mesai saatleri, ulaşım/servis, maddi (kırtasiye, servis ücreti), tercüman ihtiyacı, evde derse yardım edemiyorum, küçük kardeş bakımı, sağlık, diğer.
+  - **Görüşme tercihi:** zaman (okul saati / hafta içi akşam / hafta sonu), biçim (yüz yüze / telefon / görüntülü), tercüman gerekli mi.
+  - **İsteğe bağlı kısa not** (en fazla 280 karakter).
+- Rehber okulun açtığı görüşme saatlerinden (akşam ve telefon dahil) velinin tercihine uyanı önerir, veli tek dokunuşla onaylar.
+- Engel kodları **yapılandırılmış girdi** olarak plan istemine ve okul dışı kaynak eşlemesine girer (ör. "maddi" → kırtasiye yardımı, servis desteği). Velinin serbest notu LLM'e otomatik gitmez; rehber isterse "Türkçeye çevir" der (LLM geçidi, ad maskeleme, `uretici` rozeti, "makine çevirisi" etiketi).
+- **Güvenlik:** Kırmızı bayrak kural listesi velinin Türkçe notuna ve rehberin istediği Türkçe çeviriye de uygulanır (ör. aile içi şiddet ifadesi). Eşleşmede o vakada LLM kapanır ve rehbere acil düşer.
+- **Gizlilik:** Engeller velinin kişisel verisidir; yalnızca rehber görür. Yönetici yalnızca en az 5 kişilik toplu sayıları görür (müdahale adaleti, 9.2).
+
+### 4.5 Üçgenleme: model, ölçek ve insan gözlemi (M21)
+**Neden:** Bir kararı yalnızca "model dedi, rehber onayladı" ikilisine bırakmak, ikisinin de aynı yöne yanılmasına açık. Üçüncü, bağımsız ve bilimsel geçerliği gösterilmiş bir kaynak kararı dengeler.
+
+**Üç kaynak:**
+1. **Model sinyali** (7. bölüm): devam, not, disiplin.
+2. **Geçerli ölçek** (dönemde bir, gönüllü, öğrenci doldurur): Türkçe uyarlaması yapılmış, geçerlik ve güvenirliği yayımlanmış iki ölçek adayı:
+   - **Okula aidiyet duygusu:** Goodenow'un ölçeği [K57]; lise öğrencileri için Türkçe uyarlaması var [K58].
+   - **Okula bağlılık (psikolojik ve bilişsel):** Appleton ve arkadaşlarının tanımına dayanan ölçeğin 6-12. sınıflar için Türkçe uyarlaması; 2.043 öğrenciyle doğrulayıcı faktör analizi [K61].
+   - Puanlama **kural tabanlı** (ölçeğin kendi anahtarıyla), LLM yok.
+   - **Referans aralığı:** Uyarlama çalışmasının yayımlanmış ortalama ve standart sapması varsa ona göre z-puanı; yoksa okulun kendi dağılımına göre yüzdelik dilim ("okul dağılımının alt %10'u"). Hangisinin kullanıldığı ekranda yazar. Aralık bir etiket değil, bir bağlamdır; "teşhis" kelimesi kullanılmaz.
+3. **Öğretmen gözlemi:** Öğretmenin "rehbere danış" derken seçtiği yapılandırılmış gözlem (derse katılım düştü, arkadaşlarından uzaklaştı, yorgun görünüyor...).
+
+**Neden ölçek modele girdi değil?** Girdi olursa bağımsız bir kontrol olmaktan çıkar; model zaten onu "biliyor" olur. Ayrı tutulunca üç kaynağın uyumu bilgi taşır.
+
+**Rehber ekranı (uyum matrisi):**
+| Durum | Ekranda | Rehbere öneri |
+|---|---|---|
+| Üçü aynı yönde | "Üç kaynak uyumlu" | Öncelik yüksek |
+| Model yüksek, ölçek ve gözlem normal | "Kaynaklar çelişiyor" | Önce veriyi kontrol et (ör. özürlü devamsızlık yanlış kodlanmış olabilir), öğrenciyle kısa görüşme |
+| Model düşük, ölçek düşük (aidiyet alt dilimde) | "Model görmüyor olabilir" | Kör nokta adayı (M13); notları iyi ama yalnızlaşan öğrenci |
+| Ölçek doldurulmamış | "Ölçek verisi yok" | Eksik veri risk sayılmaz |
+
+**Sınırlar (açıkça yazılır):**
+- Ölçeklerin Türkçe uyarlaması Türkçe okuma yeterliliğini varsayar. Türkçesi sınırlı öğrencide geçerlik belirsiz; ekranda bu not çıkar ve ölçek puanının gruplara göre dağılımı adalet panelinde izlenir.
+- Ölçek maddeleri yazarların kullanım iznine tabi. İzin alınana kadar altyapı (puanlama motoru, referans aralığı, sürümleme) hazırdır; demoda puanlar sentetik veriden gelir.
+- **Kullanılmayanlar ve nedeni:** Zekâ testleri ve klinik tarama araçları (ADR-024). Yüz, ses veya kamera ile duygu çıkarımı (AB YZ Yasası eğitim kurumlarında bunu yasaklıyor [K60]).
+
 ## 5. Veri modeli (ilk sürüm)
 ```
 okul(id, ad, il, ilce, tur, rehber_haftalik_kapasite)     -- multi-tenant anahtarı; kapasite varsayılan 8
 kullanici(id, okul_id, rol, ad, dil, sifre_hash)          -- veli için sifre_hash boş (4.3)
-ogrenci(id, okul_id, okul_no, takma_ad, sinif, cinsiyet, ses_grubu, gocmen_gecmisi,
-        veli_iletisim_tercihi)    -- cinsiyet/ses/göç yalnızca adalet analizi için; tercih: normal | once_rehber
+ogrenci(id, okul_id, okul_no, takma_ad, sinif, servis_guzergahi, cinsiyet, ses_grubu, gocmen_gecmisi,
+        veli_iletisim_tercihi)    -- servis_guzergahi isteğe bağlı; yapısal sinyal için (9.3)    -- cinsiyet/ses/göç yalnızca adalet analizi için; tercih: normal | once_rehber
 veli_ogrenci(veli_id, ogrenci_id)
 haftalik_ozellik(ogrenci_id, hafta, ozursuz_devamsizlik_gun, ozurlu_devamsizlik_gun,
                  turkce_notu, matematik_notu, diger_not_ortalamasi, ders_basarisizlik_sayisi,
                  disiplin_olay, checkin_dolduruldu, checkin_ruh_hali, checkin_aidiyet,
                  checkin_yardim_tercihi, ice_aktarim_id)
      -- özürlü devamsızlığın sebebi (rapor, hastalık) sisteme alınmaz, yalnızca gün sayısı
+devamsizlik_kaydi(ogrenci_id, tarih, tur, ice_aktarim_id)   -- tur: ozurlu | ozursuz; haftalık özellikler buradan türetilir; gün örüntüsü (9.3) için
 risk_skoru(id, ogrenci_id, hafta, olasilik, seviye, kademe, faktorler_json, model_surumu)
      -- olasilik hiçbir ekranda gösterilmez; kademe: acil | rehber | ogretmen_takibi | izleme | bekleyen
 vaka(id, ogrenci_id, acan_id, rehber_id, durum, kademe, llm_kapali, ogretmen_gozlemi, olusturma)
@@ -169,9 +222,18 @@ ogretmen_onerisi(id, ogrenci_id, ogretmen_id, sablon_kodu, gozlem_metni, durum, 
 mudahale_plani(id, vaka_id, taslak_json, onayli_json, uretici, onaylayan_id)
      -- uretici: claude | yerel | onbellek | sablon (rehbere rozet olarak gösterilir)
 mesaj(id, vaka_id, veli_id, dil, dil_durumu, taslak, geri_ceviri_tr, onayli_metin, uretici,
-      durum, yanit, ogrenciyle_gorusuldu, gorusme_gerekcesi)
+      durum, acilma_zamani, yanit, ogrenciyle_gorusuldu, gorusme_gerekcesi)
      -- dil: ISO 639 kodu (serbest); geri_ceviri_tr: rehberin okuyabilmesi için Türkçe karşılık
 veli_baglantisi(id, veli_id, ogrenci_id, token_hash, kod_hash, son_kullanma, kullanildi, yanlis_deneme)
+veli_engeli(id, veli_id, ogrenci_id, engel_kodlari, not_sifreli, dil, zaman, durum)   -- 4.4; not uygulama düzeyinde şifreli
+gorusme(id, vaka_id, veli_id, tercih_zaman, tercih_bicim, tercuman_gerekli, onerilen_slot, durum, gerceklesti)
+okul_gorusme_saati(id, okul_id, rehber_id, baslangic, bitis, bicim)   -- akşam ve telefon saatleri dahil
+olcek(id, ad, surum, kaynak_kodu, madde_sayisi, alt_boyutlar_json, referans_json, referans_turu, izin_durumu)
+     -- referans_turu: yayimlanmis_norm | okul_dagilimi
+olcek_yaniti(id, ogrenci_id, olcek_id, donem, alt_puanlar_json, tamamlandi, zaman)
+ogretmen_gozlemi(id, ogrenci_id, ogretmen_id, gozlem_kodlari, zaman)   -- yapılandırılmış; serbest metin yok
+yapisal_sinyal(id, okul_id, gruplama, grup_degeri, gosterge, etkilenen, grup_buyuklugu, p_duzeltilmis,
+               durum, ele_alan_id, ele_alma_notu)   -- gruplama: sinif | ders | servis_guzergahi | gun
      -- token ve kod yalnızca özet (hash) olarak saklanır
 mudahale_katalogu(id, okul_id, tur, kapsam, ad, aciklama, kosul, kanit_notu)
      -- kapsam: okul_ici (DYK, mentor, rehber görüşmesi) | okul_disi (belediye etüt merkezi, burs, servis, kırtasiye yardımı)
@@ -180,7 +242,8 @@ guvenlik_isareti(id, ogrenci_id, kaynak, kural_kodu, zaman, durum, ele_alan_id, 
 ice_aktarim(id, okul_id, yukleyen_id, dosya_adi, dosya_ozeti, satir, hatali_satir, durum, zaman)
      -- durum: onizleme | onaylandi | geri_alindi; geri alma bu kimlikli bütün satırları siler
 model_surumu(id, ad, egitim_zamani, ozellikler_json, metrikler_json, model_karti_yolu, etkin)
-denetim_logu(id, kullanici_id, eylem, hedef_tur, hedef_id, zaman)
+denetim_logu(id, kullanici_id, eylem, hedef_tur, hedef_id, zaman, onceki_ozet, ozet)
+     -- ozet = SHA-256(onceki_ozet + kayıt); zincir kurcalamayı görünür kılar (10.4)
 ```
 
 ## 6. API sözleşmesi (MVP)
@@ -203,6 +266,14 @@ denetim_logu(id, kullanici_id, eylem, hedef_tur, hedef_id, zaman)
 | `POST /veli/giris` | veli (oturumsuz) | Bağlantı jetonu + 6 haneli kod → kısa ömürlü veli oturumu. 5 yanlış denemede bağlantı kilitlenir |
 | `GET /veli/cocugum`, `GET /veli/mesajlar` | veli | Sade durum ve onaylanmış mesajlar (velinin dilinde, hazır yanıt düğmeleriyle) |
 | `POST /mesajlar/{id}/yanit` | veli | Hazır yanıt veya serbest metin |
+| `POST /veli/engel`, `POST /veli/gorusme-tercihi` | veli | Engel kodları, isteğe bağlı kısa not, görüşme zamanı/biçimi/tercüman (4.4). Not kırmızı bayrak denetiminden geçer |
+| `GET /rehber/gorusmeler`, `PUT /gorusmeler/{id}` | rehber | Velinin tercihine uyan saat önerisi, onay ve "gerçekleşti" kaydı |
+| `GET /rehber/aile-engelleri` | rehber | Vakalardaki engeller ve eşleşen okul dışı kaynaklar |
+| `GET /ogrenci/olcekler`, `POST /ogrenci/olcekler/{id}` | öğrenci | Dönem anketi; gönüllü; görünürlük sınırı metniyle (4.2, 4.5) |
+| `GET /rehber/ogrenciler/{id}/ucgen` | rehber | Model düzeyi, ölçek alt puanları ve referans aralığı, öğretmen gözlemi; uyum durumu |
+| `GET /yonetici/adalet/mudahale` | yönetici | Gruba göre müdahale hunisi, adım dönüşüm oranları, ulaşma süresi, en büyük kayıp adımı ve o gruptaki en sık engel (k ≥ 5) |
+| `GET /yonetici/yapisal-sinyaller`, `POST /yapisal-sinyaller/{id}/ele-al` | yönetici (öğretmen kendi sınıfı için okur) | Birlikte kötüleşen gruplar; ele alma notu |
+| `GET /yonetici/denetim/dogrula` | yönetici | Denetim logu hash zincirinin bütünlüğünü doğrular |
 | `POST /ogrenci/checkin` | öğrenci | Gönüllü check-in: ruh hali, aidiyet, yardım tercihi, isteğe bağlı not, "önce yalnızca rehber" tercihi. Sunucu önce kırmızı bayrak denetimini çalıştırır |
 | `GET /rehber/acil` | rehber | Kırmızı bayraklı vakalar |
 | `POST /guvenlik-isaretleri/{id}/ele-al` | rehber | Rehber işareti ele aldığını ve hangi adımı attığını kaydeder |
@@ -335,7 +406,8 @@ Bu yüzden **veli kendi dilini serbestçe seçer** ve sistem o dilde mesaj tasla
   - **Aynı kurallar yerel modelde de geçerli.** Veri makineden çıkmasa bile takma ad kuralı korunur. Böylece iki katman arasında davranış farkı oluşmaz ve günlüklerde gerçek ad görünmez.
 - **Son çare:** 8.1'deki zincir. Şablon kütüphanesinde faktörlere göre seçilen 12 şablon var, doğrulanmış üç dilde (Türkçe, Arapça, İngilizce). `DEMO_MODE=true` olduğunda 1. ve 2. katman atlanır.
 
-## 9. Adalet servisi: ölçüm ve yanlılık kaynağı teşhisi
+## 9. Adalet servisi ve yapısal sinyal
+### 9.1 Model adaleti: ölçüm ve yanlılık kaynağı teşhisi
 - **Gruplar:** cinsiyet, sosyoekonomik grup (sentetik), göç geçmişi (sentetik). Bu değişkenler modele girmez; yalnızca denetimde kullanılır.
 - **Metrikler:**
   - Grup bazında duyarlılık, yanlış pozitif oranı (YPO) ve **yanlış negatif oranı (YNO)** (`fairlearn.MetricFrame`)
@@ -354,6 +426,21 @@ Bu yüzden **veli kendi dilini serbestçe seçer** ve sistem o dilde mesaj tasla
   1. **Kaçırılanlar:** Sentetik veride gerçek etiket bilindiği için modelin "düşük" dediği ama aslında riskli olan öğrenciler, grup bazında (YNO).
   2. **Verisi olmayanlar:** 3 haftadır check-in doldurmayan öğrenciler. Doldurmamak risk sayılmıyor (4.2) ama model bu öğrencilerde aidiyet sinyalini göremiyor. Bu liste rehbere "sessiz öğrenciler" olarak gider.
 - **Sınır:** Diğer değişkenler grup bilgisini dolaylı taşıyabilir (proxy); teşhis bunu görünür kılmak için var ama her proxy'yi yakalayacağının garantisi yok. Model kartında açıkça yazılıyor [K19].
+
+### 9.2 Müdahale adaleti: destek herkese eşit ulaşıyor mu? (M18)
+Model adil olsa bile süreç adil olmayabilir. Aynı oranda doğru işaretlenen iki gruptan birine destek daha geç, daha az veya hiç ulaşmayabilir.
+- **Huni, gruba göre:** işaretlendi → vaka açıldı → plan onaylandı → veli mesajı açıldı → veli yanıt verdi → görüşme gerçekleşti → 4 hafta sonra özürsüz devamsızlık azaldı. Gruplar: göç geçmişi, veli dili, sosyoekonomik grup, cinsiyet.
+- **Ölçülenler:** her adımın dönüşüm oranı; **en büyük kayıp adımı** (grup ile okul geneli arasındaki fark en büyük olan adım); işaretlenmeden ilk veli temasına kadar geçen süre (zamanında ulaşma adaleti).
+- **Ailenin sesiyle bağlantı:** Kayıp adımında o grubun velilerinin en sık bildirdiği engel gösterilir. Örnek: *"Arapça mesaj alan ailelerde mesaj açılma oranı okul geneline yakın, ama görüşmeye gelme oranı belirgin biçimde düşük. Bu gruptaki velilerin en sık bildirdiği engel: mesai saatleri. Öneri: akşam veya telefon görüşme saatleri açın."*
+- **Mahremiyet:** En az 5 kişilik olmayan grup veya adım gösterilmez ("yetersiz veri").
+- **Sınır:** Bu ölçüm korelasyondur, nedensellik iddiası yok. Sentetik veride bilinçli bir mekanizma kurulur (göçmen ve vardiyalı çalışan ailelerde görüşmeye gelme düşük); demodaki oranlar gerçek okullar için iddia değildir.
+
+### 9.3 Yapısal sinyal: sorun bireyde mi, sistemde mi? (M20)
+Aynı servis güzergâhındaki öğrencilerin pazartesi devamsızlığı birlikte artıyorsa sebep büyük olasılıkla tek tek çocuklar değil, servis. Bunu bireysel risk olarak göstermek hem haksız hem işe yaramaz.
+- **Gruplamalar (yalnızca operasyonel):** sınıf, ders, servis güzergâhı, haftanın günü. Hassas grup değişkenleri (göç geçmişi, cinsiyet, sosyoekonomik durum) burada **kullanılmaz**; onlar 9.1 ve 9.2'nin konusu.
+- **Yöntem:** Her gruplama ve gösterge için (özürsüz devamsızlık, ders notu düşüşü) son 3 haftada kötüleşen öğrenci oranı, okulun aynı dönemdeki taban oranıyla karşılaştırılır (tek yönlü binom testi). Çok sayıda grup aynı anda test edildiği için yanlış alarmlar **Benjamini-Hochberg** yöntemiyle kontrol edilir (yanlış keşif oranı %10). Ek koşul: grup en az 5 öğrenci, en az 4 öğrenci etkilenmiş.
+- **Çıktı:** "9-B, matematik: 6 öğrencinin notu son 3 haftada birlikte düştü (sınıfın %24'ü; okul taban oranı %6)." Öğretmen kendi sınıfı için öğrenci adı olmadan görür; rehber listesiyle görür. Etkilenen öğrencinin rehber ekranında not: "Bu öğrencinin değişimi yapısal bir örüntünün parçası olabilir." Bireysel risk düzeyi değiştirilmez, yalnızca bağlam eklenir.
+- **Sınır:** İstatistiksel bir işaret, kanıt değil; sebebi yönetici araştırır ve ele alma notunu yazar.
 
 ## 10. Güvenlik ve KVKK
 
@@ -415,6 +502,16 @@ Bu yüzden **veli kendi dilini serbestçe seçer** ve sistem o dilde mesaj tasla
 | **Paylaşılan aile telefonu** | Veli oturumu kısa ömürlü (varsayılan 30 gün hatırlama, "bu cihazdan çık" düğmesi). Ekranda zaten skor ve check-in yok; yalnızca onaylı mesaj ve sade durum |
 | **Sahte mesajla dolandırıcılık (oltalama)** | Her mesajda sabit cümle: "KÖPRÜ sizden asla şifre, T.C. kimlik numarası veya ödeme istemez." Bağlantılar yalnızca okulun tek alan adından |
 
+### 10.4 YZ güvenliği ve kişisel veri güvenliği paketi (M22)
+| Konu | Önlem |
+|---|---|
+| **YZ güvenlik değerlendirme seti** | `ai/guvenlik_eval/` altında en az 40 vaka: istem enjeksiyonu (öğretmen notunda, velinin serbest notunda), kişisel veri sızıntısı (çıktıda ad, okul adı), teşhis ve suçlama dili, dil bazında anlam kayması (geri çeviriyle), kırmızı bayrak ifadesinin yazım hatası veya argoyla atlatılması. Her LLM katmanında (Claude, yerel) çalışır; sonuç tablosu `docs/inceleme/` altına yazılır ve sunumda gösterilir |
+| **Çıktı tarafı kişisel veri taraması** | Girdi maskelemenin yanında, LLM çıktısında gerçek ad, okul adı veya telefon numarası biçimi geçerse çıktı reddedilir ve bir sonraki katmana geçilir |
+| **Alan düzeyinde şifreleme** | Check-in serbest notu, velinin serbest notu ve kırmızı bayrak ele alma notları veritabanında AES-GCM ile şifreli (`cryptography`); anahtar `.env` dosyasında. Veritabanı dosyası kopyalansa bile bu metinler okunamaz |
+| **Kurcalamaya dayanıklı denetim logu** | Her log kaydı bir öncekinin özetini içerir (hash zinciri); yönetici bütünlüğü tek tıkla doğrular |
+| **Saklama ve silme** | Check-in ve veli serbest notları dönem sonunda silinir (`SAKLAMA_SURESI_GUN`); kullanılmış veli bağlantı jetonları silinir; içe aktarma geri alınabilir |
+| **Küçük grup koruması** | Yönetici panellerinde 5 kişiden küçük grup gösterilmez (k-anonimlik ilkesi) |
+
 ## 11. Ölçeklenebilirlik
 - **Yük profili:** Skorlama günde bir kez toplu olarak yapılıyor; 10.000 öğrenci tek bir CPU'da saniyeler içinde skorlanır. Okuma ağırlıklı bir panel. Tepe noktası veli bildirimleri sırasında oluşuyor.
 - **Darboğaz LLM çağrıları.** Kuyruk (gelecek fazda Redis + RQ) ile yönetilecek. Acil olmayan toplu mesajlar Message Batches ile işlenebilir (%50 maliyet). Sistem istemi önbelleği maliyeti ve gecikmeyi düşürüyor.
@@ -449,6 +546,9 @@ backend/
   app/services/llm/       gecit.py (zincir + devre kesici + doğrulayıcı), saglayicilar/{claude,yerel,onbellek,sablon}.py
   app/services/guvenlik/  kirmizi_bayrak.py (kural listesi; LLM'siz), veli_baglantisi.py (jeton + kod)
   app/services/triyaj/    kademelendirme, kapasite, öğretmen öneri şablonları
+  app/services/aile/      veli engeli, görüşme tercihi, görüşme saatleri (4.4)
+  app/services/olcek/     ölçek puanlama motoru, referans aralığı, üçgenleme (4.5)
+  app/services/guvenlik/  ... + sifreleme.py (alan şifreleme), denetim_zinciri.py
   app/services/ice_aktarim/ csv/xlsx okuma, sütun eşleme, doğrulama, geri alma
   app/templates/          fallback mesaj şablonları (yalnızca doğrulanmış diller: tr, ar, en)
   app/onbellek/           onaylanmış demo yanıtları (JSON)
@@ -457,5 +557,7 @@ ai/
   sentetik.py             sentetik veri üreteci (+ içe aktarma şablonunda 200 öğrencilik CSV)
   egit.py                 model eğitimi + kalibrasyon + model kartı (v1 ve Türkçe notu ayrı ele alınmış v2)
   model_karti.md
+  yapisal_sinyal.py       binom testi + Benjamini-Hochberg (ai-ml; backend servisten çağırır)
+  guvenlik_eval/          YZ güvenlik değerlendirme seti (M22)
 docker-compose.yml
 ```

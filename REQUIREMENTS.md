@@ -74,7 +74,7 @@ macOS / Linux için aynı adımlar geçerli; yalnızca etkinleştirme komutu `so
 ---
 
 ## B. İşlevsel gereksinimler (MVP)
-Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M17 ile birebir eşleşiyor.
+Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M22 ile birebir eşleşiyor.
 
 | Kod | Gereksinim |
 |---|---|
@@ -95,6 +95,11 @@ Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M17 ile birebir e
 | FR-15 | İnternet yokken plan ve mesaj taslağı yerel modelden üretilir (M15) |
 | FR-16 | Yönetici CSV/XLSX dosyasıyla toplu öğrenci verisi yükler: önizleme, hatalı satır raporu, sütun eşleme, kimlik numarası sütunu reddi, geri alma; özürlü ve özürsüz devamsızlık ayrı (M16) |
 | FR-17 | Veli şifresiz girer: tek kullanımlık bağlantı + 6 haneli kod; 72 saat, tek kullanım, 5 yanlış denemede kilit (M17) |
+| FR-18 | Yönetici müdahale hunisini gruba göre, adım dönüşüm oranları, en büyük kayıp adımı, ulaşma süresi ve o gruptaki en sık aile engeliyle görür; 5 kişiden küçük grup gösterilmez (M18) |
+| FR-19 | Veli kendi dilinde engel ve görüşme tercihi bildirir; rehber uyan görüşme saatini önerir; engel kodları plana girer; veli notu kırmızı bayrak denetiminden geçer (M19) |
+| FR-20 | Sistem operasyonel gruplarda birlikte kötüleşmeyi binom testi ve Benjamini-Hochberg düzeltmesiyle bulur; bireysel risk düzeyini değiştirmez (M20) |
+| FR-21 | Öğrenci dönem anketini gönüllü doldurur; puan kural tabanlı ve referans aralıklı; rehber model, ölçek ve öğretmen gözlemini yan yana ve uyum durumuyla görür (M21) |
+| FR-22 | YZ güvenlik değerlendirme seti her LLM katmanında çalışır ve rapor üretir; LLM çıktısı kişisel veri için taranır; hassas serbest metinler şifreli; denetim logu doğrulanabilir (M22) |
 
 ## C. İşlevsel olmayan gereksinimler
 | Kod | Gereksinim | Ölçüt |
@@ -108,6 +113,8 @@ Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M17 ile birebir e
 | NFR-7 Dayanıklılık | LLM hatası veya internet kesintisi demoyu durdurmaz | Taklit (mock) testleri, Wi-Fi kapalı prova |
 | NFR-12 Rol bazlı bilgi izolasyonu | Her rolün API yanıtı yalnızca o rolün görebileceği alanları içerir (`04` 4.1) | Rol başına yanıt şeması testleri |
 | NFR-13 Dosya ve bağlantı güvenliği | `04` 10.3'teki önlemler | pytest + guvenlik-etik incelemesi |
+| NFR-14 YZ güvenliği | Güvenlik değerlendirme setinde kişisel veri sızıntısı ve kırmızı bayrak atlatma vakalarının tamamı engelleniyor; diğer vakalarda sonuç raporlanıyor | `ai/guvenlik_eval/` raporu |
+| NFR-15 Küçük grup koruması | Yönetici görünümlerinde k ≥ 5 | pytest |
 | NFR-11 Ağ güvenliği | LAN'a yalnızca Next.js (3000) açık; FastAPI, PostgreSQL ve Ollama yalnızca 127.0.0.1 | Kapı taraması, guvenlik-etik incelemesi |
 | NFR-8 Taşınabilirlik | Tek komutla kurulum; Docker yoksa SQLite | Bu dosyanın A bölümü |
 | NFR-9 Tekrarlanabilirlik | Sentetik veri ve model sabit seed ile üretilir | Aynı seed ile aynı metrikler |
@@ -132,3 +139,5 @@ Ayrıntılar ve açıklamalar `.env.example` dosyasında.
 | `DEVAMSIZLIK_OZURSUZ_SINIR`, `DEVAMSIZLIK_TOPLAM_SINIR` | Yönetmelik sınırı uyarısı; 2013 metnine göre 10 ve 30, gerçek kullanımdan önce doğrulanacak |
 | `ICE_AKTARMA_MAKS_MB`, `ICE_AKTARMA_MAKS_SATIR` | İçe aktarma sınırları (ADR-020) |
 | `VELI_BAGLANTI_SURE_SAAT`, `VELI_KOD_MAKS_DENEME`, `VELI_OTURUM_GUN` | Veli bağlantısı (ADR-021) |
+| `ALAN_SIFRELEME_ANAHTARI`, `SAKLAMA_SURESI_GUN` | Alan şifreleme (değer `.env` dosyasında, repoya girmez) ve serbest not saklama süresi (ADR-025) |
+| `YAPISAL_FDR`, `YAPISAL_MIN_GRUP`, `YAPISAL_MIN_ETKILENEN`, `KUCUK_GRUP_ESIGI` | Yapısal sinyal (ADR-023) ve küçük grup koruması |

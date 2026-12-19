@@ -19,6 +19,7 @@ Sen KÖPRÜ'nün AI/ML mühendisisin. scikit-learn, pandas, fairlearn ve Claude 
    - Bazı öğrencilerde check-in'i bilinçli olarak eksik bırak ("sessiz öğrenciler", M13).
    - Sonuç etiketi: "terk riski".
    - Gruplar: cinsiyet, sosyoekonomik grup, göç geçmişi. Gruplar arasında **bilinçli ve belgelenmiş** bir veri dengesizliği ekle ki adalet paneli gösterecek bir şey bulsun.
+   - **Ek mekanizmalar (hepsi belgelenir):** günlük devamsızlık kaydı; bir servis güzergâhında pazartesi devamsızlığının birlikte arttığı yapısal örüntü (M20); aidiyet ve bağlılık ölçek puanları (risk etiketiyle ilişkili ama modelden bağımsız gürültülü, M21); veli engelleri ve görüşme davranışı: göçmen ve vardiyalı çalışan ailelerde mesaj açılma normal, görüşmeye gelme düşük, en sık engel mesai saati (M18, M19).
    - Bütün varsayımları `ai/model_karti.md` dosyasına yaz.
 2. **`ai/egit.py`:**
    - L2 düzenlemeli lojistik regresyon ve kalibrasyon. Hassas grup değişkenleri **girdi değildir**.
@@ -42,7 +43,11 @@ Sen KÖPRÜ'nün AI/ML mühendisisin. scikit-learn, pandas, fairlearn ve Claude 
    - Yasaklı kelime listesi ve bunu denetleyen fonksiyon.
    - 10 vakalık bir değerlendirme seti: girdi + beklenen özellikler ("katalog dışı müdahale önermemeli" gibi).
 6. **Yerel model seçimi (ADR-010):** Aynı 10 vakalık seti Qwen3-14B ve Gemma 3 12B (4-bit, Ollama) ile çalıştır: şema uyumu, yasaklı kelime ihlali, yanıt süresi; insan puanı için tablo hazırla. Sonucu `ai/yerel_model_degerlendirme.md` dosyasına yaz ve `OLLAMA_MODEL` önerisini orkestratöre bildir.
-7. **Önbellek:** Deniz senaryosu için Claude çıktılarını üret, insan onayından sonra `backend/app/onbellek/` altına JSON olarak koy.
+7. **Yapısal sinyal (`ai/yapisal_sinyal.py`, ADR-023):** operasyonel gruplamalarda tek yönlü binom testi (`scipy.stats.binomtest`) + Benjamini-Hochberg (`statsmodels.stats.multitest.multipletests`, `fdr_bh`); en az 5 kişilik grup, en az 4 etkilenen. Hassas grup değişkeni kullanma. Örüntü kurulmamış bir sentetik veriyle yanlış sinyal oranını ölç ve model kartına yaz.
+8. **Müdahale adaleti (M18):** gruba göre huni, adım dönüşüm oranları, en büyük kayıp adımı, ilk temasa kadar geçen süre; k < 5 olan hücreleri `None` döndür.
+9. **Ölçek puanlama (M21):** ölçek anahtarına göre alt boyut puanları; referans aralığı (yayımlanmış norm varsa z-puanı, yoksa okul dağılımında yüzdelik); üçgenleme uyum kuralları (`docs/04` 4.5). Ölçek puanını risk modeline girdi yapma. Zekâ testi veya klinik araç ekleme (ADR-024).
+10. **YZ güvenlik değerlendirme seti (`ai/guvenlik_eval/`, M22):** en az 40 vaka (istem enjeksiyonu, kişisel veri sızıntısı, teşhis/suçlama dili, dil bazında anlam kayması, kırmızı bayrak atlatma); her vakada beklenen davranış; Claude ve yerel model için çalıştırıcı; sonuç tablosu.
+11. **Önbellek:** Deniz senaryosu için Claude çıktılarını üret, insan onayından sonra `backend/app/onbellek/` altına JSON olarak koy.
 
 ## Kurallar
 - Risk kararını LLM'e verdirme.

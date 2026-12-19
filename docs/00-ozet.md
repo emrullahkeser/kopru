@@ -1,9 +1,11 @@
 # 00 — Yönetici Özeti: KÖPRÜ
 
 ## Tek cümle
-**KÖPRÜ**, okul terki riski taşıyan öğrenciyi açıklanabilir bir modelle görünür kılar. Ardından rehber öğretmenin onayladığı bir müdahale planına ve velinin kendi dilinde aldığı "tek somut adım" mesajına dönüştürür. Bütün bunları yaparken modelin hangi gruplarda yanıldığını ve bunun hangi özellikten kaynaklandığını yöneticiye açıkça gösterir.
+**KÖPRÜ, okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen bir eğitim ekosistemidir. Okul terki bu kopukluğun en görünür sonucu; başarımızı onunla ölçüyoruz.**
 
-**Nasıl çalışır (tek paragraf):** Okul elindeki veriyi CSV/Excel olarak bir kez yükler; öğretmenden ek veri girişi beklenmez. Model öğrencileri kademelendirir ve iş yükü rehberin haftalık kapasitesine göre kesilir. Sınıf öğretmeni skor görmez; "son 3 haftada 5 gün özürsüz devamsızlık, ders çıkışında 2 dakika konuşun" gibi bir gözlem ve eylem görür. Rehber YZ'nin taslağını düzenleyip onaylar. Veli şifresiz, tek kullanımlık bir bağlantıyla kendi dilinde tek bir kart açar. Öğrenci gönüllü check-in'de kimin neyi göreceğini bilir ve isterse önce yalnızca rehberle konuşur.
+Nasıl: **KÖPRÜ**, okul terki riski taşıyan öğrenciyi açıklanabilir bir modelle görünür kılar. Ardından rehber öğretmenin onayladığı bir müdahale planına ve velinin kendi dilinde aldığı "tek somut adım" mesajına dönüştürür. Bütün bunları yaparken modelin hangi gruplarda yanıldığını ve bunun hangi özellikten kaynaklandığını yöneticiye açıkça gösterir.
+
+**Nasıl çalışır (tek paragraf):** Okul elindeki veriyi CSV/Excel olarak bir kez yükler; öğretmenden ek veri girişi beklenmez. Model öğrencileri kademelendirir ve iş yükü rehberin haftalık kapasitesine göre kesilir. Sınıf öğretmeni skor görmez; "son 3 haftada 5 gün özürsüz devamsızlık, ders çıkışında 2 dakika konuşun" gibi bir gözlem ve eylem görür. Rehber YZ'nin taslağını düzenleyip onaylar. Veli şifresiz, tek kullanımlık bir bağlantıyla kendi dilinde tek bir kart açar. Öğrenci gönüllü check-in'de kimin neyi göreceğini bilir ve isterse önce yalnızca rehberle konuşur. Veli de okula engelini (mesai saati, ulaşım, dil) ve görüşme tercihini söyler. Rehber kararını model, geçerli bir ölçek ve öğretmen gözlemiyle üç kaynaktan verir. Yönetici hem modelin kime haksızlık ettiğini hem de desteğin her gruba eşit ulaşıp ulaşmadığını görür; sorun bireyde değil sistemdeyse (aynı servis güzergâhı, aynı ders) bunu da görür.
 
 ## Neden bu sorun?
 - Türkiye erken okul terkinde **Avrupa'da 1.** sırada: 18-24 yaşta %17,9, AB ortalaması %9,1 [K1][K2]. 14-17 yaşta okullaşma %87,09 [K3].
@@ -14,9 +16,10 @@
 ## Neden bu çözüm? (karar matrisi özeti)
 Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın aday MESEM defteri 350. Test edilen beş ağırlık senaryosunun hepsinde KÖPRÜ önde kaldı (`02`).
 
-**Kapsam:**
-- **Çekirdek:** Okul Terkini Önleme (Tema 2), Ailenin Eğitime Katılımı (Tema 3).
-- **Entegre:** Öğretmeni Güçlendiren YZ, Adil YZ, Duygusal ve Sosyal Destek.
+**Kapsam (Tema 3 merkezli, ADR-022):**
+- **Kimlik: Alt Tema 3, Adil ve Güçlü Eğitim Ekosistemi.** Ailenin Eğitime Katılımı (çift yönlü veli kanalı), Adil YZ (model adaleti + müdahale adaleti), Öğretmeni Güçlendiren YZ (triyaj, skorsuz öneri, yapısal sinyal).
+- **Sorun ve kuzey yıldızı metrik: Alt Tema 2.** Okul Terkini Önleme; Duygusal ve Sosyal Destek (check-in, dönem anketi, kırmızı bayrak).
+- Dijital Okuryazarlık kapsam iddiasına alınmadı; yalnızca "düşük dijital okuryazarlığa göre tasarım" ilkesi var.
 
 ## Temel tasarım ilkeleri (güncel)
 | İlke | Ne demek | Kayıt |
@@ -26,7 +29,12 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 | Kim neyi görür? | Sayısal olasılık hiçbir ekranda yok. Öğretmen skor ve check-in görmez; veli ve öğrenci skor görmez; check-in'i yalnızca rehber görür | `04` 4.1, ADR-018 |
 | Rehberin kapasitesine göre çalışır | Haftalık kota (varsayılan 8); orta düzey vakalar öğretmene öneri olarak gider; kapasite açığı raporlanır | `04` 7.1, ADR-018 |
 | Güven olmadan sinyal olmaz | Check-in gönüllü, görünürlük sınırı dürüstçe yazılı, "önce yalnızca rehber" seçeneği, check-in veli mesajına girmez | `04` 4.2, ADR-018 |
-| Adalet ölçülür, kaynağına inilir | YPO, YNO, ABROCA + yanlılık kaynağı teşhisi; eşik kaydırılmaz, gruba özel eşik yok | `04` 9, ADR-019 |
+| Adalet ölçülür, kaynağına inilir | YPO, YNO, ABROCA + yanlılık kaynağı teşhisi; eşik kaydırılmaz, gruba özel eşik yok | `04` 9.1, ADR-019 |
+| Destek de adil olmalı | Huni gruba göre: destek kime, ne kadar hızlı ulaşıyor; en büyük kayıp adımı ve o gruptaki aile engeli | `04` 9.2, ADR-022 |
+| Aile alıcı değil ortak | Veli engelini ve görüşme tercihini kendi dilinde söyler; okul akşam/telefon saati açabilir | `04` 4.4, ADR-022 |
+| Bireyi suçlama, sistemi gör | Birlikte kötüleşen gruplar (servis, ders, gün) istatistiksel olarak bulunur, çoklu test düzeltmesiyle | `04` 9.3, ADR-023 |
+| Üç kaynaklı karar | Model + geçerli ölçek + öğretmen gözlemi; zekâ testi ve klinik araç yok | `04` 4.5, ADR-024 |
+| Güvenlik ölçülür | 40+ vakalık YZ güvenlik değerlendirme seti, çıktıda kişisel veri taraması, alan şifreleme, hash zincirli log | `04` 10.4, ADR-025 |
 | Önce güvenlik | Kırmızı bayrakta bütün YZ katmanları kapalı; veliye otomatik hiçbir şey gitmez | `04` 8.4, ADR-012 |
 | İnternetsiz de çalışır | Claude → yerel model → önbellek → şablon; her çıktı aynı doğrulayıcıdan geçer | `04` 8.1, ADR-010 |
 | Herkesin diliyle | Arayüz Türkçe; veli mesajı herhangi bir dilde (Türkçe, Arapça, İngilizce doğrulanmış; diğerleri deneysel, Türkçe geri çeviriyle) | `04` 8.3, ADR-014, ADR-017 |
@@ -40,13 +48,13 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 | [02-fikir-havuzu-ve-secim.md](02-fikir-havuzu-ve-secim.md) | 6 fikir, karar matrisi, duyarlılık analizi, seçim gerekçesi |
 | [03-rakip-ve-ozgunluk.md](03-rakip-ve-ozgunluk.md) | MEB EUS, MEBİ, e-Okul, Panorama ve diğerleri; özgünlük iddiası |
 | [04-muhendislik-mimarisi.md](04-muhendislik-mimarisi.md) | Mimari, veri akışı, rol menüleri, API, model, LLM katmanı, adalet, KVKK, ölçek, teknoloji yığını |
-| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M17 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
+| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M22 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
 | [06-riskler-ve-b-plani.md](06-riskler-ve-b-plani.md) | En kritik 3 risk, fallback stratejileri ve diğer riskler tablosu |
 | [07-startup-ve-buyume.md](07-startup-ve-buyume.md) | Segmentler, iş modeli, pazar yöntemi, büyüme gerekçeleri |
-| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 29 jüri sorusu |
+| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 34 jüri sorusu |
 | [09-ajan-orkestrasyonu.md](09-ajan-orkestrasyonu.md) | Personalar, akış, devir protokolü (Avenor esinli) |
 | [10-hazirlik-ve-gecis-kontrolu.md](10-hazirlik-ve-gecis-kontrolu.md) | Hackathon öncesi yapılacaklar ve kodlamaya geçiş denetimi |
-| [kaynakca.md](kaynakca.md) | 55 kaynak ve her birinin doğrulama durumu |
+| [kaynakca.md](kaynakca.md) | 62 kaynak ve her birinin doğrulama durumu |
 | [DECISIONS.md](DECISIONS.md), [PROGRESS.md](PROGRESS.md) | Karar kayıtları ve orkestratör durumu |
 | [../REQUIREMENTS.md](../REQUIREMENTS.md), [../CLAUDE.md](../CLAUDE.md) | Gereksinimler, kurulum, orkestratör kuralları |
 
@@ -55,9 +63,9 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 ## Uyum kontrol listesi
 
 ### Kesin kurallar
-- [x] **1. Kapsam zorunluluğu:** Çekirdekte iki alan doğrudan var (Okul Terkini Önleme, Ailenin Eğitime Katılımı), üç alan entegre. Özgün katman: kapalı müdahale döngüsü, yanlılığın kaynağını gösteren adalet paneli, rehber kapasitesine göre triyaj ve rol bazlı bilgi izolasyonu (`02` 5-6. bölümler, `03` 2. bölüm: on katman).
+- [x] **1. Kapsam zorunluluğu:** Kimlik Alt Tema 3 (Ailenin Eğitime Katılımı, Adil YZ, Öğretmeni Güçlendiren YZ); sorun ve ölçüt Alt Tema 2 (Okul Terkini Önleme, Duygusal ve Sosyal Destek). Toplam beş alan. Özgün katman: kapalı müdahale döngüsü, yanlılığın kaynağını gösteren adalet paneli, rehber kapasitesine göre triyaj ve rol bazlı bilgi izolasyonu (`02` 5-6. bölümler, `03` 2. bölüm: on beş katman).
 - [x] **2. Gerçekçilik:** Somut kullanıcılar (öğretmen, rehber, veli, öğrenci, müdür), günlük hayattaki karşılığı (velinin telefonuna gelen mesaj, rehberin vaka listesi) ve 24 saatlik MVP planı (`05`).
-- [x] **3. Delil ve kaynakça:** 55 numaralı kaynak (K1-K56, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
+- [x] **3. Delil ve kaynakça:** 62 numaralı kaynak (K1-K63, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
 - [x] **4. Mühendislik derinliği:** Veri akışı, mimari, teknoloji gerekçeleri ve ödünleşimler, darboğazlar, ölçeklenebilirlik, güvenlik ve KVKK (`04`, `06`).
 
 ### Seçilen konu için mühendislik bölümü (5. madde)
@@ -85,5 +93,6 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 3. Arapça mesajlar için anadili konuşan bir gözden geçiren (Türkçe ve İngilizceyi ekip kontrol ediyor).
 4. Kişi-persona eşleşmesi (`05` 3. bölüm önerisi).
 5. Rehber haftalık kapasitesinin varsayılanı (öneri: 8; okul ayarlayabiliyor).
+6. Ölçek yazarlarından kullanım izni (aidiyet ve okula bağlılık ölçekleri). İzin gelene kadar altyapı hazır, puanlar sentetik.
 
 **Gerçek alan aşamasına bırakılanlar (hackathonu engellemez):** hukukçu ve psikolojik danışman desteği (zorunlu), KVKK md. 9 aktarım yolu (ADR-016), devamsızlık sınırlarının güncel yönetmelikten doğrulanması [K54], gerçek e-Okul dışa aktarma biçiminin görülmesi, veli bağlantısının SMS ile gönderimi.

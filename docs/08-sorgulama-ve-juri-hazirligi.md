@@ -12,6 +12,8 @@
 | Duyarlılığı önceleyen eşik | Riskli öğrenciyi kaçırmayız | Yanlış pozitif artar; rehberin yükü artar | Kapasite odaklı triyaj yükü sınırlıyor; adalet panelinde YPO ve YNO birlikte izleniyor |
 | Yöneticiye eşik kaydırıcısı vermemek | Göçmen öğrenciyi "daha az alarm" uğruna desteksiz bırakmayı ve gruba özel eşiği engelliyor | Hızlı bir "düzeltme" düğmesi yok; düzeltme yeniden eğitim gerektiriyor | Yanlılık kaynağı teşhisi + hazır aday model (v2) + salt okunur "ne olur?" simülasyonu |
 | Öğretmene skor göstermemek | Beklenti etkisi ve damgalama azalıyor [K56] | Öğretmen "neden bu öğrenci?" diye sorabilir; şeffaflık talebi | Öğretmen somut gözlemi (gün sayısı, not) görüyor; ayrıntı için rehbere danışıyor |
+| Zekâ testi yerine geçerli aidiyet/bağlılık ölçeği | Değiştirilebilir ve eyleme dönük etkenleri ölçüyor; damgalama ve dil yanlılığı riski düşük; okulda uygulanabilir | Ölçek kendi beyanı; öğrenci yanıltabilir; Türkçesi sınırlı öğrencide geçerlik belirsiz | Üçgenleme (tek başına karar vermiyor), gönüllülük, ölçek puanının gruplara göre dağılımı izleniyor |
+| Yapısal sinyal | Sistem kaynaklı sorunu bireye yüklemiyor | Çoklu testte yanlış alarm riski | Benjamini-Hochberg, en küçük grup şartı, yanlış sinyal oranının ölçülmesi |
 | Rehber kapasitesine göre kota | Sistem kullanılabilir kalıyor, alarm yorgunluğu yok | Kota dışında kalan yüksek düzeyli öğrenci bekleyebilir | Bekleyenler görünür ve öğretmen takibinde; rehber elle öne alabiliyor; kapasite açığı yöneticiye raporlanıyor |
 | Veliye şifresiz bağlantı | Giriş engeli kalkıyor; kayıt ve uygulama yok | Bağlantı iletilirse başkası açabilir | Ayrı kanaldan kod, tek kullanım, 72 saat, kilit; ekranda skor ve check-in zaten yok |
 | Sentetik veri | KVKK uyumlu, hemen kullanılabilir | Gerçeklik iddiası yok | Açık çerçeveleme, model kartı, UCI karşılaştırması |
@@ -43,13 +45,14 @@ Sunumda sorun sayılarla değil, sistemin bugün kaçırdığı **somut durumlar
 - **Erken okul terki oranı** Eurostat'ın ikincil aktarımından alındı [K2]. Birincil tablodan teyit edilmeli.
 
 ## 3. Bilerek yapmadıklarımız
-- Duygu analizi veya yüz tanıma gibi gözetim teknolojileri kullanmıyoruz.
+- Duygu analizi veya yüz tanıma gibi gözetim teknolojileri kullanmıyoruz. AB YZ Yasası eğitim kurumlarında biyometrik veriden duygu çıkarımını yasaklıyor [K60]; Türkiye'de bağlayıcı değil ama doğru ölçüt.
+- Zekâ testi ve klinik tarama aracı kullanmıyoruz (ADR-024); yerine Türkçe uyarlaması olan aidiyet ve okula bağlılık ölçekleri var.
 - Teşhis koyan bir "YZ psikolog" yapmıyoruz. Check-in yalnızca rehbere sinyal veriyor.
 - Öğrencinin sosyal medyasını veya konum verisini kullanmıyoruz.
 - Otomatik mesaj göndermiyoruz; her mesajda insan onayı var.
 - Kırmızı bayrak taşıyan vakada YZ kullanmıyoruz ve veliye otomatik bildirim yapmıyoruz.
 
-## 4. Olası jüri soruları ve cevaplarımız (29 soru)
+## 4. Olası jüri soruları ve cevaplarımız (34 soru)
 1. **"MEB EUS'tan farkınız ne?"** EUS riski tespit ediyor; kamuya açık bilgilere göre müdahale, veli ve etki takibi katmanı yok [K4][K5]. Biz tespitten sonrasını yapıyoruz ve EUS'u girdi olarak alabilecek şekilde tasarlıyoruz.
 2. **"Panorama zaten var."** ABD'de var ve satın alınıyor [K34]; bu pazarın gerçek olduğunu gösteriyor. Türkiye'ye özgü KVKK, dil, MEB etik uyumu ve görünür adalet bizim farkımız.
 3. **"Modeliniz gerçek veriyle mi eğitildi?"** Hayır, bilerek. Reşit olmayanların verisi demo için kullanılamaz. Hat UCI'deki gerçek bir veri setinde doğrulandı; o verinin bağlam farkını da söylüyoruz [K21].
@@ -81,6 +84,12 @@ Sunumda sorun sayılarla değil, sistemin bugün kaçırdığı **somut durumlar
 27. **"Öğretmen neden skoru görmüyor? Daha şeffaf olmaz mı?"** Öğretmen beklentisinin öğrenci performansını etkileyebildiği biliniyor [K56]. "Bu öğrenci %80 riskli" bilgisi öğretmene bir eylem vermiyor, bir etiket veriyor. Öğretmen somut gözlemi (gün sayısı, not) ve ne yapabileceğini görüyor; model açıklamasını rehber görüyor.
 28. **"Veriyi kim girecek?"** Kimse yeniden girmeyecek. Okul idaresi elindeki dosyayı CSV/Excel olarak yüklüyor; sistem sütunları eşliyor, hatalı satırları gösteriyor, kimlik numarası gibi gereksiz sütunları reddediyor. e-Okul'un açık bir API'si olmadığı için doğrudan entegrasyon kurumsal izin gerektiriyor; o gelecek faz.
 29. **"Veli e-Okul'a bile giremiyor, sizinkine nasıl girecek?"** Şifre yok, kayıt yok, uygulama yok. Okulun verdiği tek kullanımlık bağlantı ve kısa bir kodla tek bir kart açılıyor: velinin dilinde mesaj ve iki-üç büyük düğme.
+
+30. **"Bu bir okul terki aracı değil mi? Neden Tema 3 diyorsunuz?"** Okul terki çözmek istediğimiz sorunun en görünür sonucu ve başarımızı onunla ölçüyoruz. Ama çözdüğümüz şey okul, aile ve öğretmen arasındaki kopukluk: veliyi ortak yapan çift yönlü kanal, öğretmeni yormayan triyaj ve desteğin her gruba eşit ulaşıp ulaşmadığını ölçen adalet. Bunlar Tema 3'ün üç alanı.
+31. **"Neden zekâ testi veya psikolojik test kullanmıyorsunuz? Daha bilimsel olmaz mı?"** Bilimsel ölçümü kullanıyoruz, ama doğru aracı seçerek. Zekâ testi değişmeyen bir özelliği ölçer, ne yapılacağını söylemez; okul terkini ise değiştirilebilir etkenler (devam, aidiyet, bağlılık) belirler. Zekâ testleri dil ve kültür yükü taşır, iki dilli çocukta yeteneği düşük gösterebilir [K63]; yani tam ölçmeye çalıştığımız yanlılığı büyütür. Uygulanması RAM'ın uzman kurulunun işidir [K62]. Bunun yerine Türkçe uyarlaması yapılmış aidiyet ve okula bağlılık ölçeklerini [K57][K58][K61] üçüncü bağımsız kaynak olarak kullanıyoruz.
+32. **"Müdahale adaleti ne demek, model adaletinden farkı ne?"** Model iki grubu aynı doğrulukla işaretlese bile destek birine geç veya hiç ulaşmayabilir. Biz huniyi gruba göre kırıyoruz ve en büyük kayıp adımını gösteriyoruz; demoda bu, Arapça mesaj alan ailelerin mesajı okuyup görüşmeye gelememesi ve en sık engelin mesai saati olması.
+33. **"Yapısal sinyal yanlış alarm üretmez mi? Onlarca grubu test ediyorsunuz."** Ediyoruz, bu yüzden çoklu test düzeltmesi (Benjamini-Hochberg) uyguluyor, en az 5 kişilik grup ve en az 4 etkilenen öğrenci şartı koyuyoruz. Örüntü kurulmamış sentetik veride yanlış sinyal oranını testle ölçüyoruz. Sinyal kanıt değil; sebebi yönetici araştırıyor.
+34. **"YZ güvenliğini nasıl kanıtlıyorsunuz?"** Kırk vakadan fazla bir saldırı ve hata setimiz var: istem enjeksiyonu, kişisel veri sızıntısı, teşhis dili, dil bazında anlam kayması, kırmızı bayrağın argoyla atlatılması. Set her LLM katmanında çalışıyor ve sonuç tablosunu gösteriyoruz; geçemediğimiz vakaları da saklamıyoruz.
 
 ## 5. Puanlamada önemli olabilecek ek noktalar (tahmin)
 - **Etik ve veri güvenliği:** çocuk verisi olduğu için jürinin hassas olması bekleniyor.

@@ -35,14 +35,14 @@
 - **Sorumlu:** P3 (AI/ML).
 
 ### Risk 3 — Beş rol arayüzünün 24 saate sığmaması ve entegrasyon kayması
-- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Kapsam 4. turda bilinçli olarak genişletildi (M16 içe aktarma, M17 veli bağlantısı, triyaj ve yanlılık teşhisi; ADR-018 - ADR-021). Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
+- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Kapsam 4. ve 5. turlarda bilinçli olarak genişletildi (M16-M22; ADR-018 - ADR-025). Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
 - **Etkisi:** Demo sabahı yarım kalmış ekranlar.
 - **Önlem:**
   - Menüler tek bir **rol-menü tablosundan** üretiliyor; ortak bileşen kütüphanesi (shadcn) kullanılıyor.
   - OpenAPI'den otomatik üretilen tipli istemci var; sözleşme kayması derleme hatası olarak görünüyor.
   - Saat 8 ve 16'da kontrol noktaları var.
   - Saat 16'dan sonra yeni özellik dondurulur.
-- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm, 11 adım). Kırmızı bayrak, insan onayı, yasaklı kelime denetimi, rol bazlı bilgi izolasyonu ve check-in verisinin veli mesajına girmemesi hiçbir koşulda kesilmez. Veli bağlantısı kesilebilir ama yarım uygulanamaz. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
+- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm, 16 adım). Kırmızı bayrak, insan onayı, yasaklı kelime denetimi, rol bazlı bilgi izolasyonu ve check-in verisinin veli mesajına girmemesi hiçbir koşulda kesilmez. Veli bağlantısı kesilebilir ama yarım uygulanamaz. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
 - **Sorumlu:** P4 (Ürün/QA) zamanı tutar, P1 ve P2 uygular.
 
 ## Diğer riskler (daha düşük olasılık veya etki)
@@ -60,6 +60,11 @@
 | e-Okul'dan alınan dosyanın sütun biçiminin beklenenden farklı olması | KÖPRÜ şablonu + sütun eşleme ekranı; demoda "e-Okul dosyası" iddiası kurulmuyor |
 | Veli bağlantısının ele geçirilmesi veya kod tahmini | Tek kullanımlık, 72 saatlik, özeti saklanan jeton + ayrı kanaldan 6 haneli kod; 5 yanlış denemede kilit; oran sınırı (`04` 10.3) |
 | Devamsızlık yönetmelik sınırlarının değişmiş olması | Sınırlar kodda sabit değil, ayar; gerçek kullanımdan önce güncel Resmî Gazete metninden doğrulanacak [K54] |
+| Yapısal sinyalin yanlış alarm üretmesi (çoklu test) | Benjamini-Hochberg (yanlış keşif oranı %10), en az 5 kişilik grup ve 4 etkilenen öğrenci; örüntüsüz veride yanlış sinyal oranı testle ölçülüyor (`04` 9.3) |
+| Ölçek puanının etiket gibi kullanılması veya Türkçesi sınırlı öğrencide yanlış okunması | Yalnızca rehber görür; "teşhis" dili yok; dil yeterliliği notu; ölçek modele girdi değil, üçgenlemenin bir ayağı (`04` 4.5) |
+| Ölçek kullanım izninin alınamaması | Altyapı ölçekten bağımsız; izin gelene kadar puanlar sentetik; gerekirse başka bir uyarlanmış ölçek |
+| Velinin serbest notunda koruma gerektiren bir ifade | Kırmızı bayrak kural listesi velinin notuna da uygulanır; not LLM'e otomatik gitmez (`04` 4.4) |
+| Müdahale adaleti panelinin küçük gruplarda kişiyi belli etmesi | 5 kişiden küçük grup ve adım gösterilmez |
 | PostgreSQL kurulum sorunu | SQLModel ile tek satırlık geçişle SQLite |
 | Arapça çıktının kalitesini doğrulayamamak | Rehber ekranında Türkçe geri çeviri; anadili konuşan biri bulunamazsa Arapça da "deneysel" etiketiyle gösterilir veya kesme listesine alınır |
 | LLM'in teşhis veya suçlayıcı dil üretmesi | Sistem istemi kuralları, otomatik yasaklı kelime denetimi ve zorunlu insan onayı |

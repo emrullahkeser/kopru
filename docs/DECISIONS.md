@@ -119,3 +119,30 @@
 - **Bağlam:** Veliden kayıt olup şifre oluşturması beklenirse kanal işlemez. Önerilen "çocuğun doğum yılı" ikinci faktör olarak tahmin edilebilir (9. sınıfta birkaç olasılık).
 - **Karar:** Rehber tek kullanımlık bağlantı (demoda QR) ve ayrı kanaldan verilen 6 haneli kod üretir. Jeton 32 bayt, yalnızca SHA-256 özeti saklanır, 72 saat, tek kullanım; 5 yanlış denemede kilit; oran sınırı; URL'de kişisel veri yok; her mesajda oltalama uyarısı. Giriş sonrası velinin dilinde tek kart; "sesli dinle" esnek ek.
 - **Sonuçlar:** M17 eklendi. Gerçek kullanımda bağlantı SMS ile gider (gelecek faz). M17 kesilebilir ama yarım uygulanamaz.
+
+## ADR-022: Kimlik Tema 3 merkezli; müdahale adaleti ve ailenin sesi
+- **Bağlam (19.12.2026, 5. tur, kullanıcı kararı):** Anlatım "okul terkini önleme aracı" gibi duruyordu; ekip Tema 3'e yoğunlaşmak ve özgün değer katmak istedi.
+- **Karar:** Ürünün kimliği: okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen bir eğitim ekosistemi. Okul terki kuzey yıldızı metrik ve kanıt zemini. Eklenenler: **müdahale adaleti** (huni gruba göre, en büyük kayıp adımı, ulaşma süresi; `04` 9.2, M18) ve **ailenin sesi** (velinin dilinde engel ve görüşme tercihi, akşam/telefon görüşme saatleri; `04` 4.4, M19).
+- **Değerlendirilen ve reddedilen:** Dijital Okuryazarlık alanını kapsam iddiasına eklemek (araştırmada Türkiye'deki ölçüsü belirsiz bulundu; zorlama görünür).
+- **Sonuçlar:** Demo ve sunum anlatısı "kopukluk" üzerine kuruldu. Veli engelleri kişisel veri: yalnızca rehber görür, yönetici en az 5 kişilik toplu sayıları görür. Velinin serbest notu LLM'e otomatik gitmez, kırmızı bayrak denetiminden geçer.
+
+## ADR-023: Yapısal sinyal: binom testi + Benjamini-Hochberg
+- **Bağlam:** Sistem kaynaklı sorunlar (servis, ders, gün) bireysel risk gibi görünür ve çocuğu haksız yere işaretler.
+- **Karar:** Operasyonel gruplamalarda (sınıf, ders, servis güzergâhı, gün) kötüleşen öğrenci oranı okul taban oranıyla tek yönlü binom testiyle karşılaştırılır; çoklu test için Benjamini-Hochberg (yanlış keşif oranı %10); en az 5 kişilik grup, en az 4 etkilenen. Hassas grup değişkenleri burada kullanılmaz. Bireysel risk düzeyi değişmez, bağlam notu eklenir (`04` 9.3, M20).
+- **Değerlendirilen ve reddedilen:** Kümeleme (k-means vb.): sonuçları açıklamak ve yanlış alarmı denetlemek zor. Düzeltmesiz p-değeri: onlarca grupta yanlış alarm kaçınılmaz.
+- **Sonuçlar:** Günlük devamsızlık kaydı (`devamsizlik_kaydi`) ve isteğe bağlı servis güzergâhı veri modeline girdi; içe aktarma şablonu buna göre genişledi. `scipy` ve `statsmodels` bağımlılığı.
+
+## ADR-024: Zekâ testi yerine geçerli ölçek katmanı ve üçgenleme
+- **Bağlam:** Kullanıcı, kararı yalnızca YZ ve insanın ikilisine bırakmamak için zekâ testi gibi bilimsel ölçümlerin sisteme eklenip referans aralıkları oluşturulmasını önerdi. Amaç (bağımsız, bilimsel bir dayanak) doğru; araç seçimi değerlendirildi.
+- **Karar:** Zekâ testi ve klinik tarama araçları **kullanılmaz**. Yerine Türkçe uyarlaması yapılmış, geçerlik ve güvenirliği yayımlanmış **okula aidiyet** [K57][K58] ve **okula bağlılık** [K61] ölçekleri dönemde bir, gönüllü olarak uygulanır. Puanlama kural tabanlıdır; referans aralığı yayımlanmış norm veya okul dağılımıdır (hangisi olduğu yazılır). Ölçek modele girdi değildir; rehber ekranında model, ölçek ve öğretmen gözlemi yan yana durur ve uyum durumu gösterilir (`04` 4.5, M21).
+- **Zekâ testinin reddedilme gerekçeleri:**
+  1. Eyleme dönük değil: değişmeyen bir özelliği ölçer; okul terkini belirleyen değiştirilebilir etkenler (devam, aidiyet, bağlılık) için ne yapılacağını söylemez.
+  2. Yanlılığı büyütür: dil ve kültür yükü taşır, iki dilli çocukta yeteneği düşük gösterebilir [K63]; adalet panelinde ölçtüğümüz yanlılığı sisteme taşır.
+  3. Yetki: eğitsel değerlendirme ve tanılama RAM'lardaki özel eğitim değerlendirme kurulunun işidir [K62]; bir okul yazılımının uygulayacağı bir şey değil.
+  4. Etiketleme ve gizlilik: sonuç öğrenciyi kalıcı olarak etiketler; psikolojik değerlendirme sonuçları sağlık verisi niteliği taşıyabilir (KVKK md. 6) [K33].
+- **Sonuçlar:** Ölçek maddeleri yazar iznine tabi; izin gelene kadar altyapı hazır, puanlar sentetik. Türkçesi sınırlı öğrencide geçerlik belirsizliği ekranda yazar; ölçek puanının gruplara göre dağılımı izlenir. Kullanıcı farklı karar verirse bu ADR yeniden açılır.
+
+## ADR-025: YZ güvenliği ve kişisel veri güvenliği paketi
+- **Bağlam:** Kullanıcı YZ güvenliğinin ve kişisel güvenliğin bütün teknik imkânlarla ele alınmasını istedi. Güvenlik iddiası jüri önünde ölçülmüş sonuçla desteklenmeli.
+- **Karar:** (1) En az 40 vakalık YZ güvenlik değerlendirme seti (istem enjeksiyonu, kişisel veri sızıntısı, teşhis dili, dil bazında anlam kayması, kırmızı bayrağın atlatılması) her LLM katmanında çalışır; sonuç tablosu `docs/inceleme/` altına yazılır. (2) LLM çıktısında kişisel veri taraması. (3) Hassas serbest metinler AES-GCM ile alan düzeyinde şifreli (`cryptography`). (4) Denetim logu hash zinciriyle kurcalamaya dayanıklı. (5) Serbest notlar için saklama süresi. (6) Yönetici görünümlerinde k ≥ 5 (`04` 10.4, M22).
+- **Sonuçlar:** Setin ilk 20 vakası ve çıktı taraması kesme listesine girmez. Şifreleme ve log zinciri gerekirse slaytta tasarım olarak anlatılır.

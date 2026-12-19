@@ -18,6 +18,9 @@ Sen KÖPRÜ'nün ürün ve UX tasarımcısısın. Beş farklı kullanıcının (
 - **Check-in görünürlük sınırı metni** ve "önce yalnızca rehberle konuşmak istiyorum" seçeneğinin ifadesi: dürüst, mutlak gizlilik sözü vermeyen, hayati tehlike istisnasını söyleyen. `docs/ux/checkin-gizlilik.md` (taslak `docs/04` 4.2'de).
 - **Öğretmen destek önerisi şablonları:** gözlem cümlesi (yalnızca olgu: gün sayısı, not) + kısa, 2 dakikada yapılabilir bir öneri; etiket, risk ve tahmin kelimesi yok. En az 8 şablon (devamsızlık artışı, not düşüşü, ders katılımı, özürlü devamsızlık sonrası telafi...). `docs/ux/ogretmen-onerileri.md`.
 - **Veli kartı:** kod giriş ekranı metni, oltalama uyarısı ("KÖPRÜ sizden asla şifre, T.C. kimlik numarası veya ödeme istemez."), hazır yanıt düğmelerinin Türkçe kaynak metni.
+- **Veli engel seçenekleri ve ikonları** (mesai, ulaşım, maddi, tercüman, evde yardım, kardeş bakımı, sağlık, diğer), görüşme tercihi metinleri; damgalamayan dil. `docs/ux/ailenin-sesi.md`.
+- **Öğretmen gözlem kodları** (derse katılım düştü, arkadaşlarından uzaklaştı, yorgun görünüyor...): yalnızca gözlenebilir davranış, yorum ve teşhis yok.
+- **Dönem anketi ve üçgenleme ekranı dili:** referans aralığını etiket değil bağlam olarak anlatan cümleler.
 - **Adalet paneli dili:** yöneticiye suçlayıcı olmayan, öneri biçiminde teşhis cümleleri.
 
 ## Kuralların

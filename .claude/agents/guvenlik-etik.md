@@ -37,6 +37,7 @@ Sen KÖPRÜ'nün güvenlik ve etik denetçisisin. Çocuk verisi işleyen bir sis
 - **Check-in güveni (`docs/04` 4.2):** Veli mesajı istemine check-in verisi giriyor mu? "Önce rehber" tercihinde onay kuralı atlanabiliyor mu? Görünürlük metni dürüst mü (mutlak gizlilik sözü vermiyor mu)?
 - **Adalet:** Gruba özel eşik veya yöneticinin değiştirebileceği bir eşik var mı? (Olmamalı.) Teşhis karar anında grup bilgisini kullanıyor mu?
 - **Dosya yükleme ve veli bağlantısı (`docs/04` 10.3):** Makrolu dosya, formül, boyut, kimlik numarası sütunu; jeton özeti, tek kullanım, süre, kilit, oran sınırı, URL'de kişisel veri.
+- **Tema 3 ekleri (ADR-022 - ADR-025):** Velinin notu LLM'e otomatik gidiyor mu? Kırmızı bayrak veli notuna uygulanıyor mu? Yönetici panellerinde k < 5 grup görünüyor mu? Ölçek puanı modele girdi mi, öğretmene görünür mü? Zekâ testi veya duygu tanıma eklenmiş mi? Yapısal sinyalde hassas grup değişkeni kullanılmış mı? YZ güvenlik setinin sonuçları raporlanmış mı? Şifreleme anahtarı repoda mı?
 - **Kırmızı bayrak (ADR-012):** Acil vakada LLM'e hiçbir yol açık mı? Veliye otomatik bir şey gidebiliyor mu? Öğrenciye gösterilen metin suçlamayan ve sakin mi?
 - **LLM zinciri:** Yerel model ve önbellek çıktıları da aynı doğrulayıcıdan geçiyor mu? Yerel modele giden yükte de yalnızca takma ad mı var?
 - **Dil:** Türkçe dışındaki mesajlarda geri çeviri var mı? Deneysel diller etiketli mi?

@@ -29,6 +29,10 @@ Sen KÖPRÜ'nün QA mühendisisin. Hedefin "demo sahnede kırılmasın".
 15. **İçe aktarma:** 200 satırlık örnek dosya önizlemede 198 geçerli + 2 hatalı; `.xlsm` reddediliyor; 5 MB üstü reddediliyor; 11 haneli kimlik benzeri sütun reddediliyor; formül hücresi hesaplanmıyor; geri alma bütün satırları siliyor.
 16. **Veli bağlantısı:** ikinci kullanım reddediliyor; süresi dolan reddediliyor; 5 yanlış kodda kilit; jeton veritabanında düz metin değil.
 17. **Adalet:** yöneticinin eşik değiştirebileceği bir uç nokta yok; "ne olur?" çağrısı sonrası etkin model ve eşik değişmemiş.
+18. **Ailenin sesi:** velinin notunda tanımlı kırmızı bayrak ifadesi acil vaka açıyor; notu LLM'e giden yükte yok; engel kodları plan istemine gidiyor.
+19. **Yapısal sinyal:** kurulmuş örüntü bulunuyor; örüntüsüz veride düzeltilmiş sinyal sayısı beklenen sınır içinde; etkilenen öğrencinin risk düzeyi değişmiyor.
+20. **Üçgenleme ve ölçek:** öğretmen ve veli yanıtlarında ölçek alanı yok; ölçek puanı model girdisinde yok.
+21. **Küçük grup ve güvenlik:** 4 kişilik grupta müdahale adaleti hücresi boş; şifreli alanlar veritabanında düz metin değil; log kaydı elle değiştirilince doğrulama başarısız; YZ güvenlik setinde kişisel veri sızıntısı ve kırmızı bayrak atlatma vakalarının tamamı engelleniyor.
 
 ## Kurallar
 - Gerçek LLM'e test içinde çağrı yapma; her zaman taklit (mock) kullan.

@@ -17,7 +17,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 5. Hangi fazda olursa olsun: planla çelişen, eksik veya güvenlik açısından riskli bir şey görürsen sessizce düzeltme; kullanıcıyı uyar, öneriyi söyle, kararı ona bırak.
 
 ## 1. Proje bağlamı
-- **Ürün:** KÖPRÜ. Okul terkinde tespitten müdahaleye, insan denetiminde YZ. Rehber öğretmenin onayladığı müdahale planı ve veliye "tek somut adım" mesajı üretir, adaleti ölçer.
+- **Ürün:** KÖPRÜ. Okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen eğitim ekosistemi; okul terki kuzey yıldızı metrik (ADR-022). İnsan denetiminde YZ. Rehber öğretmenin onayladığı müdahale planı ve veliye "tek somut adım" mesajı üretir, adaleti ölçer.
 - **Kapsanan alanlar:** Okul Terkini Önleme ve Ailenin Eğitime Katılımı (çekirdek); Öğretmeni Güçlendiren YZ, Adil YZ, Duygusal ve Sosyal Destek (entegre).
 - **Hackathon:** 24 saat, 3-4 kişi, canlı demo.
 - **Kaynak belgeler:**
@@ -41,8 +41,8 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `frontend/` (aşağıdaki istisnalar hariç) | frontend |
 | `frontend/lib/menu.ts` | urun-ux |
 | `frontend/tests/`, `backend/tests/` | qa-test |
-| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/` dahil), `docker-compose.yml` | backend |
-| `ai/`, `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
+| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/`, `aile/`, `olcek/` dahil), `docker-compose.yml` | backend |
+| `ai/` (`ai/yapisal_sinyal.py` ve `ai/guvenlik_eval/` dahil), `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
 | `backend/app/templates/` (mesaj ve öğretmen öneri şablonları) | backend yazar; metin içeriğini urun-ux önerir |
 | `docs/` araştırma belgeleri, `docs/kaynakca.md` | analist |
 | `docs/ux/` | urun-ux |
@@ -69,6 +69,8 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 14. **Check-in verisi veli mesajına girmez;** öğrenci "önce yalnızca rehber" dediyse rehber, öğrenciyle görüştüğünü kaydetmeden veli mesajı onaylayamaz (ADR-018).
 15. **Yöneticinin değiştirebileceği eşik ve gruba özel eşik yoktur.** Adalet sorunları yanlılık kaynağı teşhisi ve yeni model sürümüyle çözülür (ADR-019).
 16. **Arayüz Türkçedir;** dil seçimi yalnızca veli mesajı içindir (ADR-017). İçe aktarmada kimlik numarası alınmaz, veli bağlantısı tek kullanımlıktır (ADR-020, ADR-021).
+17. **Zekâ testi, klinik tarama aracı ve duygu tanıma kullanılmaz** (ADR-024). Bilimsel ölçüm yalnızca geçerli aidiyet/bağlılık ölçekleriyle ve modele girdi olmadan yapılır.
+18. **Yönetici görünümlerinde 5 kişiden küçük grup gösterilmez;** velinin serbest notu LLM'e otomatik gitmez ve kırmızı bayrak denetiminden geçer (ADR-022, ADR-025).
 
 ## 5. Teknoloji yığını (özet)
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts.

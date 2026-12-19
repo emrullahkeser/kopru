@@ -16,7 +16,9 @@
 
 **Yöntem notu:** Özel okul yazılımlarının özellik listeleri kamuya açık tanıtımlardan ve uygulama mağazası kayıtlarından okundu. Satış demosu alınmadı. "Yapmıyor" dediğimiz şeyler "kamuya açık bilgide görünmüyor" anlamında. Jüri karşısında da bu şekilde ifade edilmeli.
 
-## 2. Özgünlük iddiamız (on katman)
+## 2. Özgünlük iddiamız (on beş katman)
+
+**Çerçeve:** KÖPRÜ bir erken uyarı aracı değil; okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen bir ekosistem. Aşağıdaki 10-14. katmanlar bu kimliği taşıyor.
 1. **Kapalı müdahale döngüsü:** Tespit → plan → onay → veli adımı → takip → etkinin geri bildirimi. Oregon verisi tespitin tek başına sınırlı kaldığını gösteriyor [K13]. Biz döngüyü kapatmayı hedefliyoruz.
 2. **"Tek somut adım" veli mesajı:** Bergman ve Chan'ın mekanizması (velinin yanlış bildiği bilgiyi düzeltmek) [K10] ile Türkiye'deki ham veri sunumu [K36] arasındaki boşluğu dolduruyor. Mesaj velinin dilinde ve okuma düzeyinde, "ne yapabilirsiniz" cümlesiyle bitiyor.
 3. **Görünür adalet ve yanlılığın kaynağı:** Risk modelinin cinsiyete, sosyoekonomik duruma ve göç geçmişine göre duyarlılık, yanlış alarm ve kaçırma oranları yöneticiye gösteriliyor (ABROCA dahil) [K20]. Fark ölçülmekle kalmıyor, **hangi özellikten kaynaklandığı** gösteriliyor (ör. göç geçmişli öğrencide Türkçe dersi notu dil yeterliliğini ölçüyor olabilir). Çözüm gruba özel eşik değil, özelliğin düzeltilmesi; çünkü eşik oynatmak o gruptaki riskli öğrenciyi kaçırır. Literatürde Türkiye bağlamı neredeyse hiç yok [K19]. Bu bir katkı fırsatı.
@@ -26,7 +28,12 @@
 7. **Veri okulda kalabilir:** Aynı sistem internet olmadan, dizüstündeki yerel modelle çalışıyor (demoda Wi-Fi kapatılarak gösteriliyor). Kamu kurulumunda öğrenci verisinin yurt dışına hiç çıkmaması bir yapılandırma seçeneği.
 8. **Rehberin kapasitesine göre çalışan sistem:** Liste uzadıkça bırakılan bir alarm aracı değil; iş yükü okulun haftalık rehber kapasitesine göre kesiliyor, orta düzey vakalar sınıf öğretmenine skorsuz bir gözlem ve kısa bir öneri olarak gidiyor. Kapasite açığı da sayıyla görünür oluyor.
 9. **Öğretmene etiket değil eylem:** Sınıf öğretmeni risk skoru ve check-in görmüyor; "son 3 haftada 5 gün özürsüz devamsızlık, ders çıkışında 2 dakika konuşun" gibi somut bir gözlem ve eylem görüyor. Öğretmen beklentisi etkisi tasarımla azaltılıyor [K56].
-10. **EUS ile rekabet değil, tamamlama:** KÖPRÜ, EUS'un ürettiği risk listesini girdi olarak alabilecek şekilde tasarlanıyor (gelecek faz entegrasyonu). Bu kamu tarafında satışı kolaylaştırıyor.
+10. **Müdahale adaleti:** Adalet yalnızca modelin hata oranında değil, desteğin her gruba ne kadar ve ne kadar hızlı ulaştığında ölçülüyor; en büyük kayıp adımı ve o gruptaki aile engeli gösteriliyor. Eğitimde YZ adaleti literatürü ağırlıkla model hatasına odaklanıyor [K19]; süreç adaleti bizim katkımız.
+11. **Çift yönlü veli kanalı:** Okul velinin neden gelemediğini (mesai, ulaşım, dil) ilk kez yapılandırılmış biçimde öğreniyor ve görüşmeyi velinin saatine taşıyabiliyor [K59].
+12. **Yapısal sinyal:** Birlikte kötüleşen gruplar (servis güzergâhı, ders, gün) çoklu test düzeltmesiyle bulunuyor; sistem kaynaklı sorun tek tek çocukların riski gibi gösterilmiyor.
+13. **Üç kaynaklı karar:** Model, Türkçe uyarlaması yapılmış geçerli bir ölçek [K57][K58][K61] ve öğretmen gözlemi yan yana; çeliştiklerinde sistem bunu söylüyor.
+14. **Ölçülmüş güvenlik:** 40+ vakalık YZ güvenlik değerlendirme seti her LLM katmanında çalışıyor; sonuç jüriye tablo olarak gösteriliyor.
+15. **EUS ile rekabet değil, tamamlama:** KÖPRÜ, EUS'un ürettiği risk listesini girdi olarak alabilecek şekilde tasarlanıyor (gelecek faz entegrasyonu). Bu kamu tarafında satışı kolaylaştırıyor.
 
 ## 3. Jürinin muhtemel itirazları ve cevaplarımız
 - **"Panorama zaten bunu yapıyor."** Evet, ve bu iyi bir haber: model ABD'de eyalet ölçeğinde satın alınıyor [K34], yani pazar gerçek. Bizim farkımız Türkiye'ye uyarlanmış bir ürün olmak: KVKK, açık uçlu veli dili (Türkçe, Arapça, İngilizce doğrulanmış), MEB YZ Etik Kılavuzu uyumu [K9], EUS'u tamamlama ve adaletin görünür olması.

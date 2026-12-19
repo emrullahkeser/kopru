@@ -26,6 +26,9 @@ Sen KÖPRÜ'nün frontend geliştiricisisin. Next.js (App Router), TypeScript, T
 - **Öğrenci check-in:** formun başında urun-ux'un görünürlük sınırı metni; her soru atlanabilir; "önce yalnızca rehberle konuşmak istiyorum" seçeneği.
 - **Veli girişi:** bağlantı açılınca yalnızca 6 haneli kod alanı (büyük, sayısal klavye `inputmode="numeric"`); sonra tek kart. Rehber ekranında QR üretimi istemci tarafında (`qrcode` kütüphanesi), bağlantı başka servise gönderilmez.
 - **İçe aktarma ekranı:** sürükle-bırak, sütun eşleme, önizleme tablosu, hatalı satır listesi, onay ve geri al.
+- **Veli "Bize Söyleyin":** ikonlu, velinin dilinde engel çoklu seçimi ve görüşme tercihi; en fazla 280 karakter not.
+- **Rehber üçgenleme kartı:** model düzeyi, ölçek alt puanları ve referans aralığı (türü yazılı), öğretmen gözlemi; uyum durumu rozeti ("Üç kaynak uyumlu" / "Kaynaklar çelişiyor" / "Model görmüyor olabilir"); "teşhis" kelimesi yok.
+- **Yönetici:** "Yapısal Sinyaller" listesi; adalet panelinde "Model adaleti" ve "Müdahale adaleti" sekmeleri; k < 5 hücreler "yetersiz veri" olarak gösterilir; denetim logu "bütünlüğü doğrula" düğmesi.
 - **Adalet paneli:** eşik kaydırıcısı **yok**. Grup çubukları (YPO, YNO), yanlılık kaynağı açıklaması, v1/v2 yan yana, salt okunur "ne olur?" simülasyonu açıkça "yalnızca gösterim" etiketiyle.
 - Acil (kırmızı bayrak) vakada plan ve mesaj üretim düğmeleri yoktur; yerine koruma süreci kontrol listesi gösterilir. Öğrencinin göreceği güvenlik ekranının metni urun-ux'tan gelir.
 
