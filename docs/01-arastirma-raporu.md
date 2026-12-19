@@ -1,5 +1,7 @@
 # 01 — Araştırma Raporu: İki Tema, 12 Alan
 
+> **Not (20.12.2026):** Ürün kapsamı değişti (ADR-032). Bu belge ilk araştırmadır; okul terki ve aile katılımı bulguları problem tanımında hâlâ geçerlidir. Geçerli mimari `docs/04`.
+
 > **Bu belgenin amacı:** İki alt temadaki 12 alanı aynı ölçütlerle taramak. Her alan için dört soruya cevap arandı:
 > 1. Türkiye'de ölçülebilir bir sorun var mı?
 > 2. Çözüm yaklaşımının işe yaradığına dair kanıt var mı?

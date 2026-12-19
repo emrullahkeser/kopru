@@ -29,4 +29,6 @@ Notlar:
 ## Bekleyen doğrulamalar
 | Dosya | Ne bekleniyor | Kaynakçada | Durum |
 |---|---|---|---|
-| [oecd-pisa-2022-turkiye.md](oecd-pisa-2022-turkiye.md) | PISA 2022 Türkiye zorbalık, güvende hissetme, aidiyet ve okul kaçırma oranları | K71 | Bekliyor |
+| [olcekler.md](olcekler.md) | ÇEDDÖ'nün açık adı ve kaynağı; ortaokul ölçeği | ADR-041 | Bekliyor |
+| [veri-lisanslari.md](veri-lisanslari.md) | Veri seti ve model lisansları | K91, K92, K96 | Bekliyor |
+| [oecd-pisa-2022-turkiye.md](oecd-pisa-2022-turkiye.md) | PISA 2022 Türkiye oranları (eski kapsam; isteğe bağlı, sunum kanıtı) | K71 | İsteğe bağlı |

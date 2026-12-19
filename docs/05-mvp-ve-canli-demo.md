@@ -1,115 +1,69 @@
-# 05 — Hackathon MVP Kapsamı ve Canlı Demo Senaryosu
+# 05 — MVP, Canlı Demo ve Kesme Listesi (geçerli sürüm, ADR-032 sonrası)
 
-> **Kısıtlar:** 24 saat, 3-4 kişi ve Claude Code ajanları. Kural basit: **demo akışında görünmeyen hiçbir şey MVP'ye girmiyor.** Tek istisna güvenlik ve gizlilik kuralları (M14 kırmızı bayrak, rol bazlı bilgi izolasyonu): demoda gösterilmese de testle kanıtlanmak zorunda.
->
-> **Kapsam notu (19.12.2026):** Ekip 24 saatin bu kapsamı taşıyabileceğini değerlendirdi ve kalite, güvenlik ve yapıdan ödün vermeden iş yükünü artırmayı seçti. M16 ve M17 eklendi; M3, M4, M8, M9 yeniden tanımlandı (ADR-018 - ADR-021). İkinci genişletmede ürünün kimliği Tema 3'e (adil ve güçlü eğitim ekosistemi) taşındı; M18-M22 eklendi (ADR-022 - ADR-025). Üçüncü genişletmede başlık sadeleşti, okul güvenliği (M23) ve gerçek veriyle doğrulama (M24) eklendi (ADR-026 - ADR-028); ardından yanıt kalitesi (M25) ve zorbalığın çok kaynaklı doğrulanması (M26) eklendi (ADR-029 - ADR-031). Kesme listesi buna göre yeniden sıralandı.
+> Eski özellik listesi (eski M1-M26) `docs/arsiv/05-mvp-ve-canli-demo.md` içindedir ve geçerli değildir.
+> Teknik ayrıntı: `docs/04`. Gereksinim eşlemesi: `REQUIREMENTS.md`.
 
-## 1. Kesinlikle çalışacak çekirdek (olmazsa olmaz)
-| # | Özellik | Rol | Kabul ölçütü |
+## 1. MVP özellikleri ve kabul ölçütleri
+| No | Özellik | Rol | Kabul ölçütü |
 |---|---|---|---|
-| M1 | Giriş ve rol değiştirici (tohumlanmış personel kullanıcıları) | personel | Her rol farklı sol menü ve farklı ana sayfa görüyor; bütün arayüz metinleri Türkçe |
-| M2 | Sentetik veri ve eğitilmiş model | sistem | `python ai/egit.py` çalışınca model v1, aday model v2 ve model kartı üretiliyor; 1 okul, 8 sınıf, 200 öğrenci; özürlü ve özürsüz devamsızlık ayrı; sentetik veri içe aktarma şablonunda bir CSV olarak da yazılıyor |
-| M3 | Öğretmen destek önerileri (skorsuz) | öğretmen | Kartlarda yalnızca somut gözlem ve şablon öneri var. `GET /ogretmen/destek-onerileri` yanıtında olasılık, seviye, kademe veya check-in alanı **yok** (testle kanıtlanıyor). "Yaptım" ve "Rehbere danış" çalışıyor |
-| M4 | Kapasite odaklı triyaj ve vaka listesi | sistem → rehber | Acil vakalar kota dışı en üstte; rehber vakası sayısı okulun haftalık kapasitesini (varsayılan 8) aşmıyor; kalanlar öğretmen takibi veya "bekleyen" olarak görünür; rehber kademe değiştirebiliyor (gerekçe zorunlu, loglanıyor) |
-| M5 | Müdahale planı taslağı (LLM + şablon fallback) | rehber | 10 saniyenin altında, şemaya uygun plan; düzenlenip onaylanabiliyor |
-| M6 | Veli mesajı taslağı ve onay: velinin seçtiği dilde (doğrulanmış: kolay okunur Türkçe, Arapça, İngilizce; deneysel: diğer diller) | rehber | Onaylanmadan veliye görünmüyor; teşhis dili yasağı uygulanıyor; Türkçe dışındaki her mesajda rehber Türkçe geri çeviriyi yan yana görüyor; istemde check-in verisi yok (testle kanıtlanıyor) |
-| M7 | Veli mesaj kartı (mobil) ve yanıt | veli | 375 piksel genişlikte kusursuz; mesaj ve 2-3 hazır yanıt düğmesi velinin dilinde; tek dokunuşla yanıt |
-| M8 | Öğrenci haftalık check-in'i | öğrenci | Formun başında görünürlük sınırı metni; bütün sorular atlanabilir; "önce yalnızca rehberle konuşmak istiyorum" seçeneği; gönderim yeniden skorlamaya yansıyor; doldurmamak risk girdisi değil |
-| M9 | Adalet paneli: yanlılık kaynağı teşhisi ve müdahale hunisi | yönetici | Grup bazında duyarlılık, YPO, YNO ve ABROCA; politika sınırını aşan grupta farkı en çok açıklayan özellik sıralı gösteriliyor; v1 ve v2 modeli yan yana; salt okunur "ne olur?" simülasyonu; **yöneticinin değiştirebileceği bir eşik yok** |
-| M10 | Demo modu anahtarı ve sistem durumu | yönetici | LLM kapalıyken sistem şablonlarla çalışıyor; etkin katman ekranda görünüyor |
-| M11 | Okul dışı kaynak haritası | rehber → veli | Katalogda en az 5 okul dışı kaynak (etüt merkezi, burs, servis, kırtasiye, aile danışma); ekonomik faktörlü vakada plan bunlardan birini önerebiliyor |
-| M12 | Öğrencinin sesi | öğrenci → rehber | Check-in'deki "bana en çok ne yardımcı olur?" cevabı plan ekranında görünüyor ve LLM'e yapılandırılmış girdi oluyor |
-| M13 | Kör nokta uyarısı | yönetici, rehber | Adalet panelinde kaçırılanlar (YNO) grup bazında; 3 haftadır check-in doldurmayanlar "Sessiz Öğrenciler" listesinde |
-| M14 | Kırmızı bayrak protokolü (**kesilmez**) | öğrenci → rehber | Tanımlı ifadeyle gönderilen check-in acil vaka açıyor; o vakada plan/mesaj üretimi kapalı (409); hiçbir LLM'e istek gitmiyor (testle kanıtlanıyor) |
-| M15 | Yerel model katmanı (Ollama) | sistem | Wi-Fi kapalıyken plan taslağı yerel modelden 20 saniyenin altında geliyor ve "Yerel model" rozetiyle gösteriliyor |
-| M16 | CSV/XLSX toplu içe aktarma | yönetici | 200 öğrencilik dosya tek yüklemede önizlemeye geliyor; hatalı satırlar satır numarası ve sebebiyle listeleniyor; sütun eşleme ekranı var; kimlik numarasına benzeyen sütun içeren dosya reddediliyor; onaydan sonra skorlama ve triyaj kendiliğinden çalışıyor; içe aktarma tek tıkla geri alınabiliyor |
-| M17 | Veli şifresiz girişi | rehber → veli | Rehber tek kullanımlık bağlantı (QR) ve 6 haneli kod üretiyor; bağlantı ikinci kez kullanılamıyor; 72 saatte doluyor; 5 yanlış kodda kilitleniyor; URL'de kişisel veri yok (hepsi testle kanıtlanıyor) |
-| M18 | Müdahale adaleti | yönetici | Huni gruba göre (göç geçmişi, veli dili, sosyoekonomik, cinsiyet) kırılıyor; her adımın dönüşüm oranı, en büyük kayıp adımı ve ilk temasa kadar geçen süre görünüyor; kayıp adımında o grubun en sık bildirdiği aile engeli yazıyor; 5 kişiden küçük grup gösterilmiyor |
-| M19 | Ailenin sesi | veli → rehber | Veli kendi dilinde engel (çoklu seçim) ve görüşme tercihi (zaman, biçim, tercüman) bildiriyor; rehber uyan görüşme saatini öneriyor, veli onaylıyor; engel kodları plan istemine ve okul dışı kaynak eşlemesine giriyor; velinin notu kırmızı bayrak denetiminden geçiyor ve LLM'e otomatik gitmiyor |
-| M20 | Yapısal sinyal | yönetici, öğretmen, rehber | Sentetik veride kurulan örüntü (bir servis güzergâhında pazartesi devamsızlığı) bulunuyor; Benjamini-Hochberg düzeltmesi uygulanıyor; örüntü kurulmamış veride yanlış sinyal oranı testle ölçülüyor; etkilenen öğrencinin risk düzeyi değişmiyor, yalnızca bağlam notu ekleniyor |
-| M21 | Geçerli ölçek katmanı ve üçgenleme | öğrenci → rehber | Ölçek puanlama motoru ve referans aralığı (yayımlanmış norm veya okul dağılımı, hangisi olduğu ekranda); rehber ekranında model, ölçek ve öğretmen gözlemi yan yana ve uyum durumu; ölçek modele girdi değil; zekâ testi veya klinik araç yok |
-| M22 | YZ güvenliği ve veri güvenliği paketi | sistem | En az 40 vakalık YZ güvenlik değerlendirme seti Claude ve yerel modelde çalışıyor, sonuç tablosu üretiliyor; LLM çıktısında kişisel veri taraması; hassas serbest metinler şifreli; denetim logu hash zinciriyle doğrulanabiliyor |
-| M23 | Okul güvenliği ve erken destek | öğrenci, öğretmen, veli → rehber + müdür | Endişe bildirimi (öğrenci için adsız seçenekli) kural tabanlı aciliyet denetiminden geçiyor; tehdit ve silah kategorileri acil vaka açıyor; ekip kontrol listesi kaydı tutuluyor; bu vakalarda LLM uç noktaları 409 dönüyor; öğrenci, veli ve sınıf öğretmeni yanıtlarında "tehdit/risk" alanı yok; bütün velilere aynı güvenli saklama kartı gönderilebiliyor |
-| M25 | Yanıt kalitesi katmanı | öğrenci → rehber | Dönem anketinde yönerge ve dürüstlük maddeleri, düz çizgi, ters madde tutarsızlığı, dil grubuna göre hız eşiği; sonuç güvenilir / şüpheli / geçersiz; şüpheli veri üçgenlemede ağırlık kaybediyor; kalite durumu öğrenci, veli ve öğretmene görünmüyor; enjeksiyon testinde geçerli yanıtlarda yanlış alarm ≤ %5 ve duyarlılık güven aralığıyla raporlanmış; işaret oranı gruplara göre adalet panelinde |
-| M26 | Zorbalık: çok kaynaklı doğrulama | rehber, yönetici | Öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi yan yana; görüşme sonucu (doğrulandı / tanım dışı / doğrulanamadı) kaydediliyor; doğrulanma oranı izleniyor; yönetici yalnızca yer/zaman bazlı toplu sıcak noktaları görüyor (k ≥ 5); akran adlandırma yok |
-| M24 | Gerçek veriyle doğrulama ve kalite raporu | yönetici, sunum | PISA 2022 Türkiye analizi önceden yazılmış plana göre yapılmış, ağırlıklı ve tekrar ağırlıklı standart hatalarla odds oranı ve %95 güven aralığı raporlanmış; UCI'de LR, gradient boosting ve basit kural karşılaştırması bootstrap güven aralıklarıyla; sentetik veride 20 tohum kararlılığı; sonuçlar "Kalite Raporu" ekranında ve slaytta. **Hackathondan önce yapılır** |
+| M1 | Monorepo iskeleti ve tek komutla kurulum | hepsi | `scripts/kurulum.ps1` temiz bir Windows makinede hatasız biter; `scripts/baslat.ps1` API, işçi ve web'i başlatır; `-Demo` ile GPU ve internet olmadan çalışır |
+| M2 | Kimlik doğrulama ve RBAC | hepsi | Kullanıcı adı + parola (Argon2id), JWT httpOnly çerez; üç rol; nesne düzeyinde sahiplik testleri geçer; kimlik numarası alanı yok |
+| M3 | Öğrenci listesi ve üstlenme | rehber | Liste `benim / bos / kilitli`; aynı anda iki üstlenme denemesinde biri 409; kilitli öğrencide rehber adı ve veri yok; bırakma çalışır |
+| M4 | Rıza | öğrenci, veli | Üç rıza türü; 18 yaş altında veli rızası; rıza yoksa ses yükleme 403; geri çekme silme işini başlatır ve hizmeti azaltmaz |
+| M5 | Kalibrasyon ve kişisel referans çizgisi | rehber | Kalibrasyon kaydı işaretlenir; `KALIBRASYON_MIN_SANIYE` altında "yetersiz"; "istisnaydı" geri bildirimli görüşme referansa girmez |
+| M6 | Görüşme yükleme ve iş kuyruğu | rehber | Dosya doğrulama; AES-GCM ile şifreli disk; idempotent iş tablosu; adım ilerlemesi ekranda; hata durumunda yeniden dene; `SES_SAKLAMA_GUN` sonunda ses silinir |
+| M7 | Ön işleme ve konuşmacı ayırma | rehber | Silero VAD bölümleri ve duraksama süreleri; konuşmacı etiketleri (gerçek veya yedek yöntem); rehber düzeltebilir; "bilinmiyor" bölümleri akustik analize girmez |
+| M8 | Yazıya çevirme | rehber | Zaman damgalı Türkçe döküm ve bölüm güveni; eşik altı "manuel doğrulama önerilir"; rehber dökümü düzeltebilir |
+| M9 | Acil durum kuralı | rehber | Ayrı test setinde metin üzerinden kaçırma yok; olumsuzluk/mecaz testleri; uyarı 1 sn içinde; o vakada LLM uç noktaları 409 ve LLM'e istek gitmediği testle kanıtlı; SLA aşımında yedek rehber yalnızca uyarıyı görür |
+| M10 | Maskeleme ve şifreli kasa | rehber | Sentetik metinlerde ad/yer duyarlılığı ölçülür; analiz katmanı yalnızca maskeli metni görür; gerekçesiz kasa açma 422; denetim zinciri doğrulaması geçer; rıza geri çekilince DEK silinir |
+| M11 | Sinyaller | rehber | Akustik sapma yalnızca öğrenci bölümlerinde ve kalibrasyon hazırsa; duraksama değişimi; metin konuları; `AKUSTIK_ANALIZ=kapali` iken hat çalışmaya devam eder |
+| M12 | Üç eksenli kart ve kaynak uyumsuzluğu | rehber | Eksenler ayrı; tek skor yok; "yüksek sinyal" iki farklı bağımsızlık grubu ister (ses grubu tek sayılır); uyumsuzluk notu sabit metinle ve yalnızca rehberde; zaman damgalı kanıt |
+| M13 | Vaka durum makinesi ve SLA | rehber | Altı durum; gerekçeli geçiş kaydı; süre aşımı rozeti ve acilde yedek rehbere bildirim; rehber geri bildirimi (Gerekli/Gereksiz/İstisna) |
+| M14 | Trend görünümü | rehber | Görüşme bazında akustik ve duraksama sapmaları ile konular zaman içinde; kalibrasyon yetersiz noktalar işaretli |
+| M15 | Ölçek modülü ve yanıt kalitesi | rehber, öğrenci | Yaşa göre ölçek listesi; form olarak uygulama; madde süreleri; kalite durumu; RDÖ intihar eğilimi alt boyutunda acil yolu; izinsiz ölçekte yer tutucu madde |
+| M16 | Veli onay akışı | rehber, veli | Talep `onay_bekliyor`; taslak Claude → yerel → şablon, girdi yalnızca yapılandırılmış alan; yasaklı kelime denetimi; rehber onayı olmadan veli portalında görünmez; veli hazır yanıtla döner |
+| M17 | Öğrenci portalı | öğrenci | Görüşme tarihleri, onaylı özet, hedefler, görüşme isteği; yanıt şemalarında sinyal/öncelik/vaka alanı yok (test) |
+| M18 | Görüşme özeti taslağı | rehber | Yerel LLM → şablon; rehber düzenler ve onaylar; acil vakada çalışmaz; `uretici` kaydı |
+| M19 | Doğrulama laboratuvarı ve kalite raporu | rehber | Beş ölçüm + akustik katkı karşılaştırması güven aralığıyla; her sayıda veri kaynağı ve "sentetik/oyuncu verisi" etiketi; v1→v2 yeniden puanlama yalnızca sentetik veride |
+| M20 | Sistem durumu ve demo modu | rehber | Adaptör modları, GPU, model sürümleri, LLM katmanı ve kuyruk görünür; demo modu bütün akışı mock ile tamamlar |
 
-## 2. "Gelecek fazlar" olarak sunulacaklar (yapılmayacak, slaytta yer alacak)
-- e-Okul/EUS ile doğrudan entegrasyon (kurumsal izinle). CSV/XLSX içe aktarma MVP'de var (M16)
-- SMS / WhatsApp Business ile gerçek mesaj gönderimi
-- Müdahale etkisinin nedensel ölçümü (okul içi A/B testi)
-- Mentor eşleştirme (D fikri) ve MESEM modülü (E fikri)
-- Rehberin görüşme notundan otomatik özet
-- İl bazında veri izolasyonu ve okul sunucusunda tam kurulum (yerel model katmanı MVP'de zaten var)
-- Veli mesaj kartında "sesli dinle" düğmesi: MVP'de esnek ek (tarayıcının metin okuma özelliği, cihazda o dilin sesi varsa). Bütün diller için kayıtlı ses veya sunucu tarafı seslendirme gelecek faz
-- Veli bağlantısının SMS ile gönderimi (MVP'de rehber ekranındaki QR)
-- Müdahalenin "ne işe yaradı?" takibi: 3 hafta sonra önce/sonra karşılaştırması (korelasyon olarak, nedensellik iddiası olmadan; MVP'de vakit kalırsa)
-- Deneysel dillerin anadili konuşanlarca doğrulanıp "doğrulanmış" düzeye çıkarılması
-- Okul SSO / e-Devlet ile kimlik doğrulama
+**MVP dışı (2. aşama):** gerçek zamanlı akış (`docs/04` 3.12), çok dilli veli mesajı, yönetici (kullanıcı yönetimi) rolü, devam/not verisinin toplu içe aktarılması (MVP'de isteğe bağlı elle giriş veya seed).
 
-## 3. 24 saatlik yol haritası (4 kişi)
-Kişiler: **P1** Frontend, **P2** Backend, **P3** AI/ML + veri, **P4** Ürün/UX + QA + Sunum. Ajan eşleşmeleri 09 numaralı belgede.
+## 2. Canlı demo akışı (yaklaşık 5 dakika)
+| Süre | Adım | Gösterilen |
+|---|---|---|
+| 0:00-0:30 | Problem | Türkiye'de okul terki ve suça sürüklenen çocuk verisi [K84]; okulu tamamlamanın suçu azalttığı kanıtı [K85]; "rehberin zamanı yetmiyor, en sessiz çocuk gözden kaçıyor" |
+| 0:30-1:00 | Rehber girişi | Öğrenci listesi; kilitli öğrenci (başka rehberin, adı gizli); öğrenciyi üstlenme |
+| 1:00-2:00 | Görüşme yükleme | Ekip üyelerinin okuduğu sentetik görüşme; adım ilerlemesi (VAD, konuşmacı, döküm, kural, maskeleme, sinyal, kart) |
+| 2:00-3:00 | Kart | Alt sinyaller, güven kapısı, "manuel doğrulama önerilir", kaynak uyumsuzluğu notunun dili, zaman damgalı kanıt ve bölümü dinleme |
+| 3:00-3:30 | Acil durum | Acil senaryo yüklenir: model beklenmeden kırmızı uyarı, destek hatları, "bu vakada yapay zekâ metin üretmez" |
+| 3:30-4:00 | Kasa | Maskeli döküm; gerekçe yazarak tek token açma; denetim kaydı ve zincir doğrulaması |
+| 4:00-4:30 | Veli ve öğrenci | Veli talebi taslağı → rehber düzenler ve onaylar → telefonda veli portalı; öğrenci portalında yalnızca özet ve hedefler |
+| 4:30-5:00 | Kalite raporu | Beş ölçüm ve akustik katkı, güven aralıklarıyla; "sentetik/oyuncu verisi" etiketi; bilinen sınırlar |
 
-| Saat | P1 Frontend | P2 Backend | P3 AI/ML | P4 Ürün/QA/Sunum |
-|---|---|---|---|---|
-| 0-1 | Repo kurulumu, Next.js + shadcn iskeleti | FastAPI iskeleti, DB modelleri | Sentetik üreteç parametreleri (bütün mekanizmalar: yanlılık, yapısal örüntü, aile engelleri) | Demo senaryosu ve rol menüleri kesinleşiyor |
-| 1-4 | Rol layout'ları ve menü tablosu (M1) | Auth/JWT, tohum verisi, RBAC, rol bazlı yanıt şemaları, alan şifreleme ve log zinciri (M1, M22) | `sentetik.py` (günlük devamsızlık, servis güzergâhı, ölçek puanları, aile engelleri, 200 öğrencilik CSV) + `egit.py` v1 + açıklama (M2) | Tel kafes, check-in ve dönem anketi gizlilik metni, öğretmen öneri ve gözlem şablonları, veli engel seçenekleri, veli mesajı yazım rehberi |
-| 4-8 | İçe aktarma ekranı, öğretmen destek önerileri, rehber triyaj ve vaka listesi (M16, M3, M4) | CSV/XLSX içe aktarma (M16), triyaj servisi (M4), kırmızı bayrak kuralı (M14), OpenAPI istemcisi | Adalet metrikleri + yanlılık teşhisi + kör nokta + yapısal sinyal (M9, M13, M20 arka uç) | YZ güvenlik değerlendirme setinin ilk 20 vakası (M22), erişilebilirlik kontrolü, ilk uçtan uca deneme |
-| **8** | **Kontrol noktası 1:** içe aktarma → triyaj → öğretmen/rehber akışı uçtan uca çalışıyor mu? Çalışmıyorsa kesme listesine geçilir | | | |
-| 8-13 | Plan/mesaj ekranları, geri çeviri görünümü, üçgenleme kartı (M5, M6, M21) | LLM geçidi: zincir, devre kesici, doğrulayıcı, çıktı tarafı kişisel veri taraması; Claude + şablon sağlayıcıları; ölçek puanlama servisi (M21) | İstemler, okul dışı katalog (M11), yardım tercihi ve aile engeli girdisi (M12, M19), 10 vakalık değerlendirme seti | Yasaklı kelime listesi, kolay okunur Türkçe, İngilizce ve (bulunursa gözden geçirenle) Arapça kontrolü; güvenlik setinin kalan 20 vakası |
-| 13-16 | Veli mesaj kartı + bağlantı/kod girişi + "Bize Söyleyin", öğrenci check-in ve dönem anketi (yönerge maddesi ve madde süresiyle), endişe bildirimi formları, acil vaka ekranı (M7, M17, M19, M8, M14, M23, M25) | Mesaj onay/yanıt, veli bağlantısı (M17), aile servisi ve görüşmeler (M19), endişe bildirimi ve kalite göstergeleri (M23, M25), **yerel model sağlayıcısı (M15)**, internet kesme testi | Yeniden skorlama, model kartı, yerel modelle 10 vakalık set ve güvenlik setinin tekrarı | Playwright ile demo akışı testi, telefon-hotspot ve QR testi |
-| **16** | **Kontrol noktası 2:** bütün akış uçtan uca çalışıyor mu? Yeni özellik dondurulur | | | |
-| 16-20 | Yönetici adalet paneli (model adaleti, müdahale adaleti, v1/v2), yapısal sinyaller, kör nokta, kapasite ve huni, kalite raporu, sistem durumu (M9, M18, M20, M10, M13, M24); rehber zorbalık görünümü (M26) | Demo modu (M10), müdahale adaleti uç noktası (M18), güvenlik duvarı ve kapı kontrolü (`04` 10.2), yükleme ve bağlantı güvenliği kontrolü (`04` 10.3) | Model v2 + UCI ile LR ve GBM karşılaştırması; güvenlik değerlendirme raporu | Slaytlar ve jüri soru-cevap provası |
-| 20-23 | Cilalama, responsive kontrolü (375 / 768 / 1280 px) | Yerel modeli belleğe alma (`keep_alive`), log zinciri doğrulaması, `pip-audit` / `npm audit` | Önbelleğe alınmış demo yanıtları | **İki tam demo provası**, süre tutma |
-| 23-24 | Dondurma | Dondurma | Dondurma | Yedek video kaydı ve sunum |
+Yedek: aynı akışın ekran kaydı videosu ve `-Demo` modu (GPU veya internet sorunu olursa).
 
-**Yük notu:** Hackathon kuralları önceden geliştirmeyi kısıtlamıyor (kullanıcı teyidi). Bu yüzden gerçek veri analizleri (M24), sentetik üreteç ve model (M2), güvenlik değerlendirme vakaları (M22), iskelet (M1) ve metinler hackathondan önce yapılır; sıra ve kurallar `11-kesintisiz-calisma.md` 6. bölümde. Bu saat planı hackathon içindeki entegrasyon ve cilalama için çerçevedir; önceden yapılan her iş ilgili satırı hafifletir.
+## 3. 24 saatlik plan (önceden geliştirme serbest; `docs/11` 6. bölümdeki sıra hackathondan önce yapılır)
+| Saat | İş | Kontrol |
+|---|---|---|
+| 0-2 | Ortamın ve önceden hazırlanan paketlerin doğrulanması; demo veri ve kayıtların yüklenmesi | `baslat.ps1 -Demo` uçtan uca |
+| 2-8 | Eksik kalan işlem hattı adımları, kart ekranı, acil durum akışı | **Kontrol noktası 1 (saat 8):** yükleme → kart → acil akışı gerçek adaptörlerle çalışıyor mu? Değilse kesme listesi |
+| 8-16 | Veli onay akışı, öğrenci portalı, trend, ölçek, kalite raporu ekranı | **Kontrol noktası 2 (saat 16):** demo akışının bütün adımları; saat 16'dan sonra yeni özellik yok |
+| 16-20 | Uçtan uca testler, güvenlik incelemesi, performans ölçümü, kalite raporunun son koşusu | |
+| 20-24 | Cilalama, prova (en az 3), yedek video, jüri soruları provası | |
 
-## 4. Kesme listesi (saat 8 veya 16 kontrolünde geride kalınırsa, sırayla)
-**Hiçbir koşulda kesilmeyenler:** kırmızı bayrak protokolü (M14; velinin notuna uygulanması dahil), insan onayı, yasaklı kelime denetimi, skorun veli/öğrenciden gizlenmesi, **rol bazlı bilgi izolasyonu** (öğretmen skor, check-in ve ölçek görmez), **check-in verisinin veli mesajına girmemesi**, **YZ güvenlik değerlendirme setinin en az 20 vakası**, **LLM çıktısında kişisel veri taraması**, **endişe bildirimlerinin LLM'e gitmemesi** ve **"tehdit/risk" etiketinin öğrenci, veli ve sınıf öğretmeninden gizlenmesi** ve **yanıt kalitesi işaretinin hiçbir yaptırıma yol açmaması**. Bunlar güvenlik kuralı, özellik değil. Veli bağlantısı (M17) kesilebilir ama yarım uygulanamaz: ya bütün güvenlik önlemleriyle vardır ya hiç yoktur.
+## 4. Kesme listesi (sırayla uygulanır)
+1. Trend grafiği → tablo.
+2. v1/v2 karşılaştırma ekranı → yalnızca kalite raporunda sayı.
+3. Ölçek modülü → tek ölçek; kalite göstergelerinden yalnızca yönerge maddesi ve hız.
+4. pyannote → rehber örneği ile eşleme → iki küme + seçim → mock.
+5. Bilge-embedding → daha küçük gömme modeli → anahtar kelime sözlüğü.
+6. Türkçe NER → düzenli ifade + ad listesi.
+7. Görüşme özeti taslağı (M18) → şablon (bölüm listesi).
+8. Veli taslağında Claude/yerel → şablon.
+9. SLA yükseltme → yalnızca süre aşımı rozeti.
+10. Devam/not alt sinyali → çıkarılır.
+11. Kasa ekranı → API + basit pencere.
+12. Gerçek adaptörlerin tamamı → demo modu (mock) ve önceden işlenmiş kayıtlar.
 
-1. Esnek ekler (zaten MVP dışı): "sesli dinle" düğmesi, "ne işe yaradı?" takibi.
-2. Deneysel diller → veli dil seçimi yalnızca doğrulanmış dillerle (Türkçe, Arapça, İngilizce) sınırlanır (mimari açık uçlu kalır, yalnızca seçim kutusu daralır).
-3. Öğrenci paneli → "hedeflerim" sayfası çıkarılır.
-4. "Ne olur?" simülasyonu → çıkarılır.
-5. Kör nokta → yalnızca "sessiz öğrenciler" listesi kalır. Kapasite grafiği → tek sayı kartı.
-6. Sütun eşleme ekranı → yalnızca KÖPRÜ şablonu kabul edilir; önizleme, satır doğrulama, kimlik numarası reddi ve geri alma kalır.
-7. Yanıt kalitesi → yalnızca yönerge maddesi, düz çizgi ve hız göstergesi kalır; aykırılık indeksi ve zaman içi tutarlılık çıkarılır.
-8. Dönem anketi ekranı → çıkarılır; ölçek puanları sentetik veriden gelir, üçgenleme kartı rehber ekranında kalır.
-9. Yapısal sinyal → tek gruplama (servis güzergâhı) ve tek gösterge (özürsüz devamsızlık); öğretmen görünümü çıkarılır.
-10. Model v2 karşılaştırması → panelde teşhis metni ve öneri kalır; v2 sonuçları slaytta gösterilir.
-11. Zorbalık sıcak nokta görünümü → çıkarılır; rehberin çok kaynaklı görünümü ve doğrulama kaydı kalır.
-12. Ailenin sesi → görüşme saati önerme/onaylama çıkarılır; engel ve görüşme tercihi bildirimi kalır.
-13. Tehdit değerlendirme kontrol listesi ekranı → endişe bildirimi, acil yönlendirme ve 112/155 hatırlatması kalır; kontrol listesi slaytta anlatılır.
-14. Alan şifreleme ve log zinciri → slaytta tasarım olarak anlatılır (güvenlik değerlendirme seti ve kişisel veri taraması kalır).
-15. Veli bağlantısı (M17) → demoda veli de rol değiştiriciyle girer; bağlantı akışı slaytta anlatılır.
-16. Müdahale adaleti → tek grup boyutu (veli dili) için huni ve kayıp adımı.
-17. Yerel model katmanı (M15) → zincir Claude → önbellek → şablon olarak kalır.
-18. Arapça ve İngilizce → yalnızca Türkçe kalır, diğerleri "gelecek faz" olur.
-19. Gerçek LLM → yalnızca önbellek ve şablon kullanılır (demo yine çalışır).
-
-## 5. Canlı demo senaryosu (5 dakika)
-**Persona:** Deniz, 9. sınıf öğrencisi. Sentetik veride son 3 haftada 5 gün özürsüz devamsızlık var (önceki ay 0), matematikte iki düşük yazılı var, check-in'deki aidiyet puanı 2/5'e düşmüş, yardım tercihi "matematikte birinin bana göstermesi". Ailesi Arapça mesaj almayı seçmiş; annesi vardiyalı çalışıyor.
-
-**Anlatının omurgası (Tema 3):** Sorun yalnızca öğrencinin okuldan kopması değil; okul, aile ve öğretmen arasındaki kopukluk. Okul terki bu kopukluğun en görünür sonucu.
-
-| Süre | Ekran / rol | Ne gösteriliyor | Jüriye verilen mesaj |
-|---|---|---|---|
-| 0:00-0:20 | Slayt | "Türkiye erken okul terkinde Avrupa'da 1. (%17,9). Tespit var; okul, aile ve öğretmen arasındaki köprü yok." [K2][K4][K13] | Sorun kanıtlı, boşluk net |
-| 0:20-0:45 | **Yönetici** (masaüstü) | Okulun dışa aktardığı dosya (sentetik) sürükleniyor → "200 öğrenci, 2 hatalı satır" → onay → skorlama, triyaj ve yapısal tarama çalışıyor → **yapısal sinyal:** "Servis güzergâhı 3: 6 öğrencinin pazartesi devamsızlığı birlikte arttı" | Veri girişi yükü yok; sorun bazen çocukta değil sistemde |
-| 0:45-1:05 | **Öğretmen** | Destek kartı: skor yok. "Deniz: son 3 haftada 5 gün özürsüz devamsızlık. Öneri: ders çıkışında 2 dakikalık sohbet." → gözlem seçip "Rehbere danış" | Öğretmene etiket değil eylem [K56] |
-| 1:05-1:55 | **Rehber** | Triyaj: "Bu hafta 8 vaka (kapasiteniz 8)". Deniz'de **üçgenleme:** model "yüksek", aidiyet ölçeği okul dağılımının alt %10'u, öğretmen gözlemi "derse katılım düştü" → "Üç kaynak uyumlu" → plan taslağı → düzenle, onayla | Karar YZ ile insanın ikilisine kalmıyor; geçerli bir ölçek üçüncü bağımsız kaynak [K57][K61] |
-| 1:55-2:20 | **Rehber** | Arapça veli mesajı ve Türkçe geri çevirisi; okul dışı kaynak; onay → QR ve kod | Rehber okuyamadığı metni körü körüne onaylamıyor |
-| 2:20-2:55 | **Veli** (gerçek telefon) | QR → kod → Arapça kart → "Bize söyleyin": **mesai saatleri** → görüşme tercihi: **hafta içi akşam, telefon** → rehber ekranında akşam saati önerisi düşüyor | Veli alıcı değil ortak; okul velinin neden gelemediğini ilk kez öğreniyor [K59] |
-| 2:55-3:55 | **Yönetici** | Adalet paneli, iki sekme. **Model adaleti** (20 sn): fazla alarmın kaynağı Türkçe notu → v2. **Müdahale adaleti** (40 sn): "Arapça mesaj alan ailelerde mesaj açılıyor, ama görüşmeye gelme oranı belirgin biçimde düşük. Bu gruptaki en sık engel: mesai saatleri. Öneri: akşam ve telefon görüşme saatleri." | Adaleti yalnızca modelde değil, desteğin kime ulaştığında da ölçüyoruz |
-| 3:55-4:25 | **İnternet kesiliyor** | Wi-Fi kapalı → plan yeniden üretiliyor, rozet "Yerel model" | Dayanıklılık + "veri okuldan çıkmadan da çalışır" |
-| 4:25-5:00 | Slayt | **Sayılarla KÖPRÜ:** PISA 2022 Türkiye analizinin sonucu (odds oranı ve %95 güven aralığı, ne çıktıysa), model kalite raporu, okul güvenliği yaklaşımı ("tahmin değil davranış" [K64]), YZ güvenlik değerlendirme sonuçları (kaç saldırı vakası, kaçı engellendi), kırmızı bayrak, iş modeli | Güvenlik iddia değil, ölçülmüş sonuç |
-
-**Demo kuralları:**
-- Sunumda rol değiştirici kullanılacak; şifre yazılmayacak.
-- Demo öncesinde yedek video kaydı hazır olacak.
-- Veli ekranı gerçek bir telefonda, ekibin kendi hotspot'u üzerinden dizüstünün yerel adresine QR kodla bağlanarak açılacak. Bağlantı sorununda tarayıcının mobil görünümü kullanılır.
-- Anlatım: "Demo bu dizüstündeki yerel sunucuda, üretimde kullanılacak aynı konteynerlerle çalışıyor." Bulutta çalışıyormuş izlenimi verilmez.
-- Kırmızı bayrak protokolü canlı demoda **gösterilmez** (hassas konu, süre); slaytta ve jüri sorusunda anlatılır, testle kanıtlandığı söylenir.
-- Adalet panelindeki (model ve müdahale adaleti) ve yapısal sinyaldeki oranlar **sentetik verinin bilinçli olarak kurulmuş mekanizmalarından** geliyor. Sunumda "gerçek okullarda göçmen öğrencilerde şu kadar fazla alarm var" gibi bir iddia kurulmaz; gösterilen şey yöntemin yanlılığı bulup kaynağına inebildiği.
-- Demoda yüklenen dosya sentetik; ekranda "e-Okul dosyası" denmez, "okulun dışa aktardığı dosya" denir (e-Okul çıktı biçimi doğrulanmadı, `04` 10.3).
+**Asla kesilmez:** acil durum kuralı ve o vakada LLM'in kapalı olması; veli mesajında insan onayı; maskeleme (en azından düzenli ifade + ad listesi); öğrenci ve veli şemalarında sinyal alanının olmaması; rıza denetimi; ses silme görevi; "yalan" etiketinin olmaması; kaynak uyumsuzluğunun yalnızca rehberde kalması; kalite raporunda veri kaynağı etiketleri; demo modu.

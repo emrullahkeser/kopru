@@ -10,14 +10,23 @@ __pycache__/
 .pytest_cache/
 *.db
 
+# Veri, ses, modeller (repoya girmez)
+data/
+*.enc
+*.wav
+*.mp3
+*.m4a
+*.webm
+eval_lab/veri/
 # Model çıktıları (yeniden üretilebilir)
-ai/artifacts/
 *.joblib
+*.onnx
 
 # Node / Next.js
 node_modules/
 .next/
 out/
+packages/shared/dist/
 
 # Claude Code yerel ayarları
 .claude/settings.local.json

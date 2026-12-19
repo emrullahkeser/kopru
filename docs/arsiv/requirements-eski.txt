@@ -1,0 +1,42 @@
+# KÖPRÜ backend + AI bağımlılıkları (Python 3.12+)
+# Sürümler 19.12.2026 tarihinde PyPI'daki en güncel sürümlere sabitlendi.
+# Kurulum: python -m venv .venv ; .venv\Scripts\activate (Windows) veya source .venv/bin/activate ; pip install -r requirements.txt
+
+# --- Web API ---
+fastapi==0.168.3
+python-multipart==0.0.37   # dosya yükleme (M16)
+openpyxl==3.1.5           # XLSX okuma, salt okunur (M16)
+cryptography==51.0.1      # alan düzeyinde şifreleme (M22)
+scipy==1.18.1             # binom testi (M20)
+statsmodels==0.15.0       # Benjamini-Hochberg (M20), ağırlıklı lojistik regresyon (M24)
+pyreadstat==1.3.8         # PISA SPSS (.sav) okuma/yazma (M24)
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+slowapi==0.1.10            # oran sınırlama
+
+# --- Veritabanı ---
+sqlmodel==0.0.51
+psycopg[binary]==3.3.10    # PostgreSQL; SQLite fallback için ek paket gerekmez
+alembic==1.20.1            # MVP'de opsiyonel (create_all yeterli)
+
+# --- Kimlik doğrulama ---
+pyjwt==2.15.1
+bcrypt==5.1.0
+
+# --- ML / veri / adalet ---
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+fairlearn==0.15.0
+joblib==1.6.0
+faker==40.83.0             # sentetik veri (Türkçe yerel ayar: tr_TR)
+
+# --- LLM ---
+anthropic==2.23.0
+jinja2==3.1.6              # LLM kapalıyken şablon fallback'i
+
+# --- Test ---
+pytest==9.2.0
+httpx==0.29.0              # FastAPI TestClient

@@ -177,3 +177,80 @@
 - **Bağlam:** Kullanıcı zorbalığın etkisinin çalışma alanına alınmasını ve verinin doğruluğunun bilimsel olarak sağlanmasını istedi. Öz bildirimlerin önemli bir kısmı rehber görüşmesinde doğrulanmıyor [K79].
 - **Karar:** Öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi ayrı kaydedilir ve yan yana gösterilir; rehber görüşme sonucunu (doğrulandı / tanım dışı / doğrulanamadı) kaydeder; doğrulanma oranı izlenir. Etki ulusal düzeyde PISA 2022 Türkiye'de, okul düzeyinde pilot ölçüm planıyla ölçülür (`04` 4.8; M26).
 - **Değerlendirilen ve reddedilen:** Akran adlandırma anketi (damgalar, öğrencileri birbirini işaretlemeye yönlendirir). Zorbalık yapan öğrenci için otomatik disiplin önerisi (ceza okulun disiplin sürecindedir).
+
+---
+# Kapsam değişikliği (20.12.2026, 8. tur)
+> **ADR-032'den itibaren ürün kapsamı değişti.** Aşağıdaki tablo eski kararların durumunu gösterir. "Arşiv" olan kararlar geçerli değildir; gerekçeleri ileri aşama için saklanır (`docs/arsiv/`).
+
+| ADR | Durum |
+|---|---|
+| 001, 026 | Yerini ADR-032 aldı (ürün tanımı) |
+| 002 | Ruhu geçerli: risk kararını LLM vermez. Lojistik regresyon modeli arşivde |
+| 003 | Geçerli (LLM yalnızca dil işi yapar, insan onayından geçer) |
+| 004 | Geçerli; kullanım alanı ADR-037 ile daraldı |
+| 005, 006 | Yerini ADR-036 aldı (Next.js + FastAPI korunur; Docker yok, SQLite varsayılan) |
+| 007 | Arşiv (UCI/devamsızlık modeli yok) |
+| 008 | Geçerli (persona orkestrasyonu) |
+| 009, 014, 017 | Arayüz Türkçe kuralı geçerli. Çok dilli veli mesajı ileri aşama (kesme listesinde) |
+| 010 | Geçerli; zincir ADR-037 ile kısaldı |
+| 011 | Geçerli (LAN'a tek kapı; Ollama ve veritabanı 127.0.0.1) |
+| 012 | Yerini ADR-038'deki acil durum kuralı aldı; ilke aynı (o vakada LLM yok) |
+| 013, 018, 020, 022, 023, 029, 031 | Arşiv |
+| 015 | Yerini ADR-036 aldı (yerel modeller artık gerekli; `docs/10` A1) |
+| 016 | Geçerli (KVKK yurt dışına aktarım) |
+| 019 | Ruhu geçerli: kullanıcının değiştirebileceği eşik yok; eşikler sürümlü kriter setinde (ADR-034) |
+| 021 | Yerini ADR-036 aldı (veli de kullanıcı adı ve parola ile girer) |
+| 024 | Ölçek ilkesi geçerli ve ADR-041 ile genişledi; "duygu tanıma yok" kısmının yerini ADR-033 aldı. Zekâ testi ve klinik tanı aracı yasağı geçerli |
+| 025 | Kısmen geçerli: alan şifreleme ve denetim zinciri ADR-039'a taşındı |
+| 027 | Ruhu geçerli: tahmin değil destek (ADR-043) |
+| 028 | Geçerli: sunumdaki her sayı gerçek ölçümden (ADR-044) |
+| 030 | Geçerli: "yalan" etiketi yok, yanıt kalitesi ağırlığı düşürür; ADR-035 ile ses için genişledi |
+
+## ADR-032: Yeni ürün tanımı ve kapsam
+- **Bağlam:** Kullanıcı hackathonda Alt Tema 2'nin "Okul Terkini Önleme" ve "Duygusal ve Sosyal Destek" başlıkları ile Alt Tema 3'ün "Öğretmeni Güçlendirme" başlığını kapsayan bir ürün istedi. İki adımlık bir mimari tarifi verdi ve birleşik mimariyi onayladı (20.12.2026).
+- **Karar:** KÖPRÜ; rehber öğretmenin öğrenciyle görüşmelerini (rızayla) kayıt sonrası analiz ederek okuldan kopmaya veya riskli davranışlara yönelmeye başlayan öğrenciyi damgalamadan erken fark etmesine, nedenini anlamasına ve zamanını ihtiyaca göre ayırmasına yardım eden, insan denetimli bir karar destek altyapısıdır. Roller: rehber öğretmen, öğrenci, veli. Bütün yaş grupları (ortaokul, lise, üniversite); ölçekler yaşa göre seçilir. Kullanım ortamı rehberlik odası. Okul terki ve suça sürüklenme ortak köklerden (aidiyet kaybı, zorbalık, güvenilir yetişkin yokluğu) beslendiği için tek destek süreciyle ele alınır.
+- **Eski kapsam:** Sınıf öğretmeni ve yönetici ekranları, devamsızlık risk modeli, adalet paneli, yapısal sinyal, okul güvenliği modülü, toplu içe aktarma ve PISA analizi arşive alındı (`docs/arsiv/`). M-numaraları yeniden başladı (M1-M20); eski numaralar aynı şeyi göstermez.
+
+## ADR-033: Ses tonundan duygu sinyali (ADR-024'ün duygu tanıma yasağının yerini alır)
+- **Bağlam:** Kullanıcı açık kaynak modellerle akustik duygu analizinin ürüne girmesini istedi ve girişim (startup) bakış açısını seçti.
+- **Karar:** emotion2vec+ ile duygu olasılıkları ve prozodi (duraksama, konuşma hızı, perde, enerji) çıkarılır. Koşullar: (1) öğrencinin ve 18 yaş altındaysa velinin ayrı "akustik analiz" rızası; (2) yalnızca öğrencinin konuştuğu bölümler (konuşmacı ayırma sonrası); (3) mutlak değer değil, öğrencinin kendi referans çizgisinden sapma (ADR-035); (4) her sinyal güven değeriyle; düşük güvende alarm yok, "manuel doğrulama önerilir"; (5) ses tonu tek başına öncelikli aksiyon başlatamaz, en az bir bağımsız sinyalle birlikte değerlendirilir; (6) tanı değildir, ekranda duygu adı yerine "kendi olağan örüntüsünden belirgin sapma" dili kullanılır; (7) öğrenci ve veli hiçbir akustik sonucu görmez.
+- **Doğrulama:** Doğrulama laboratuvarında "ses tonu sonuca bir şey katıyor mu?" karşılaştırması zorunlu (ADR-044). Modellerin doğrulandığı veriler oyuncu sesidir; gerçek çocuk konuşmasındaki doğruluk bilinmiyor ve sunumda böyle söylenir.
+- **Bilinen risk:** AB Yapay Zekâ Yasası eğitim kurumlarında biyometrik veriden duygu çıkarımını yasaklıyor [K89]. Türkiye'de bu yasak yok. AB pazarı için akustik modülü kapalı bir sürüm gerekir; bu yüzden akustik modül bir yapılandırma bayrağıyla (`AKUSTIK_ANALIZ=acik|kapali`) tamamen kapatılabilir ve ürün onsuz da çalışır.
+- **Değerlendirilen:** Akustik analizin tamamen dışarıda kalması (önceki karar). Kullanıcı ürün değeri gerekçesiyle reddetti.
+
+## ADR-034: Üç eksenli çıktı; tek skor yok; sürümlü kriter seti
+- **Karar:** Çıktı kartı üç eksenlidir. Eksen 1: alt sinyaller ayrı ayrı (metin konuları ve acil olmayan endişe ifadeleri, akustik sapma, duraksama değişimi, ölçek sonuçları, isteğe bağlı devam/not trendi, kaynak uyumsuzluğu). Eksen 2: güven ve yanlılık kontrolü (STT güveni, kalibrasyon durumu, ağız/hız kaynaklı düşük güven, mecaz sözlüğü). Eksen 3: kapılı aksiyon (yüksek sinyal + yüksek güven → öncelikli destek görüşmesi önerisi; yüksek sinyal + düşük güven → alarm yok, "yetersiz veri, takibe al"). "Yüksek sinyal" en az iki bağımsız alt sinyalin eşiği aşması demektir. Eşikler kodda sürümlü kriter setindedir (`rubric_v1`); kullanıcı arayüzden eşik değiştiremez, değişiklik yeni sürüm demektir (ADR-019 ruhu).
+
+## ADR-035: "Yalan" yerine kaynak uyumsuzluğu
+- **Karar:** Öğrencinin söyledikleri ile ses örüntüsü ayrı yönü gösteriyorsa ve iki sinyalin güveni de yüksekse ve fark kişinin kendi referans çizgisine göre ölçülmüşse rehbere şu not gösterilir: "Söyledikleri ile ses örüntüsü farklı yönde. Bunun birçok nedeni olabilir (yorgunluk, utangaçlık, ikinci dil). Görüşmede açık uçlu sormak isteyebilirsiniz." Not öğrenci profiline etiket olarak yazılmaz, tek başına önceliği değiştirmez, öğrenci ve veli görmez. Uyumsuzluk oranı gruplara göre doğrulama laboratuvarında izlenir.
+- **Değerlendirilen ve reddedilen:** "Beyan-veri uyumsuzluğu" adıyla güvenilirlik puanı (yalan dedektörü mantığı; ADR-030).
+
+## ADR-036: Teknoloji yığını ve çalıştırma
+- **Bağlam:** Kullanıcının tarifinde Node.js/Express önerilmişti; yapay zekâ bileşenlerinin tamamı Python ile çalıştığı için birleşik mimaride Python backend onaylandı.
+- **Karar:** Monorepo: `apps/web` (Next.js App Router, TypeScript, Tailwind, shadcn/ui, Recharts), `apps/api` (FastAPI, Python 3.12+, SQLModel, Pydantic), `packages/shared` (FastAPI'nin OpenAPI şemasından üretilen TypeScript tipleri), `eval_lab/`. Veritabanı SQLite (WAL) varsayılan, PostgreSQL isteğe bağlı (pgvector yok). Docker, Redis, MinIO yok. Arka plan işleri veritabanındaki `is` tablosu ile, ayrı bir işçi süreci (`python -m app.worker`) tarafından idempotent işlenir. Her yapay zekâ bileşeni bir adaptör arayüzünün arkasındadır ve bir mock karşılığı vardır; demo modu GPU ve internet olmadan çalışır. Kimlik: kullanıcı adı + parola (Argon2id), JWT httpOnly çerezde, RBAC; kimlik numarası yok. Kurulum ve başlatma Windows'ta tek komut (`scripts/kurulum.ps1`, `scripts/baslat.ps1`); seed her rol için demo kullanıcıları oluşturur.
+
+## ADR-037: Veri yerelliği: ses ve görüşme metni bilgisayardan çıkmaz
+- **Karar:** Ses, döküm ve görüşmeye ait her metin işlemi yerelde yapılır (faster-whisper, emotion2vec+, gömme modeli, Ollama). Claude API yalnızca veli mesajı taslağı için çağrılır ve ona döküm değil, maskeli yapılandırılmış alanlar gider (durum kodu, önerilen adım türü, takma ad). LLM zinciri: `claude,yerel,sablon` (veli taslağı); görüşme metni işleri: `yerel,sablon`. Yerel performans yetmezse ilgili iş şablon/kural yoluna düşer; görüşme metni yine dışarı çıkmaz.
+- **Gerekçe:** KVKK md. 9 yurt dışına aktarım yükü (ADR-016) ve "verin bilgisayarından çıkmaz" girişim argümanı.
+
+## ADR-038: Acil durum kuralı (ADR-012'nin yerini alır)
+- **Karar:** Kendine zarar, istismar veya ağır şiddet ifadesi yazıya çevirme biter bitmez kural tabanlı denetimle aranır (olumsuzluk ve bağlam kontrolü, mecaz sözlüğü). Eşleşmede model sonucu ve referans çizgisi beklenmez; rehbere anında kritik uyarı düşer, vaka "acil" açılır, ekranda resmî destek hatları (112, ALO 183) gösterilir. O vakada hiçbir LLM katmanı çalışmaz ve veliye otomatik hiçbir şey gitmez. Kural yazılı girişlerde (ölçek, öğrenci mesajı) de çalışır. Bu kural kesme listesine girmez. Kural başarısı ayrı ekip üyesinin yazdığı test setiyle ölçülür (ADR-044).
+
+## ADR-039: Ses saklama, maskeleme ve şifreli kasa
+- **Karar:** Ses diskte AES-GCM ile şifreli tutulur, `SES_SAKLAMA_GUN` (varsayılan 7) sonunda silinir; demo için 0 = analizden hemen sonra. Analiz katmanı yalnızca maskeli metni görür (`[AKRAN_1]`, `[MEKAN_1]`, `[OKUL]`). Gerçek değerler kasada öğrenci başına veri anahtarı (DEK) ile şifrelenir; DEK ana anahtarla (KEK, `.env`) sarılır. Acil açma (break-glass) yalnızca atanmış rehber tarafından, gerekçe yazılarak tek tek token için yapılır ve değiştirilemez, hash zincirli denetim kaydına yazılır. Rıza geri çekilince veya süre dolunca öğrencinin DEK'i ve ses/akustik verileri silinir (crypto-shredding). Akustik vektörler de kişisel veri sayılır ve aynı silmeye tabidir.
+
+## ADR-040: Öğrenci atama ve görünürlük
+- **Karar:** Rehber okulun öğrenci listesini görür ve öğrenciyi seçerek üstlenir (atomik; aynı anda iki rehber üstlenemez). Başka rehbere atanmış öğrenci "kilitli" görünür; atanmış rehberin adı gizlidir ve kilitli öğrencinin hiçbir verisi açılmaz. Rehber öğrenciyi bırakabilir. Öğrenci kendi portalında görüşme tarihlerini, rehberin onayladığı özeti ve hedefleri görür; duygu sinyali, trend, uyumsuzluk notu, öncelik ve vaka durumunu görmez. Veli yalnızca rehberin onayladığı mesajları görür ve hazır yanıtlarla geri bildirim verir. Sınıf öğretmeni ve yönetici rolü MVP'de yok; kullanıcılar seed ile oluşur (girişim sürümünde yalnızca kullanıcı yönetimi yapan, öğrenci verisine erişemeyen bir yönetici rolü planlanır).
+
+## ADR-041: Ölçekler yaşa göre, form olarak
+- **Karar:** Ölçekler bir kayıt tablosunda yaş aralığı, madde sayısı, alt boyutlar, kaynak ve kullanım izni durumuyla tutulur. Ölçek yalnızca form olarak uygulanır; konuşma metninden ölçek puanı çıkarılmaz. İlk kayıt: Riskli Davranışlar Ölçeği (lise formu 36 madde, üniversite formu 60 madde) [K94][K95]; intihar eğilimi alt boyutundaki yanıtlar acil durum kuralına ve uzmana yönlendirilir. ÇEDDÖ doğrulanamadı; açık adı ve kaynağı kullanıcıdan gelene kadar plana girmez (`docs/kullanici-verileri/olcekler.md`). Ortaokul için uygun ölçek araştırılacak (analist). Yanıt kalitesi göstergeleri (yönerge maddesi, düz çizgi, hız) ADR-030'a göre çalışır. Klinik tanı aracı ve zekâ testi kullanılmaz.
+
+## ADR-042: Analiz zamanı: önce kayıt sonrası
+- **Karar:** 1. aşama: rehber kaydı yükler, işçi kaydı işler (kayıt sonrası analiz). 2. aşama: cümle/duraksama tabanlı parçalarla gerçek zamanlı akış (`(gorusme_id, parca_no)` idempotent anahtarı) deneme olarak; MVP'nin parçası değildir. Kişisel referans çizgisi ilk görüşmedeki 30-60 saniyelik nötr soru kaydıyla (kalibrasyon) kurulur ve her görüşmenin nötr açılış bölümüyle güncellenir; toplam süre `KALIBRASYON_MIN_SANIYE` altındaysa "kalibrasyon yetersiz" durumu gösterilir ve akustik sapma hesaplanmaz.
+
+## ADR-043: Tahmin değil destek; ulusal istatistik modele girmez
+- **Karar:** Suç veya şiddet tahmini, profil skoru ve gizli kayıt yoktur. Sistem bir çocuğun "suç potansiyelini" değil, onu sürükleyebilecek somut durumları (zorbalık, ihmal veya şiddet belirtisi, kötü çevre, madde, okulu kaçırma) rehbere görünür kılar. TÜİK suça sürüklenen çocuk verisi [K84] ve okul-suç bağı kanıtı [K85] yalnızca problem tanımında ve sunumda kullanılır; modele ön olasılık olarak girmez (ekolojik yanılgı ve gruba göre profilleme).
+- **Değerlendirilen ve reddedilen:** Ulusal istatistiği bireysel ön olasılık yapmak; benzer tahmin sistemlerinin sonuçları [K86][K87].
+
+## ADR-044: Doğrulama laboratuvarı ve dürüst ölçüm
+- **Karar:** `eval_lab/` beş ölçüm üretir: (1) acil durum kuralı yakalama oranı ve yanlış alarm oranı, kuralı yazmayan bir ekip üyesinin yazdığı ayrı test setinde, hem metin hem ses (STT dahil) üzerinden; (2) güven kapısı ve kişisel referans çizgisi öncesi ve sonrası gereksiz alarm oranı; (3) gruplar arası yanlış alarm farkı (CREMA-D'deki yaş, cinsiyet, etnik köken grupları; hız ve perde dayanıklılığı); ağız etiketli veri olmadığı açıkça yazılır; (4) maskeleme duyarlılığı ve kesinliği; (5) dakika başına işleme süresi, adım bazında p95 ve v1→v2 yeniden puanlama süresi. Ek: akustik katkı karşılaştırması (emotion2vec+'nın TurEV-DB'de gürültü/yankı ile ve olmadan doğruluğu ve kalibrasyonu; kişisel normalizasyonun gruplar arası yanlış alarm farkına etkisi). v1/v2 yeniden puanlama yalnızca sentetik ve doğrulama verisinde çalışır; gerçek kullanıcının geçmiş görüşmeleri rızası dışında yeni kriterle puanlanmaz. Veri seti lisansları kullanımdan önce doğrulanır (TurEV-DB kaydı CC BY-NC-ND [K91]); ticari olmayan lisanslı veri yalnızca iç değerlendirmede kullanılır ve türevi dağıtılmaz.

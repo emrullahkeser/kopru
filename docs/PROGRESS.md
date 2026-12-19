@@ -7,6 +7,7 @@
 **PLANLAMA.** Kod yazılmadı. Kodlamaya geçiş, kullanıcı "kodlamaya başla" dediğinde `docs/10` B bölümündeki denetimle ve kullanıcının onayıyla başlar.
 
 ## Son güncelleme
+20.12.2026 (8. tur): **Kapsam değişti (ADR-032).** KÖPRÜ artık rehber görüşmelerini rızayla ve yerelde analiz eden, üç eksenli kart üreten karar destek altyapısı (roller: rehber, öğrenci, veli). Kullanıcı iki adımlı mimari tarifini verdi; birleşik mimari onaylandı: Python/FastAPI + Next.js monorepo, SQLite, Docker/Redis yok (ADR-036); ses tonundan duygu sinyali koşullarla (ADR-033); kaynak uyumsuzluğu, yalan etiketi yok (ADR-035); kalibrasyonla kişisel referans (ADR-042); acil durum kuralı (ADR-038); şifreli kasa ve ses saklama (ADR-039); öğrenci üstlenme ve görünürlük (ADR-040); ölçekler yaşa göre (ADR-041); tahmin değil destek (ADR-043); doğrulama laboratuvarı (ADR-044). Eski kapsam `docs/arsiv/`'e taşındı. Yeni M1-M20. K84-K100 eklendi.
 19.12.2026 (7. tur): SPSS lisansı gerekmiyor: Python ana analiz + R'de ücretsiz `Rrepest`/`intsvy`/`survey` çapraz kontrolü + OECD'nin yayımladığı Türkiye değerinin yeniden üretilmesi (ADR-029). Yanıt kalitesi katmanı (M25, ADR-030) ve zorbalığın çok kaynaklı doğrulanması (M26, ADR-031) eklendi. Kullanıcı veri giriş alanı açıldı: `docs/kullanici-verileri/` (ilk dosya: OECD PISA 2022 Türkiye oranları). K77-K83 eklendi (82 kaynak); jüri soruları 39; kesme listesi 19 adım.
 19.12.2026 (6. tur): Başlık sadeleşti: "okuldan kopmaya başlayan öğrenciyi erken fark eden; öğretmeni, aileyi ve rehberi aynı destek planında buluşturan, insan denetimli YZ sistemi"; kalite alt sorunların ölçülebilir sonucuyla gösterilir (ADR-026). Okul güvenliği ve erken destek (M23, ADR-027): şiddet tahmini ve gizli izleme yerine endişe bildirimi, insan ekibin tehdit değerlendirmesi, zorbalık ölçümü, bütün velilere güvenli saklama bilgisi. Gerçek veriyle doğrulama (M24, ADR-028): PISA 2022 Türkiye ve UCI analizleri, güven aralıkları. Kesintisiz çalışma protokolü (`docs/11`). K64-K76 eklendi (75 kaynak); jüri soruları 37; kesme listesi 17 adım. Kullanıcı ölçek katmanını (ADR-024) gerçekçi olması koşuluyla onayladı.
 19.12.2026 (5. tur): Kimlik Tema 3 merkezli yapıldı: okul, aile ve öğretmen arasındaki kopukluğu kapatan, adaleti ölçen ekosistem; okul terki kuzey yıldızı metrik (ADR-022). Eklenenler: müdahale adaleti (M18), ailenin sesi (M19), yapısal sinyal (M20, ADR-023), geçerli ölçek katmanı ve üçgenleme (M21, ADR-024; kullanıcının önerdiği zekâ testi gerekçeleriyle reddedildi, yerine Türkçe uyarlamalı aidiyet/bağlılık ölçekleri), YZ ve veri güvenliği paketi (M22, ADR-025). K57-K63 eklendi; kesme listesi 16 adım; jüri soruları 34; demo yeniden yazıldı.
@@ -15,49 +16,44 @@
 Önceki tur (2. tur): Avenor teyidi, LLM zinciri (ADR-010), ağ güvenliği (ADR-011), kırmızı bayrak (ADR-012), M11-M15 (ADR-013), `docs/10`.
 
 ## Biten
-- [x] İki tema ve 12 alanın araştırılması (`docs/01`)
-- [x] Karar matrisi ve seçim: KÖPRÜ (`docs/02`), seçim sonrası genişletme (`docs/02` 6. bölüm)
-- [x] Rakip ve özgünlük analizi, on sekiz katmanlı özgünlük iddiası (`docs/03`)
-- [x] Mühendislik mimarisi (`docs/04`), MVP ve demo (`docs/05`), riskler (`docs/06`)
-- [x] Büyüme (`docs/07`), jüri hazırlığı ve somut durum örnekleri (`docs/08`), ajan orkestrasyonu (`docs/09`), kaynakça
-- [x] Hazırlık ve kodlamaya geçiş denetimi (`docs/10`)
-- [x] `CLAUDE.md`, `.claude/agents/` (8 persona), `REQUIREMENTS.md`, `requirements.txt`, `.env.example`
+- [x] İlk araştırma (`docs/01`), eski kapsamın planlaması (`docs/arsiv/`)
+- [x] Yeni kapsamın planı: `docs/00`, `03`-`08`, `10`, `11`, `REQUIREMENTS.md`, `CLAUDE.md`, ADR-032 - ADR-044, personalar, `.env.example`, `requirements*.txt`
 
 ## Süren
 - (yok; planlama kullanıcıdan gelecek geri bildirime açık)
 
 ## Sıradaki (kodlama fazı başladığında, sırayla)
-0. **[orkestratör]** `docs/10` B bölümü: tutarlılık + ortam denetimi → rapor → kullanıcı onayı. Ardından `docs/11` 6. bölümdeki hackathon öncesi sıra uygulanır.
-0a. **[ai-ml]** Gerçek veri analizleri (M24): önce analiz planı commit'i, sonra PISA 2022 Türkiye analizi ve UCI kalite raporu (`docs/04` 14). Ön koşul: `docs/10` A1.10 ve A2.9.
-1. **[backend]** FastAPI iskeleti, SQLModel modelleri, `seed.py`, JWT + RBAC (M1)
-2. **[frontend]** Next.js + shadcn iskeleti, rol route grupları, `middleware.ts`, `/api` yeniden yazma kuralı (M1); **[urun-ux]** `lib/menu.ts`
-3. **[ai-ml]** `ai/sentetik.py` (özürlü/özürsüz, günlük devamsızlık, yanlılık, yapısal örüntü, ölçek puanları, aile engelleri, 200 öğrencilik CSV), `ai/egit.py` v1, açıklama fonksiyonu, model kartı (M2)
-4. **[backend + frontend]** CSV/XLSX içe aktarma (M16), triyaj ve öğretmen destek önerileri (M4, M3), rol bazlı yanıt şemaları, kırmızı bayrak kuralı (M14 arka uç). **Kontrol noktası 1 (saat 8)**
-5. **[backend + ai-ml]** LLM geçidi: zincir, devre kesici, doğrulayıcı; Claude ve şablon sağlayıcıları; istemler, okul dışı katalog, geri çeviri şeması (M5, M6, M11, M12)
-6. **[frontend + backend]** Plan/mesaj ekranları, veli bağlantısı ve mesaj kartı, öğrenci check-in (gizlilik metni, "önce rehber"), acil vaka ekranı; yerel model sağlayıcısı (M5-M8, M14, M15, M17). **Kontrol noktası 2 (saat 16)**
-6a. **[backend + frontend]** Okul güvenliği ve erken destek (M23): endişe bildirimi formları, ekip kuyruğu ve kontrol listesi, veli bilgilendirme kartı. Yanıt kalitesi (M25) ve zorbalık çok kaynaklı görünümü (M26).
-7. **[ai-ml + frontend]** Adalet paneli (model adaleti, müdahale adaleti, v1/v2), yapısal sinyaller, üçgenleme, kör nokta, kapasite ve huni, sistem durumu (M9, M13, M18, M20, M21); **[backend]** aile servisi ve görüşmeler (M19), güvenlik paketi (M22); **[backend]** demo modu (M10), güvenlik duvarı ve kapı kontrolü
-8. **[qa-test]** Uçtan uca Playwright akışı + internet kesme testi + kırmızı bayrakta LLM'e istek gitmediğinin testi; **[guvenlik-etik]** son inceleme; **[demo-pitch]** prova ve yedek video
+0. **[orkestratör]** `docs/10` B denetimi → rapor → kullanıcı onayı → faz UYGULAMA.
+1. **P0 [backend + ai-ml] Ortam ve GPU duman testi:** `scripts/kurulum.ps1` taslağı; PyTorch CUDA 12.8; faster-whisper GPU; Silero VAD; emotion2vec+ (FunASR) yükleme; pyannote erişimi; Bilge-embedding revizyon sabitleme ve model kartının okunması; Türkçe NER ve konuşmacı gömme adayı seçimi; Ollama modeli. Her model için VRAM ve dakika başına süre ölçümü → bu dosyaya; çalışan kombinasyonla `requirements-ai.txt` sabitlenir. Sorun çıkarsa B planı (`docs/06` T1-T2) ve gerekiyorsa ADR.
+2. **P1 [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, Argon2id + JWT, RBAC, seed, öğrenci listesi ve üstlenme (M1-M3).
+3. **P2 [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `middleware.ts`, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi. **[urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri (M1-M3, M4 metinleri).
+4. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
+5. **P4 [backend]** Rıza, görüşme yükleme, şifreli disk, iş tablosu, işçi süreci, saklama görevi (M4, M6).
+6. **P5 [backend + ai-ml]** İşlem hattı: VAD, konuşmacı ayırma, STT, acil kural motoru, maskeleme ve kasa (M7-M10).
+7. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
+8. **P7 [backend + frontend]** Kart ekranı, acil kuyruğu, vaka ve SLA, trend (M12-M14).
+9. **P8 [backend + frontend]** Veli onay akışı ve LLM zinciri, öğrenci portalı, özet taslağı, ölçek modülü (M15-M18).
+10. **P9 [ai-ml + frontend]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor; kalite raporu ve sistem durumu ekranları (M19, M20).
+11. **P10 [qa-test + guvenlik-etik + demo-pitch]** Uçtan uca Playwright; acil vakada LLM'e istek gitmediği testi; öğrenci/veli şema testleri; internet kesme ve demo modu testi; güvenlik incelemesi; prova ve yedek video.
 
 ## Engeller ve açık sorular
-Ayrıntılı ve işaretlenebilir liste: `docs/10` A bölümü. Özet:
-- **Claude API erişimi ve bütçe** (Console hesabı, harcama limitli anahtar). Yoksa zincir önbellek → şablon olarak çalışır.
-- **Yerel model indirilmedi:** Kullanıcı kararıyla ertelendi (ADR-015); ihtiyaç olursa konuşulacak. İndirilmezse M15 düşer.
-- **Docker → host Ollama erişimi:** Kullanıcı deneyecek (`docs/10` A1.8).
-- **Kullanıcı aktarımı bekleniyor:** `docs/kullanici-verileri/oecd-pisa-2022-turkiye.md` (K71 doğrulaması).
-- **PISA 2022 dosyası ve değişken adları** (`docs/10` A1.10, A2.9): M24 için ön koşul.
-- **Claude Code izin ayarları** (`docs/10` A1.11): kesintisiz çalışma için kullanıcının ayarlaması gerekiyor; Claude bunu kendisi değiştirmez.
-- **Ölçek kullanım izni** (aidiyet ve okula bağlılık ölçekleri; `docs/10` A2.8): engel değil; izin yoksa puanlar sentetik.
-- **Toplu işlerde `claude-haiku-5-5`** kullanılıp kullanılmayacağı (ekip kararı).
-- **Dil gözden geçirenleri:** Arapça için aranıyor; diğer diller bulunamazsa deneysel kalır (engel değil).
-- **Ortam:** Bu makinede Node.js yok; Docker ve Ollama kurulumu doğrulanmadı.
-- **GitHub uzak deposu:** Yerel git deposu var. Kullanıcı kararı (19.12.2026): uzak depo şimdilik bağlanmayacak; gerekirse kullanıcı klasörü kendisi yükleyecek. Push yapılmaz.
+Ayrıntılı liste: `docs/10` A bölümü. Özet:
+- **Node.js bu makinede yok** (engelleyici, A1.2).
+- **GPU uyumu doğrulanmadı** (RTX 5070 Ti, CUDA 12.8; P0).
+- **Hugging Face erişim onayları:** pyannote ve Bilge-embedding-1B (A2.1).
+- **Veri seti ve model lisansları** (A2.3, A2.4; `docs/kullanici-verileri/veri-lisanslari.md`).
+- **ÇEDDÖ** açık adı (A2.6; `docs/kullanici-verileri/olcekler.md`); ortaokul ölçeği (analist).
+- **Sentetik görüşme kayıtları ve acil durum test seti** ekip tarafından hazırlanacak (A3).
+- **Claude Console erişimi** (A2.2); yoksa veli taslağı yerel/şablon.
+- **Claude Code izinleri ve PowerShell betik izni** kullanıcı tarafından ayarlanacak (A1.7, A1.8).
+- **GitHub uzak deposu:** bağlanmayacak; push yok (kullanıcı kararı, 19.12.2026).
 
 ## Notlar
 - "Avenox" = Avenor (kullanıcı teyidi, 19.12.2026).
 - Hackathon kuralları önceden geliştirmeyi kısıtlamıyor (kullanıcı teyidi, 19.12.2026). Kullanıcı kodlamayı sıfırdan açılan bir Claude Code oturumuyla yapacak ve oturumun yarıda kesilmemesini önemsiyor (`docs/11`).
 - Kullanıcı önceliği: yenilikçilik, çözülen sorunun gerçekliği ve arkasındaki mühendislik; sunumda gerçek sayısal veri ve istatistiksel analiz.
-- Demo dizüstü: RTX 5070 Ti Laptop GPU (12 GB VRAM), 32 GB RAM.
+- Demo dizüstü: RTX 5070 Ti Laptop GPU (12 GB VRAM), 32 GB RAM, Windows 11, Python 3.13.
+- Kullanıcı kararları (20.12.2026): akustik duygu analizi ürünün içinde, AB kuralı bağlayıcı sayılmadı (girişim bakışı); 1. aşama kayıt sonrası, gerçek zamanlı 2. aşama; ses belli bir süre (varsayılan 7 gün) şifreli tutulur; bütün yaş grupları; evde kullanım modu yok; sınıf öğretmeni rolü yok; rehberler öğrenciyi listeden üstlenir, başkasınınki kilitli ve rehberi gizli; görüşme metni bilgisayardan çıkmaz (performans yeterse yerel). Yeni kodlama başka bir Claude hesabında açılacak (`docs/11` 2).
 - Kullanıcı tercihleri: araştırma detaylı, acelesiz ve kaynaklı olmalı, uydurma kaynak yok; plan belgeleri her değişiklikte güncel ve tutarlı tutulmalı; kodlamaya geçişte önce eksik denetimi yapılıp kullanıcı uyarılmalı; internet kesintisine karşı tedbir ve güvenlik önemli.
 - Kırmızı bayrak ve KVKK: hackathonda dış uzman yok, ekip içi kısa denetim; gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu (kullanıcı kararı). Gerçek alan testi ayrı bir aşama.
-- Arayüz dili Türkçe; dil seçimi yalnızca veli mesajı için (mesaj kartı ve hazır yanıt düğmeleri dahil). Doğrulanmış diller: tr, ar, en.
+- Arayüz dili Türkçe. Çok dilli veli mesajı 2. aşama.

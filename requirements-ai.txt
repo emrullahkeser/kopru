@@ -1,0 +1,13 @@
+# KÖPRÜ yapay zekâ bileşenleri (GPU). Önce requirements.txt kurulur.
+# PyTorch, RTX 5070 Ti (Blackwell) için CUDA 12.8 destekli dizinden kurulur (scripts/kurulum.ps1):
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+# Aşağıdaki sürümler 20.12.2026'da PyPI'daki son sürümlerdir. Birbirleriyle ve torch ile uyumu P0 paketinde
+# denenir; çalışan kombinasyon `pip freeze` ile bu dosyaya sabitlenir ve PROGRESS.md'ye yazılır.
+silero-vad==6.3
+faster-whisper==1.2.1
+funasr==1.4.29             # emotion2vec+ yükleyicisi (FunASR)
+onnxruntime==1.32.0        # isteğe bağlı ONNX çalıştırma
+pyannote.audio==4.2.0      # konuşmacı ayırma (HF erişim onayı gerekir)
+sentence-transformers==6.3.0
+transformers==5.27.1       # Türkçe NER ve gömme modeli
+librosa==1.1.0             # perde, enerji, hız özellikleri
