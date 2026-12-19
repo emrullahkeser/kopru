@@ -23,10 +23,10 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 | [02-fikir-havuzu-ve-secim.md](02-fikir-havuzu-ve-secim.md) | 6 fikir, karar matrisi, duyarlılık analizi, seçim gerekçesi |
 | [03-rakip-ve-ozgunluk.md](03-rakip-ve-ozgunluk.md) | MEB EUS, MEBİ, e-Okul, Panorama ve diğerleri; özgünlük iddiası |
 | [04-muhendislik-mimarisi.md](04-muhendislik-mimarisi.md) | Mimari, veri akışı, rol menüleri, API, model, LLM katmanı, adalet, KVKK, ölçek, teknoloji yığını |
-| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M15 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
+| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M17 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
 | [06-riskler-ve-b-plani.md](06-riskler-ve-b-plani.md) | En kritik 3 risk ve fallback stratejileri |
 | [07-startup-ve-buyume.md](07-startup-ve-buyume.md) | Segmentler, iş modeli, pazar yöntemi, büyüme gerekçeleri |
-| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 24 jüri sorusu |
+| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 29 jüri sorusu |
 | [09-ajan-orkestrasyonu.md](09-ajan-orkestrasyonu.md) | Personalar, akış, devir protokolü (Avenor esinli) |
 | [10-hazirlik-ve-gecis-kontrolu.md](10-hazirlik-ve-gecis-kontrolu.md) | Hackathon öncesi yapılacaklar ve kodlamaya geçiş denetimi |
 | [kaynakca.md](kaynakca.md) | 52 kaynak ve her birinin doğrulama durumu |
@@ -40,7 +40,7 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 ### Kesin kurallar
 - [x] **1. Kapsam zorunluluğu:** Çekirdekte iki alan doğrudan var (Okul Terkini Önleme, Ailenin Eğitime Katılımı), üç alan entegre. Özgün katman: kapalı müdahale döngüsü ve görünür adalet (`02` 5. bölüm, `03` 2. bölüm).
 - [x] **2. Gerçekçilik:** Somut kullanıcılar (öğretmen, rehber, veli, öğrenci, müdür), günlük hayattaki karşılığı (velinin telefonuna gelen mesaj, rehberin vaka listesi) ve 24 saatlik MVP planı (`05`).
-- [x] **3. Delil ve kaynakça:** 52 numaralı kaynak (K1-K53, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
+- [x] **3. Delil ve kaynakça:** 55 numaralı kaynak (K1-K56, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
 - [x] **4. Mühendislik derinliği:** Veri akışı, mimari, teknoloji gerekçeleri ve ödünleşimler, darboğazlar, ölçeklenebilirlik, güvenlik ve KVKK (`04`, `06`).
 
 ### Seçilen konu için mühendislik bölümü (5. madde)

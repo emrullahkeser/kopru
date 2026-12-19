@@ -16,7 +16,11 @@ Sen KÖPRÜ'nün backend geliştiricisisin. FastAPI, SQLModel, PostgreSQL (fallb
 ## Mimari kurallar
 - API sözleşmesi `docs/04-muhendislik-mimarisi.md` içindeki 6. bölüm. Yeni uç nokta eklersen orkestratöre bildir; frontend istemciyi yeniden üretecek.
 - **RBAC:** Her uç noktada rol bağımlılığı (dependency) var. Her sorgu `okul_id` ile filtrelenir. Veli yalnızca kendi çocuğunu görür.
-- **Veli ve öğrenci yanıtlarının şemasında risk skoru alanı bulunmaz.**
+- **Rol bazlı yanıt şemaları (`docs/04` 4.1):** Veli ve öğrenci yanıtlarında risk alanı yok. **Sınıf öğretmeni yanıtlarında da olasılık, seviye, kademe ve check-in alanı yok**; her rol için ayrı Pydantic yanıt modeli yaz, ortak modeli rol koşuluyla budama. Olasılık hiçbir yanıtta yok.
+- **Triyaj (`app/services/triyaj/`, `docs/04` 7.1):** Kademeler acil / rehber / ogretmen_takibi / bekleyen / izleme. Rehber vakası sayısı `REHBER_HAFTALIK_KAPASITE` değerini aşmaz; acil kota dışı. Sıralamada grup değişkeni kullanılmaz. Kademe değişikliği gerekçe ister ve `kademe_degisikligi` tablosuna yazılır. Öğretmen öneri metinleri `app/templates/` altındaki şablonlardan gelir, LLM yok.
+- **İçe aktarma (`app/services/ice_aktarim/`, `docs/04` 10.3):** Yalnızca `.csv` ve `.xlsx`; 5 MB / 5.000 satır; `openpyxl` salt okunur (`read_only=True`, `data_only=True`), formül hesaplanmaz. Kimlik numarasına benzeyen sütun (11 haneli sayılar) varsa içe aktarma durur. Önce önizleme, onaydan sonra yazma; `ice_aktarim_id` ile geri alma. Özürlü devamsızlığın sebebi alınmaz.
+- **Veli bağlantısı (`app/services/guvenlik/veli_baglantisi.py`, `docs/04` 10.3):** `secrets.token_urlsafe(32)` jeton; veritabanında yalnızca SHA-256 özeti; 6 haneli kod `secrets` ile üretilir ve özeti saklanır; tek kullanımlık; `VELI_BAGLANTI_SURE_SAAT`; `VELI_KOD_MAKS_DENEME` yanlış denemede kilit; IP başına oran sınırı; karşılaştırma `hmac.compare_digest` ile. Veli oturumu httpOnly çerezde, `VELI_OTURUM_GUN`.
+- **Check-in güveni (`docs/04` 4.2):** Öğrenci `once_rehber` tercihini seçtiyse `POST /mesajlar/{id}/onay` için `ogrenciyle_gorusuldu=true` ve gerekçe zorunlu (yoksa 422). Veli mesajı istemine check-in alanı hiç gönderilmez.
 - **LLM geçidi** (`app/services/llm/`), ayrıntı `docs/04` 8.1:
   - Zincir `LLM_SAGLAYICI_SIRASI` ile belirlenir: `claude,yerel,onbellek,sablon`. Her sağlayıcı aynı arayüzü uygular (`saglayicilar/{claude,yerel,onbellek,sablon}.py`).
   - Devre kesici: Claude art arda 2 kez başarısız olursa 5 dakika atlanır.
@@ -24,7 +28,7 @@ Sen KÖPRÜ'nün backend geliştiricisisin. FastAPI, SQLModel, PostgreSQL (fallb
   - **Yerel sağlayıcı:** `httpx` ile `OLLAMA_URL` (varsayılan `http://127.0.0.1:11434`) `/api/chat`; `format` alanına Pydantic şemasının JSON şeması; zaman aşımı `YEREL_LLM_TIMEOUT_SECONDS` (20); `keep_alive` ile ısıtma uç noktası. Ollama'yı asla 0.0.0.0'a bağlatma.
   - **Claude sağlayıcısı:** Python `anthropic` SDK'sı, model `claude-opus-5-5`, structured outputs (Pydantic şeması), uzun yanıtlarda streaming, sistem istemi için prompt caching.
   - Bu model zorunlu `tool_choice` kabul etmez; şemayı structured outputs ile zorla.
-  - Her yanıtta `stop_reason` kontrol edilir. Ret, zaman aşımı (8 sn) veya şema hatası olursa zincirde bir sonraki katmana geç. Son katman `app/templates/` altındaki Jinja2 şablonları (yalnızca doğrulanmış diller: tr, ar; deneysel dilde Türkçe şablon).
+  - Her yanıtta `stop_reason` kontrol edilir. Ret, zaman aşımı (8 sn) veya şema hatası olursa zincirde bir sonraki katmana geç. Son katman `app/templates/` altındaki Jinja2 şablonları (yalnızca doğrulanmış diller: tr, ar, en; deneysel dilde Türkçe şablon).
   - Türkçe dışındaki veli mesajı şeması `mesaj_hedef_dil` ve `turkce_karsiligi` alanlarını birlikte döndürür.
   - LLM'e giden yükte yalnızca takma ad ve özet faktörler bulunur. Gerçek ad, veliye gösterim anında sunucuda yerleştirilir.
   - Serbest metin (öğretmen notu) `<veri>` etiketi içinde gönderilir. LLM'e araç verilmez.

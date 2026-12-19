@@ -68,7 +68,7 @@
 - **Bağlam:** Check-in'de kendine zarar, istismar veya şiddet işareti çıkabilir. Böyle bir durumda veliye otomatik mesaj çocuğu riske atabilir; LLM'in bu metni işlemesi de uygun değil.
 - **Karar:** Kural tabanlı, geniş tutulmuş bir ifade listesi. Eşleşmede vaka `acil` ve `llm_kapali` olarak açılır; plan/mesaj uç noktaları 409 döner; metin hiçbir LLM katmanına gitmez; rehbere koruma süreci kontrol listesi, öğrenciye 112 ve ALO 183 bilgisi gösterilir. Kesme listesine girmez.
 - **Alternatifler:** LLM ile sınıflandırma (deterministik değil, veri LLM'e gider); hiç ele almamak (etik açık).
-- **Sonuçlar:** Yanlış alarm olacak; bu bilinçli tercih. **Güncelleme (19.12.2026, kullanıcı kararı):** Zaman dar olduğu için dış uzman görüşü MVP'de alınmıyor; ifade listesi ve kontrol listesi ekip içi kısa bir denetimle (guvenlik-etik) Türk hukuku ve KVKK'ya uygunluk açısından gözden geçiriliyor. Hukukçu ve psikolojik danışman görüşü gerçek kullanımdan önce alınacak.
+- **Sonuçlar:** Yanlış alarm olacak; bu bilinçli tercih. **Güncelleme (19.12.2026, kullanıcı kararı):** Hackathon aşamasında dış uzman yok; ifade listesi ve kontrol listesi ekip içi kısa bir denetimle (guvenlik-etik) Türk hukuku ve KVKK'ya uygunluk açısından gözden geçiriliyor. **Gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu; bundan vazgeçilmiyor.**
 
 ## ADR-013: Özgün ekler MVP'ye alındı (M11-M15)
 - **Bağlam:** Kullanıcı özgün değerlerin genişletilmesini istedi.
@@ -77,7 +77,7 @@
 
 ## ADR-014: Dil desteği açık uçlu (ADR-009'un dil listesinin yerini aldı)
 - **Bağlam:** Kullanıcı, Türkiye'de pek çok farklı dili konuşan yabancı yaşadığını ve dilin üç-beş taneyle sınırlanmaması gerektiğini belirtti. İkamet izinli yabancıların en kalabalık uyrukları arasında Türkmenistan, Özbekistan, Rusya, Azerbaycan, Fas, İran, Afganistan ve Ukrayna var.
-- **Karar:** Veli dilini ISO 639 listesinden serbestçe seçer. Doğrulanmış diller (MVP: Türkçe, Arapça) bütün katmanlarda çalışır. Diğer her dil deneysel: yalnızca Claude üretir, Türkçe geri çeviri ve "deneysel" etiketi zorunlu; Claude yoksa kolay okunur Türkçeye dönülür ve rehber uyarılır. Yerel model deneysel dillerde kullanılmaz. Okul dil kapatabilir. Arayüz metinleri MVP'de Türkçe ve Arapça.
+- **Karar:** Veli dilini ISO 639 listesinden serbestçe seçer. Doğrulanmış diller (MVP: Türkçe, Arapça; ADR-017 ile İngilizce eklendi) bütün katmanlarda çalışır. Diğer her dil deneysel: yalnızca Claude üretir, Türkçe geri çeviri ve "deneysel" etiketi zorunlu; Claude yoksa kolay okunur Türkçeye dönülür ve rehber uyarılır. Yerel model deneysel dillerde kullanılmaz. Okul dil kapatabilir. Arayüz dili: ADR-017 (yalnızca Türkçe).
 - **Alternatifler:** Sabit 3-5 dil (Türkiye'deki dil çeşitliliğini dışarıda bırakır); her dili doğrulanmış saymak (dürüst değil).
 - **Sonuçlar:** Az kaynaklı dillerde kalite riski; etiket ve geri çeviriyle yönetiliyor. Gelecek faz: topluluk doğrulamasıyla dilleri doğrulanmış düzeye taşımak.
 
@@ -90,3 +90,32 @@
 - **Bağlam:** Takma adlı veri hâlâ kişisel veri; Claude API'ye gönderim gerçek kullanımda yurt dışına aktarım. KVKK md. 9, 7499 sayılı Kanunla 1 Haziran 2024'ten itibaren değişti.
 - **Karar:** Hackathonda yalnızca sentetik veri. Gerçek kullanımda ya standart sözleşme + 5 iş günü içinde bildirim, ya da yalnızca yerel katman. Kamu için varsayılan öneri yalnızca yerel katman.
 - **Sonuçlar:** Sunumda "veri yurt dışına çıkıyor mu?" sorusunun cevabı net. Hukukçu görüşü gerçek kullanımdan önce alınacak.
+
+## ADR-017: İngilizce doğrulanmış dil; arayüz Türkçe (ADR-014'ü tamamlar)
+- **Bağlam:** Kullanıcı İngilizcenin eklenmesini ve arayüzün Türkçe kalmasını, dilin yalnızca bir seçenek olmasını istedi.
+- **Karar:** Doğrulanmış diller: Türkçe, Arapça, İngilizce (İngilizceyi ekip kendisi kontrol edebiliyor). Bütün menü ve düğmeler Türkçe. Dil seçimi yalnızca veli mesajının dilini belirler; mesaj kartı ve hazır yanıt düğmeleri mesajın parçası sayılıp velinin dilinde gelir.
+- **Sonuçlar:** Arayüz çevirisi (i18n) MVP'de yok; mesaj kartı dışında Türkçe okuyamayan veli için ikonlu, az metinli tek ekran tasarımı gerekiyor (urun-ux).
+
+## ADR-018: Rol bazlı bilgi izolasyonu, kapasite odaklı triyaj ve check-in güven sözleşmesi
+- **Bağlam (19.12.2026, kullanıcının getirdiği eleştiri):** (1) Öğrenci check-in'inin veliye iletileceğinden korkarsa dürüst cevap vermez. (2) 400 öğrencili okulda sıralı bir alarm listesi rehberi boğar; sistem bırakılır. (3) Öğretmenin öğrenciyi "riskli" diye görmesi beklentisini düşürebilir [K56].
+- **Karar:**
+  - Sınıf öğretmeni skor, seviye, kademe ve check-in görmez; somut gözlem ve şablon öneri görür. Sayısal olasılık hiçbir rolde gösterilmez. Rol başına ayrı yanıt şeması (`docs/04` 4.1).
+  - Triyaj kademeleri: acil (kota dışı), rehber vakası (haftalık kapasite, varsayılan 8, okul ayarlar), öğretmen takibi (2 hafta iyileşme yoksa yükselir), bekleyen (görünür), izleme. Sıralamada grup bilgisi yok. Rehber gerekçeyle kademe değiştirir (`docs/04` 7.1).
+  - Check-in gönüllü; başında dürüst görünürlük sınırı (hayati tehlike istisnası açıkça); "önce yalnızca rehber" seçeneği; check-in verisi veli mesajı istemine hiç girmez (`docs/04` 4.2).
+- **Değerlendirilen ve reddedilen:** Öğretmene skoru "yalnızca bilgi" olarak göstermek (etiket etkisi sürer); kota yerine yalnızca sıralı liste (yük sınırlanmaz); "rehber velinize asla haber vermez" sözü (verilemez; kırmızı bayrak ve koruma yükümlülüğüyle çelişir).
+- **Sonuçlar:** M3, M4, M8 yeniden tanımlandı. Kota dışında kalan yüksek düzeyli öğrenci bekleyebilir; bu "bekleyen" listesi ve kapasite açığı raporuyla görünür tutuluyor.
+
+## ADR-019: Adalet panelinde eşik kaydırıcısı yerine yanlılık kaynağı teşhisi
+- **Bağlam:** İlk taslakta yöneticiye eşik kaydırıcısı verilmişti. Fazla alarm görülen bir grup için eşiği yükseltmek o gruptaki riskli öğrencileri kaçırır (YNO artar); gruba özel eşik grup bilgisini karar anında kullanır ve eşitlik mevzuatıyla çelişir [K55].
+- **Karar:** Yöneticinin değiştirebileceği eşik yok. Panel grup bazında YPO, YNO, ABROCA ve **farkı en çok açıklayan özelliği** gösterir; öneri sunar (özelliği yeniden tanımlama, yeniden eğitim, eğitimde yeniden ağırlıklandırma); etkin model (v1) ile aday modeli (v2) yan yana koyar. "Ne olur?" simülasyonu salt okunur. Sentetik veride göç geçmişli öğrencilerde Türkçe notu üzerinden bilinçli ve belgelenmiş bir yanlılık mekanizması kurulur.
+- **Sonuçlar:** M9 yeniden tanımlandı; demo 3:05-4:05 "eşiği kaydırmadık, kaynağı düzelttik" anlatısına geçti. Kesme listesindeki "eşik kaydırıcısı" maddesi kaldırıldı. Demodaki oranlar gerçek okullar için iddia değildir.
+
+## ADR-020: CSV/XLSX toplu içe aktarma MVP'de; özürlü ve özürsüz devamsızlık ayrı
+- **Bağlam:** Öğretmenden ek veri girişi beklenirse sistem kullanılmaz. e-Okul'un kamuya açık bir API'si bulunamadı ve dışa aktarma biçimi doğrulanamadı. Özürlü devamsızlığı (hastalık, rapor) terk riski saymak damgalayıcı; sebebi sağlık verisi.
+- **Karar:** Yönetici CSV/XLSX yükler; KÖPRÜ şablonu + sütun eşleme; önizleme, hatalı satır raporu, kimlik numarası sütunu reddi, geri alma; güvenlik önlemleri `docs/04` 10.3. Özürsüz devamsızlık terk modelinin ana sinyali; özürlü devamsızlık modele girmez, rehbere "telafi ihtiyacı" olarak gider; sebep alınmaz. Yönetmelik sınırları ayar [K54].
+- **Sonuçlar:** M16 eklendi; `python-multipart` ve `openpyxl` bağımlılıkları eklendi. Demoda "e-Okul dosyası" iddiası kurulmaz.
+
+## ADR-021: Veliye şifresiz giriş: tek kullanımlık bağlantı + 6 haneli kod
+- **Bağlam:** Veliden kayıt olup şifre oluşturması beklenirse kanal işlemez. Önerilen "çocuğun doğum yılı" ikinci faktör olarak tahmin edilebilir (9. sınıfta birkaç olasılık).
+- **Karar:** Rehber tek kullanımlık bağlantı (demoda QR) ve ayrı kanaldan verilen 6 haneli kod üretir. Jeton 32 bayt, yalnızca SHA-256 özeti saklanır, 72 saat, tek kullanım; 5 yanlış denemede kilit; oran sınırı; URL'de kişisel veri yok; her mesajda oltalama uyarısı. Giriş sonrası velinin dilinde tek kart; "sesli dinle" esnek ek.
+- **Sonuçlar:** M17 eklendi. Gerçek kullanımda bağlantı SMS ile gider (gelecek faz). M17 kesilebilir ama yarım uygulanamaz.

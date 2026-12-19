@@ -13,7 +13,7 @@
 ## 2. İş modeli (varsayım)
 - **SaaS, öğrenci başına yıllık lisans:** Özel okullar için öğrenci başına yıllık **X TL** (fiyat, pilot görüşmelerinde test edilecek; şu an bir rakam iddia etmiyoruz).
 - **Kademeler:**
-  - **Temel:** risk radarı ve veli mesajı.
+  - **Temel:** triyaj, öğretmen destek önerileri ve veli mesajı.
   - **Profesyonel:** adalet paneli, müdahale kataloğu, raporlama.
   - **Kurumsal:** zincir panosu ve SSO.
 - **Kamu:** il bazında pilot, ardından ölçeklendirme sözleşmesi. Yerel barındırma seçeneği ek ücretli.
@@ -34,7 +34,7 @@
 ## 5. Riskler (dürüst liste)
 - **Kamu satış döngüsü uzun.** Özel okul segmentiyle nakit akışı sağlanacak.
 - **MEB'in EUS'a müdahale katmanını kendisinin eklemesi.** Bu durumda konumlanma "entegre olan tedarikçi" olacak. Açık API ve CSV desteği baştan kuruluyor.
-- **Veri erişimi.** Okul e-Okul verisini dışa aktaramazsa değer düşer. MVP sonrası ilk iş CSV içe aktarma.
+- **Veri erişimi.** Okul e-Okul verisini dışa aktaramazsa değer düşer. CSV/XLSX içe aktarma MVP'de var; doğrudan e-Okul/EUS entegrasyonu kurumsal izin gerektiriyor.
 - **Etki kanıtı.** Ürünün terk oranını düşürdüğünü göstermek için okul içi kontrollü pilot gerekiyor. Bergman çalışmasındaki gibi bir RCT tasarımı pilot sözleşmesine yazılacak [K10].
 
 ## 6. İlk 12 ay yol haritası (varsayım)

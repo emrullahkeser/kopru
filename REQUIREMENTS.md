@@ -74,25 +74,27 @@ macOS / Linux için aynı adımlar geçerli; yalnızca etkinleştirme komutu `so
 ---
 
 ## B. İşlevsel gereksinimler (MVP)
-Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M15 ile birebir eşleşiyor.
+Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M17 ile birebir eşleşiyor.
 
 | Kod | Gereksinim |
 |---|---|
 | FR-1 | Sistem beş rolü (öğretmen, rehber, veli, öğrenci, yönetici) ayırır. Her rol farklı sol menü ve ana sayfa görür (M1) |
 | FR-2 | Sentetik veri üreteci ve eğitim betiği tek komutla model ve model kartı üretir (M2) |
-| FR-3 | Öğretmen kendi sınıfının risk seviyelerini ve öğrenci başına ilk 3 açıklayıcı faktörü görür (M3) |
-| FR-4 | Öğretmen bir öğrenciyi rehbere yönlendirir; rehber vaka listesini görür (M4) |
+| FR-3 | Öğretmen kendi sınıfı için skorsuz destek önerileri görür: somut gözlem + şablon öneri. Olasılık, seviye, kademe ve check-in verisi öğretmene hiç gönderilmez (M3) |
+| FR-4 | Sistem öğrencileri rehberin haftalık kapasitesine göre kademelendirir (acil, rehber vakası, öğretmen takibi, bekleyen, izleme); öğretmen rehbere danışabilir; rehber kademeyi gerekçeyle değiştirebilir (M4) |
 | FR-5 | Rehber, katalogdan seçilmiş 1-3 müdahale içeren bir plan taslağı üretir, düzenler ve onaylar (M5) |
-| FR-6 | Rehber, velinin seçtiği dilde veli mesajı taslağı üretir (doğrulanmış: kolay okunur Türkçe, Arapça; deneysel: diğer bütün diller); Türkçe dışındakiler Türkçe geri çeviriyle gelir. Onay olmadan mesaj veliye görünmez (M6) |
-| FR-7 | Veli kendi çocuğunun durumunu ve onaylı mesajları görür, hazır yanıtla cevap verir (M7) |
-| FR-8 | Öğrenci haftalık check-in gönderir (ruh hali, aidiyet, yardım tercihi, isteğe bağlı not); yeniden skorlamaya yansır (M8) |
-| FR-9 | Yönetici grup bazında duyarlılık, YPO, ABROCA ve müdahale hunisini görür; eşiği değiştirebilir (M9) |
+| FR-6 | Rehber, velinin seçtiği dilde veli mesajı taslağı üretir (doğrulanmış: kolay okunur Türkçe, Arapça, İngilizce; deneysel: diğer bütün diller; arayüz Türkçe); Türkçe dışındakiler Türkçe geri çeviriyle gelir. Onay olmadan mesaj veliye görünmez (M6) |
+| FR-7 | Veli onaylı mesajı velinin dilinde tek kartta görür ve hazır yanıtla (düğmeler de velinin dilinde) cevap verir (M7) |
+| FR-8 | Öğrenci gönüllü haftalık check-in gönderir (ruh hali, aidiyet, yardım tercihi, isteğe bağlı not, "önce yalnızca rehber" tercihi); formun başında görünürlük sınırı yazar; check-in verisi veli mesajına girmez (M8) |
+| FR-9 | Yönetici grup bazında duyarlılık, YPO, YNO, ABROCA, yanlılık kaynağı teşhisini, v1/v2 model karşılaştırmasını ve müdahale hunisini görür; eşiği değiştiremez, yalnızca salt okunur simülasyon yapar (M9) |
 | FR-10 | Demo modunda LLM çağrılmadan şablon veya önbellekle çalışılır; etkin katman ekranda görünür (M10) |
 | FR-11 | Müdahale kataloğu okul dışı kaynakları içerir ve plan bunları önerebilir (M11) |
 | FR-12 | Öğrencinin yardım tercihi plana girdi olur (M12) |
 | FR-13 | Adalet paneli kaçırılanları ve check-in doldurmayan öğrencileri gösterir (M13) |
 | FR-14 | Kırmızı bayraklı check-in acil vaka açar; o vakada hiçbir LLM katmanı çalışmaz, veliye otomatik bir şey gitmez (M14) |
 | FR-15 | İnternet yokken plan ve mesaj taslağı yerel modelden üretilir (M15) |
+| FR-16 | Yönetici CSV/XLSX dosyasıyla toplu öğrenci verisi yükler: önizleme, hatalı satır raporu, sütun eşleme, kimlik numarası sütunu reddi, geri alma; özürlü ve özürsüz devamsızlık ayrı (M16) |
+| FR-17 | Veli şifresiz girer: tek kullanımlık bağlantı + 6 haneli kod; 72 saat, tek kullanım, 5 yanlış denemede kilit (M17) |
 
 ## C. İşlevsel olmayan gereksinimler
 | Kod | Gereksinim | Ölçüt |
@@ -104,6 +106,8 @@ Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M15 ile birebir e
 | NFR-5 Güvenlik | RBAC + `okul_id` izolasyonu, bcrypt, kısa ömürlü JWT, oran sınırlama, sırlar `.env` dosyasında | pytest RBAC testleri |
 | NFR-6 Etik | Veli ve öğrenciye skor gösterilmez; teşhis dili yasak; insan onayı zorunlu | Testler ve inceleme |
 | NFR-7 Dayanıklılık | LLM hatası veya internet kesintisi demoyu durdurmaz | Taklit (mock) testleri, Wi-Fi kapalı prova |
+| NFR-12 Rol bazlı bilgi izolasyonu | Her rolün API yanıtı yalnızca o rolün görebileceği alanları içerir (`04` 4.1) | Rol başına yanıt şeması testleri |
+| NFR-13 Dosya ve bağlantı güvenliği | `04` 10.3'teki önlemler | pytest + guvenlik-etik incelemesi |
 | NFR-11 Ağ güvenliği | LAN'a yalnızca Next.js (3000) açık; FastAPI, PostgreSQL ve Ollama yalnızca 127.0.0.1 | Kapı taraması, guvenlik-etik incelemesi |
 | NFR-8 Taşınabilirlik | Tek komutla kurulum; Docker yoksa SQLite | Bu dosyanın A bölümü |
 | NFR-9 Tekrarlanabilirlik | Sentetik veri ve model sabit seed ile üretilir | Aynı seed ile aynı metrikler |

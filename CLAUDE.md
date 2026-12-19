@@ -41,9 +41,9 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `frontend/` (aşağıdaki istisnalar hariç) | frontend |
 | `frontend/lib/menu.ts` | urun-ux |
 | `frontend/tests/`, `backend/tests/` | qa-test |
-| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/` ve `app/services/guvenlik/` dahil), `docker-compose.yml` | backend |
+| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/` dahil), `docker-compose.yml` | backend |
 | `ai/`, `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
-| `backend/app/templates/` (şablon metinleri) | backend yazar; metin içeriğini urun-ux önerir |
+| `backend/app/templates/` (mesaj ve öğretmen öneri şablonları) | backend yazar; metin içeriğini urun-ux önerir |
 | `docs/` araştırma belgeleri, `docs/kaynakca.md` | analist |
 | `docs/ux/` | urun-ux |
 | `docs/inceleme/` | guvenlik-etik |
@@ -56,7 +56,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 1. **Gerçek öğrenci verisi kullanılmaz.** Bütün veri `ai/sentetik.py` ile üretilir.
 2. **Risk skorunu LLM üretmez.** Skor yorumlanabilir modelden gelir; LLM yalnızca metin taslağı yazar.
 3. **İnsan onayı olmadan hiçbir mesaj veliye görünmez.**
-4. **Veli ve öğrenci risk skorunu görmez.**
+4. **Veli, öğrenci ve sınıf öğretmeni risk skorunu ve seviyesini görmez.** Sayısal olasılık hiçbir ekranda yok. Check-in cevaplarını yalnızca rehber görür (`docs/04` 4.1).
 5. **LLM'e ad, kimlik numarası veya okul adı gitmez.** Yalnızca takma ad ve özet faktörler gider.
 6. **LLM çıktısında teşhis dili ve suçlayıcı dil yasaktır.** Yasaklı kelime denetimi her çıktıda çalışır.
 7. **Her LLM çağrısının şablon fallback'i vardır.** Demo modu LLM olmadan çalışır.
@@ -65,7 +65,10 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 10. **Yerel model sunucusu (Ollama) ve veritabanı yalnızca 127.0.0.1'e bağlanır.** LAN'a açık tek kapı Next.js'tir (ADR-011).
 11. Her LLM katmanının (Claude, yerel, önbellek, şablon) çıktısı aynı doğrulayıcıdan geçer ve hangi katmandan geldiği (`uretici`) kaydedilir.
 12. Türkçe dışındaki her veli mesajı Türkçe geri çeviriyle birlikte rehbere gösterilir. Veli dili serbest seçer; doğrulanmış diller dışındakiler "deneysel" etiketlenir ve yerel modelle üretilmez (ADR-014).
-13. Hackathonda gerçek kişisel veri yok; gerçek kullanımda Claude'a gönderim KVKK md. 9 kapsamında yurt dışına aktarımdır (ADR-016).
+13. Hackathonda gerçek kişisel veri yok; gerçek kullanımda Claude'a gönderim KVKK md. 9 kapsamında yurt dışına aktarımdır (ADR-016). Gerçek alan testi ayrı bir aşamadır; hukukçu ve psikolojik danışman desteği olmadan başlamaz.
+14. **Check-in verisi veli mesajına girmez;** öğrenci "önce yalnızca rehber" dediyse rehber, öğrenciyle görüştüğünü kaydetmeden veli mesajı onaylayamaz (ADR-018).
+15. **Yöneticinin değiştirebileceği eşik ve gruba özel eşik yoktur.** Adalet sorunları yanlılık kaynağı teşhisi ve yeni model sürümüyle çözülür (ADR-019).
+16. **Arayüz Türkçedir;** dil seçimi yalnızca veli mesajı içindir (ADR-017). İçe aktarmada kimlik numarası alınmaz, veli bağlantısı tek kullanımlıktır (ADR-020, ADR-021).
 
 ## 5. Teknoloji yığını (özet)
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts.

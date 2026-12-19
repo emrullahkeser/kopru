@@ -15,7 +15,7 @@
   1. **Claude API** (8 saniyelik zaman aşımı; art arda 2 hatada devre kesici 5 dakika boyunca bu katmanı atlar).
   2. **Yerel model** (Ollama, dizüstünün GPU'su; 20 saniyelik zaman aşımı). İnternet tamamen kesilse de plan ve mesaj üretimi sürer. Veri makineden çıkmaz.
   3. **Onaylı yanıt önbelleği:** Deniz senaryosu için önceden üretilmiş ve insan tarafından onaylanmış gerçek çıktılar diskte duruyor.
-  4. **Şablon kütüphanesi** (faktörlere göre seçilen 12 şablon, Türkçe ve Arapça).
+  4. **Şablon kütüphanesi** (faktörlere göre seçilen 12 şablon; Türkçe, Arapça, İngilizce).
   - **Demo modu anahtarı:** 1. ve 2. katman bilerek kapatılıp dayanıklılık gösterilebiliyor.
 - **Bu B planının kendi riskleri:**
   - Yerel modelin Türkçe/Arapça kalitesi düşük olabilir → çıktı aynı doğrulayıcıdan ve insan onayından geçiyor; rehber "Yerel model" rozetini görüyor; model seçimi hackathon öncesinde 10 vakalık setle ölçülerek yapılıyor.
@@ -52,6 +52,14 @@
 | Yerel sunucunun ağa fazla açılması (Ollama, PostgreSQL) | Yalnızca Next.js LAN'a açık; Ollama ve PostgreSQL 127.0.0.1'de; demo öncesi kapı taraması (`04` 10.2) |
 | Kırmızı bayrak işaretinin kaçması veya yanlış alarm | Kasıtlı olarak geniş kural listesi (yanlış alarm tercih edilir); LLM'siz ve deterministik; sunumda "kriz tespit aracı değil, yönlendirme yardımcısı" diye çerçeveleniyor |
 | Deneysel dillerde yanlış veya tuhaf çeviri (özellikle az kaynaklı dillerde) | "Deneysel" etiketi, zorunlu Türkçe geri çeviri, insan onayı; yerel model deneysel dilde kullanılmaz; Claude yoksa kolay okunur Türkçeye dönülür |
+| Rehberin alarm yorgunluğu (sistemin ikinci haftada bırakılması) | Kapasite odaklı triyaj: rehber vakası okulun haftalık kapasitesini aşmıyor; orta düzey vakalar sınıf öğretmenine skorsuz öneri olarak gidiyor; bekleyen sayısı yöneticiye görünür (`04` 7.1) |
+| Öğretmenin "riskli" etiketiyle öğrenciye karşı beklentisini düşürmesi | Öğretmen skor, seviye ve check-in görmüyor; yalnızca somut gözlem ve öneri (`04` 4.1); API yanıtında bu alanların olmadığı testle kanıtlanıyor |
+| Öğrencinin check-in'e güvenmeyip her şeye "iyiyim" demesi | Görünürlük sınırı metni, gönüllülük, "önce yalnızca rehber" seçeneği, check-in verisinin veli mesajına hiç girmemesi (`04` 4.2) |
+| Adalet sorununu eşik oynatarak "çözmek" (göçmen öğrenciyi desteksiz bırakmak) | Yöneticide eşik ayarı yok; yanlılık kaynağı teşhisi ve model sürümü önerisi; YNO de gösteriliyor (`04` 9. bölüm) |
+| Hatalı veya zararlı dosya yükleme, gereksiz kişisel veri | Uzantı + içerik doğrulaması, boyut/satır sınırı, formül hesaplanmıyor, kimlik numarası sütunu reddediliyor, önizleme ve geri alma (`04` 10.3) |
+| e-Okul'dan alınan dosyanın sütun biçiminin beklenenden farklı olması | KÖPRÜ şablonu + sütun eşleme ekranı; demoda "e-Okul dosyası" iddiası kurulmuyor |
+| Veli bağlantısının ele geçirilmesi veya kod tahmini | Tek kullanımlık, 72 saatlik, özeti saklanan jeton + ayrı kanaldan 6 haneli kod; 5 yanlış denemede kilit; oran sınırı (`04` 10.3) |
+| Devamsızlık yönetmelik sınırlarının değişmiş olması | Sınırlar kodda sabit değil, ayar; gerçek kullanımdan önce güncel Resmî Gazete metninden doğrulanacak [K54] |
 | PostgreSQL kurulum sorunu | SQLModel ile tek satırlık geçişle SQLite |
 | Arapça çıktının kalitesini doğrulayamamak | Rehber ekranında Türkçe geri çeviri; anadili konuşan biri bulunamazsa Arapça da "deneysel" etiketiyle gösterilir veya kesme listesine alınır |
 | LLM'in teşhis veya suçlayıcı dil üretmesi | Sistem istemi kuralları, otomatik yasaklı kelime denetimi ve zorunlu insan onayı |

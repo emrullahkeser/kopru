@@ -27,7 +27,7 @@
 | A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
 | A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
 | A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
-| A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Dış uzman görüşü gerçek kullanımdan önce (kullanıcı kararı) | [ ] |
+| A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu (kullanıcı kararı) | [ ] |
 
 ### A3. Ölçümler (hackathondan önce yapılırsa saat kazandırır)
 | # | Madde | Durum |
@@ -60,6 +60,9 @@ Kullanıcı "kodlamaya başla" dediğinde orkestratör aşağıdakileri sırayla
 7. `requirements.txt` içindeki sabit sürümler kurulabiliyor mu? (`pip install --dry-run`)
 8. Kaynakçada atıf yapılıp tanımlanmamış veya tanımlanıp hiç kullanılmamış kaynak var mı?
 9. `DECISIONS.md` ile diğer belgeler arasında çelişki var mı (ör. dağıtım yöntemi, dil listesi)?
+10. `04` 4.1'deki rol bazlı bilgi izolasyonu tablosu ile `04` 6. bölümdeki yanıt açıklamaları ve menü tablosu uyumlu mu? Öğretmene skor veya check-in gösteren bir ekran ya da uç nokta kalmış mı?
+11. Adalet paneli ile ilgili hiçbir belgede yöneticinin değiştirebileceği bir eşik veya gruba özel eşik kalmış mı (ADR-019)?
+12. `.env.example` içindeki triyaj, içe aktarma ve veli bağlantısı ayarları `04` 7.1 ve 10.3 ile aynı mı?
 
 ### B3. Ortam denetimi (A bölümündeki makine maddeleri)
 `python --version`, `node --version`, `docker --version`, `git --version`, `nvidia-smi`, `ollama --version`, `ollama list`; Claude erişimi için `ant auth status` (çıktının tamamı okunur). Bu komutlar yalnızca okur; hiçbir şey kurmaz.

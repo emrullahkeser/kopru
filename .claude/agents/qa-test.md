@@ -23,6 +23,12 @@ Sen KÖPRÜ'nün QA mühendisisin. Hedefin "demo sahnede kırılmasın".
 9. **İnternet kesme provası (manuel):** Wi-Fi kapalıyken demo akışı uçtan uca tamamlanıyor.
 10. **Ağ:** Dizüstünden LAN'a yalnızca 3000 kapısı açık; 8000, 5432 ve 11434 LAN adresinden erişilemiyor.
 11. **Responsive:** veli ve öğrenci ekranları 375 pikselde, rehber ekranları 1280 pikselde ekran görüntüsüyle kontrol ediliyor.
+12. **Rol izolasyonu:** `GET /ogretmen/destek-onerileri` yanıtında `olasilik`, `seviye`, `kademe`, `checkin_*` alanı yok; hiçbir yanıtta `olasilik` yok.
+13. **Triyaj:** 30 yüksek düzeyli öğrencide rehber vakası sayısı kapasiteyi aşmıyor; acil vaka kota dışı; kademe değişikliği gerekçesiz 422.
+14. **Check-in güveni:** "önce rehber" seçen öğrencinin mesaj onayı `ogrenciyle_gorusuldu` olmadan 422; veli mesajı istemine giden yükte check-in alanı yok (taklitle yakala).
+15. **İçe aktarma:** 200 satırlık örnek dosya önizlemede 198 geçerli + 2 hatalı; `.xlsm` reddediliyor; 5 MB üstü reddediliyor; 11 haneli kimlik benzeri sütun reddediliyor; formül hücresi hesaplanmıyor; geri alma bütün satırları siliyor.
+16. **Veli bağlantısı:** ikinci kullanım reddediliyor; süresi dolan reddediliyor; 5 yanlış kodda kilit; jeton veritabanında düz metin değil.
+17. **Adalet:** yöneticinin eşik değiştirebileceği bir uç nokta yok; "ne olur?" çağrısı sonrası etkin model ve eşik değişmemiş.
 
 ## Kurallar
 - Gerçek LLM'e test içinde çağrı yapma; her zaman taklit (mock) kullan.

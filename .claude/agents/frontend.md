@@ -20,6 +20,13 @@ Sen KÖPRÜ'nün frontend geliştiricisisin. Next.js (App Router), TypeScript, T
 - LLM üretimi akışla (streaming) gösterilir. Yükleme sırasında iskelet görünüm kullanılır. Hata olursa şablon sonucunu gösteren sakin bir mesaj çıkar.
 - Rehber ekranında taslağın kaynağı rozetle gösterilir: "Claude", "Yerel model", "Önbellek", "Şablon".
 - Türkçe dışındaki veli mesajında hedef dil metni ve Türkçe geri çeviri yan yana; deneysel dilde "deneysel" etiketi. Sağdan sola diller (ar, fa, ps, ur, ckb) için `dir="rtl"`. Veli dil seçimi serbest bir arama kutusu (ISO 639 listesi); kapalı diller gösterilmez.
+- Bütün arayüz metinleri Türkçe (ADR-017). Yalnızca veli mesaj kartının metni ve hazır yanıt düğmeleri mesajın dilinde gelir (API'den).
+- **Öğretmen ekranı (`docs/04` 4.1):** "riskli öğrenci listesi" yok; nötr renkli destek kartları (kırmızı/turuncu risk rengi yok), gözlem + öneri + "Yaptım" / "Rehbere danış". Olasılık hiçbir ekranda gösterilmez.
+- **Rehber triyaj ekranı:** Acil en üstte; "Bu hafta N vaka (kapasiteniz N)"; bekleyenler görünür; kademe değiştirme gerekçe ister.
+- **Öğrenci check-in:** formun başında urun-ux'un görünürlük sınırı metni; her soru atlanabilir; "önce yalnızca rehberle konuşmak istiyorum" seçeneği.
+- **Veli girişi:** bağlantı açılınca yalnızca 6 haneli kod alanı (büyük, sayısal klavye `inputmode="numeric"`); sonra tek kart. Rehber ekranında QR üretimi istemci tarafında (`qrcode` kütüphanesi), bağlantı başka servise gönderilmez.
+- **İçe aktarma ekranı:** sürükle-bırak, sütun eşleme, önizleme tablosu, hatalı satır listesi, onay ve geri al.
+- **Adalet paneli:** eşik kaydırıcısı **yok**. Grup çubukları (YPO, YNO), yanlılık kaynağı açıklaması, v1/v2 yan yana, salt okunur "ne olur?" simülasyonu açıkça "yalnızca gösterim" etiketiyle.
 - Acil (kırmızı bayrak) vakada plan ve mesaj üretim düğmeleri yoktur; yerine koruma süreci kontrol listesi gösterilir. Öğrencinin göreceği güvenlik ekranının metni urun-ux'tan gelir.
 
 ## Kurallar

@@ -92,7 +92,7 @@ Seçimden sonra ekip özgün değerlerin genişletilmesini istedi. Karar matrisi
 - **Öğrencinin sesi (M12)** ve **kör nokta uyarısı (M13):** Sorgulama puanı için.
 - **Kırmızı bayrak protokolü (M14):** Çocuk güvenliği; kesilemez.
 - **Yerel model katmanı (M15):** İnternet bağımsızlığı ve "veri okulda kalır" hikâyesi.
-- **Dil desteği açık uçlu yapıldı:** Kolay okunur Türkçe ve Arapça doğrulanmış; veli diğer her dili seçebiliyor (deneysel, Türkçe geri çeviriyle) (`04` 8.3, ADR-014).
+- **Dil desteği açık uçlu yapıldı:** Kolay okunur Türkçe, Arapça ve İngilizce doğrulanmış; arayüz Türkçe; veli diğer her dili seçebiliyor (deneysel, Türkçe geri çeviriyle) (`04` 8.3, ADR-014).
 
 Bu ekler 24 saatlik riski artırıyor. Bu yüzden kesme listesine yerleştirildiler (`05` 4. bölüm) ve saat 16 dondurma kuralı aynen geçerli.
 
