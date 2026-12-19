@@ -27,13 +27,14 @@
 | A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
 | A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
 | A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
+| A2.7 | Rehber haftalık kapasitesinin varsayılanı (öneri 8) ve öğretmen öneri şablonlarının ilk listesi (urun-ux) | [ ] |
 | A2.6 | Kırmızı bayrak ifade listesi ve ekran metinleri: ekip içi kısa denetim (guvenlik-etik), Türk hukuku ve KVKK'ya uygunluk. Gerçek alan uygulamasında hukukçu ve psikolojik danışman desteği zorunlu (kullanıcı kararı) | [ ] |
 
 ### A3. Ölçümler (hackathondan önce yapılırsa saat kazandırır)
 | # | Madde | Durum |
 |---|---|---|
 | A3.1 | 10 vakalık değerlendirme setinin ilk sürümü (sentetik vakalar) | [ ] |
-| A3.2 | (A1.7'ye bağlı, ertelendi) İki yerel aday modelle bu sette Türkçe ve Arapça çıktı: şema uyumu, yasaklı kelime ihlali, insan puanı, yanıt süresi. Kazanan `OLLAMA_MODEL` olur | [ ] |
+| A3.2 | (A1.7'ye bağlı, ertelendi) İki yerel aday modelle bu sette Türkçe, Arapça ve İngilizce çıktı: şema uyumu, yasaklı kelime ihlali, insan puanı, yanıt süresi. Kazanan `OLLAMA_MODEL` olur | [ ] |
 | A3.3 | Aynı sette Claude çıktısı (karşılaştırma ve önbellek için) | [ ] |
 
 ### A4. Ağ ve demo düzeni
@@ -41,7 +42,7 @@
 |---|---|---|
 | A4.1 | Ekibin kendi hotspot'u (WPA2/WPA3, güçlü parola) | [ ] |
 | A4.2 | Windows Güvenlik Duvarı: yalnızca 3000 kapısı, yalnızca "Özel" profil | [ ] |
-| A4.3 | Telefon → hotspot → dizüstü bağlantısı ve QR kod denendi | [ ] |
+| A4.3 | Telefon → hotspot → dizüstü bağlantısı ve QR kod denendi; veli bağlantısının QR'ı telefonda açılıyor | [ ] |
 | A4.4 | Yedek demo videosu için ekran kaydı aracı | [ ] |
 
 ## B. Kodlamaya geçiş denetimi (Claude Code çalıştırır)
@@ -77,4 +78,5 @@ Kullanıcı onaylayınca `PROGRESS.md` içinde faz "UYGULAMA" yapılır ve ilk i
 
 ## C. Bu belge nasıl güncel tutulur
 - Planlama fazında her plan değişikliği ilgili belgeye **ve** gerekiyorsa `DECISIONS.md`'ye işlenir; `PROGRESS.md` "Son güncelleme" satırı yenilenir.
+- Özet belgeler de aynı turda güncellenir: `00-ozet.md` (tek paragraf, tasarım ilkeleri, açık kararlar, sayılar), `02` 6. bölüm, `03` özgünlük listesi, `REQUIREMENTS.md` (FR/NFR, ortam değişkenleri).
 - A bölümündeki kutular yapıldıkça işaretlenir.

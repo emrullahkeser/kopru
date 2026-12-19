@@ -128,3 +128,7 @@ Ayrıntılar ve açıklamalar `.env.example` dosyasında.
 | `DATABASE_URL` | PostgreSQL veya `sqlite:///./kopru.db` |
 | `JWT_SECRET` | Rastgele uzun bir dize |
 | `CORS_ORIGINS` | Frontend adresleri |
+| `REHBER_HAFTALIK_KAPASITE`, `OGRETMEN_TAKIBI_YUKSELTME_HAFTA` | Triyaj (ADR-018); varsayılan 8 ve 2 |
+| `DEVAMSIZLIK_OZURSUZ_SINIR`, `DEVAMSIZLIK_TOPLAM_SINIR` | Yönetmelik sınırı uyarısı; 2013 metnine göre 10 ve 30, gerçek kullanımdan önce doğrulanacak |
+| `ICE_AKTARMA_MAKS_MB`, `ICE_AKTARMA_MAKS_SATIR` | İçe aktarma sınırları (ADR-020) |
+| `VELI_BAGLANTI_SURE_SAAT`, `VELI_KOD_MAKS_DENEME`, `VELI_OTURUM_GUN` | Veli bağlantısı (ADR-021) |

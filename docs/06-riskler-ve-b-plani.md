@@ -35,14 +35,14 @@
 - **Sorumlu:** P3 (AI/ML).
 
 ### Risk 3 — Beş rol arayüzünün 24 saate sığmaması ve entegrasyon kayması
-- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
+- **Neden olur:** Rol başına ayrı ekranlar yapılıyor. Kapsam 4. turda bilinçli olarak genişletildi (M16 içe aktarma, M17 veli bağlantısı, triyaj ve yanlılık teşhisi; ADR-018 - ADR-021). Frontend ile backend arasında sözleşme uyumsuzluğu çıkabiliyor ("alan adı değişti, ekran kırıldı").
 - **Etkisi:** Demo sabahı yarım kalmış ekranlar.
 - **Önlem:**
   - Menüler tek bir **rol-menü tablosundan** üretiliyor; ortak bileşen kütüphanesi (shadcn) kullanılıyor.
   - OpenAPI'den otomatik üretilen tipli istemci var; sözleşme kayması derleme hatası olarak görünüyor.
   - Saat 8 ve 16'da kontrol noktaları var.
   - Saat 16'dan sonra yeni özellik dondurulur.
-- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm). Kırmızı bayrak, insan onayı ve yasaklı kelime denetimi hiçbir koşulda kesilmez. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
+- **B planı:** 05 numaralı belgedeki kesme listesi (4. bölüm, 11 adım). Kırmızı bayrak, insan onayı, yasaklı kelime denetimi, rol bazlı bilgi izolasyonu ve check-in verisinin veli mesajına girmemesi hiçbir koşulda kesilmez. Veli bağlantısı kesilebilir ama yarım uygulanamaz. Rol değiştirici sayesinde auth sorunu demoyu durdurmaz.
 - **Sorumlu:** P4 (Ürün/QA) zamanı tutar, P1 ve P2 uygular.
 
 ## Diğer riskler (daha düşük olasılık veya etki)

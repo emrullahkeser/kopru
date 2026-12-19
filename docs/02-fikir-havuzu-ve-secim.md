@@ -96,6 +96,14 @@ Seçimden sonra ekip özgün değerlerin genişletilmesini istedi. Karar matrisi
 
 Bu ekler 24 saatlik riski artırıyor. Bu yüzden kesme listesine yerleştirildiler (`05` 4. bölüm) ve saat 16 dondurma kuralı aynen geçerli.
 
+**İkinci genişletme (19.12.2026, 4. tur):** Ekibin getirdiği altı maddelik eleştiri madde madde değerlendirildi; ekip iş yükünden kaçınmak yerine kaliteyi artırmayı seçti (ADR-018 - ADR-021):
+- **Rol bazlı bilgi izolasyonu ve öğretmene skorsuz öneri (M3):** Öğretmen beklentisi etkisini tasarımla azaltıyor.
+- **Kapasite odaklı triyaj (M4):** Alarm yorgunluğunu önlüyor; sistemin ikinci haftada bırakılmasını engelliyor.
+- **Check-in güven sözleşmesi (M8):** Öğrencinin dürüst cevap vermesinin ön koşulu.
+- **Eşik kaydırıcısı yerine yanlılık kaynağı teşhisi (M9):** Önceki tasarım göçmen öğrenciyi desteksiz bırakabilirdi; bu, planın kendi hatasının düzeltilmesi.
+- **CSV/XLSX içe aktarma (M16)** ve **veli şifresiz girişi (M17):** Benimsenmenin önündeki iki pratik engel kaldırıldı.
+- Bir öneri değiştirilerek alındı: velinin ikinci adımı için "çocuğun doğum yılı" yerine tek seferlik kod (doğum yılı tahmin edilebilir).
+
 ## 7. Bilinçli olarak yapmayacaklarımız
 - **Öğrenciye veya veliye risk skoru göstermiyoruz.** Etiketlemenin damgalama ve kendini gerçekleştiren kehanet etkisi yaratma riski var. Veli yalnızca "durum + tek somut adım" görür.
 - **LLM'e risk kararı verdirmiyoruz.** Skor, yorumlanabilir istatistiksel modelden gelir. LLM yalnızca dil işinde kullanılır (plan taslağı, mesaj, çeviri).

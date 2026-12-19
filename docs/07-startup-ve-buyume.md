@@ -14,7 +14,7 @@
 - **SaaS, öğrenci başına yıllık lisans:** Özel okullar için öğrenci başına yıllık **X TL** (fiyat, pilot görüşmelerinde test edilecek; şu an bir rakam iddia etmiyoruz).
 - **Kademeler:**
   - **Temel:** triyaj, öğretmen destek önerileri ve veli mesajı.
-  - **Profesyonel:** adalet paneli, müdahale kataloğu, raporlama.
+  - **Profesyonel:** adalet paneli (yanlılık kaynağı teşhisi), müdahale kataloğu, rehber kapasite raporu (ek rehber ihtiyacını sayıyla gösteren veri), raporlama.
   - **Kurumsal:** zincir panosu ve SSO.
 - **Kamu:** il bazında pilot, ardından ölçeklendirme sözleşmesi. Yerel barındırma seçeneği ek ücretli.
 - **Birim maliyet:** LLM maliyeti 1.000 öğrencili okulda ayda yaklaşık 7 $ (hesabı 04 numaralı belgenin 8. bölümünde) [K38]. Gelirin küçük bir kısmı. Asıl maliyet satış ve destek.

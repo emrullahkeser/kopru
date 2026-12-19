@@ -19,8 +19,11 @@ flowchart LR
   end
 
   subgraph API["FastAPI (Python)"]
-    AUTH[Auth + RBAC]
+    AUTH[Auth + RBAC\nrol bazlı yanıt şemaları]
+    ICE[İçe aktarma\nCSV/XLSX, doğrulama, geri alma]
+    VB[Veli bağlantısı\ntek kullanımlık jeton + kod]
     RISK[Risk servisi]
+    TRI[Triyaj servisi\nkapasite kotası]
     MUD[Müdahale servisi]
     ILT[İletişim servisi]
     ADL[Adalet servisi]
@@ -36,8 +39,11 @@ flowchart LR
   ONB[[3. Onaylı yanıt önbelleği]]
   TPL[[4. Şablon kütüphanesi]]
 
-  T & R & V & O & Y -->|JWT, tek kapı: Next.js :3000| AUTH
+  T & R & O & Y -->|JWT, tek kapı: Next.js :3000| AUTH
+  V -->|bağlantı + kod, tek kapı: Next.js :3000| VB --> AUTH
+  Y -->|dosya| ICE --> DB
   AUTH --> RISK & MUD & ILT & ADL
+  RISK --> TRI --> DB
   O -->|check-in| KB
   KB -->|acil vaka, LLM kapalı| MUD
   RISK --> MODEL
@@ -426,6 +432,8 @@ Bu yüzden **veli kendi dilini serbestçe seçer** ve sistem o dilde mesaj tasla
 | ML | **scikit-learn, pandas, fairlearn** | Olgun, yorumlanabilir, adalet metrikleri hazır | Derin öğrenme yok; bu kasıtlı bir tercih |
 | LLM (1. katman) | **Claude API (`claude-opus-5-5`)** | Türkçe ve Arapça üretim kalitesi; structured outputs; prompt caching; ret durumunda bir sonraki katman | Veri yurt dışına çıkıyor (takma adla azaltılıyor); maliyet, kota ve internet bağımlılığı |
 | LLM (2. katman) | **Ollama + açık ağırlıklı model** (Qwen3-14B veya Gemma 3 12B, ölçümle seçilecek) | İnternet olmadan çalışıyor; veri makineden çıkmıyor; ekibin GPU'su (12 GB) yetiyor; kamu için "veri okulda kalır" hikâyesini canlı gösteriyor | Türkçe ve Arapça kalitesi daha düşük; ilk yüklemede gecikme; GPU belleğini demoda başka işlerle paylaşıyor; ~9 GB model dosyası önceden indirilmeli |
+| Dosya okuma | **python-multipart + openpyxl** (salt okunur, formül hesaplanmaz) | CSV/XLSX içe aktarma (M16); pandas zaten yığında | Makrolu dosya ve eski `.xls` desteklenmiyor; bilinçli bir güvenlik sınırı |
+| Veli girişi | **Tek kullanımlık jeton + 6 haneli kod** (`secrets`, SHA-256 özeti), QR istemci tarafında üretilir | Şifresiz giriş; bağlantı üçüncü bir servise gitmiyor | SMS gönderimi yok (gelecek faz); bağlantı iletilirse kod yine gerekiyor |
 | Auth | **JWT + bcrypt** (FastAPI) | Bağımlılık az, demo için kontrol tamamen bizde | SSO yok. Gelecek fazda MEB/e-Devlet veya okul SSO'su |
 | Test | **pytest + Playwright** | API ve rol bazlı uçtan uca akışlar | Yazma süresi; yalnızca demo akışını kapsayacak kadar yazılacak |
 | Dağıtım | **Docker Compose, tek dizüstünde** (Ollama dizüstünde doğrudan, GPU erişimi için) | Ağ ve barındırma riskini ortadan kaldırıyor; okul içi sunucu kurulumunun birebir provası | Jüri uygulamayı kendi telefonundan açamaz (yalnızca hotspot'a bağlanırsa). Bulut yayını (Vercel + Render) isteğe bağlı ve demo için gerekli değil |
