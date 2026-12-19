@@ -21,8 +21,9 @@ Nasıl: **KÖPRÜ**, okul terki riski taşıyan öğrenciyi açıklanabilir bir 
 | Tespit var, müdahale yok | Erken uyarı tek başına sınırlı etki [K13] | Plan + veliye tek somut adım + takip | İlk temasa kadar geçen gün, plan tamamlama oranı | Model kalite raporu, güven aralıklarıyla (UCI) |
 | Veli ulaşılamıyor veya gelemiyor | Veli mesajının etkisi [K10][K11]; engeller aileden değil koşullardan [K59] | Velinin dilinde çift yönlü kanal, akşam/telefon görüşmesi | Mesaj açılma ve görüşmeye gelme oranı, gruba göre | Ölçüm planı (pilot gerekir) |
 | Model veya destek bazı gruplara haksız | Eğitimde YZ yanlılığı [K19] | Model adaleti + müdahale adaleti | YPO/YNO farkı, ulaşma süresi farkı | Grup farkları bootstrap güven aralığıyla |
-| Aidiyet kaybı ve zorbalık okuldan uzaklaştırıyor | Meta-analiz [K69]; PISA 2022 Türkiye [K70][K71] | Geçerli ölçek, üçgenleme, mağduriyet ölçümü | Görüşme sonrası devam değişimi | **PISA 2022 Türkiye analizi** (7.250 öğrenci; odds oranı ve %95 GA) |
+| Aidiyet kaybı ve zorbalık okuldan uzaklaştırıyor | Meta-analiz [K69]; PISA 2022 Türkiye [K70][K71] | Geçerli ölçek, üçgenleme, mağduriyet ölçümü, çok kaynaklı zorbalık doğrulaması | Görüşme sonrası devam değişimi | **PISA 2022 Türkiye analizi** (7.250 öğrenci; odds oranı ve %95 GA) |
 | Okul şiddeti; silah çoğunlukla evden | Saldırı sonrası kronik devamsızlık artıyor [K65][K66]; profil yok, %76 silah evden [K64] | Endişe bildirimi, insan ekibin yürüttüğü tehdit değerlendirmesi, bütün velilere güvenli saklama bilgisi | Bildirimden ilk görüşmeye süre, kapanan değerlendirme oranı | Gizli Servis ve literatür sayıları (kaynaklı) |
+| Öz bildirim yanıltabilir | Öz bildirimlerin yalnızca %56'sı rehber görüşmesiyle doğrulandı [K79]; tarama ilişkileri değiştiriyor [K80] | Yanıt kalitesi katmanı, rehber doğrulaması | Doğrulanma oranı, şüpheli yanıt oranı (gruplara göre) | Tespit edicinin duyarlılık/özgüllüğü; PISA Türkiye'de tarama öncesi ve sonrası fark |
 | Rehberin zamanı yetmiyor | — | Kapasiteye göre triyaj, skorsuz öğretmen önerisi | Kapasite açığı, vaka başına süre | Demo içinde kapasite kartı |
 
 ## Neden bu çözüm? (karar matrisi özeti)
@@ -47,6 +48,8 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 | Bireyi suçlama, sistemi gör | Birlikte kötüleşen gruplar (servis, ders, gün) istatistiksel olarak bulunur, çoklu test düzeltmesiyle | `04` 9.3, ADR-023 |
 | Üç kaynaklı karar | Model + geçerli ölçek + öğretmen gözlemi; zekâ testi ve klinik araç yok | `04` 4.5, ADR-024 |
 | Tahmin değil davranış, etiket değil destek | Şiddet tahmin modeli yok; endişe bildirimi ve insan ekibin değerlendirmesi; öğrenciye yalnızca olağan rehberlik görüşmesi görünür | `04` 4.6, ADR-027 |
+| Veri doğruluğu da ölçülür | Öğrencinin yanıtına kalite durumu (yönerge maddesi, düz çizgi, hız, tutarlılık); tespit edicinin doğruluk oranı raporlanır; "yalan" etiketi ve yaptırım yok | `04` 4.7, ADR-030 |
+| Zorbalık çok kaynaktan doğrulanır | Öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi yan yana | `04` 4.8, ADR-031 |
 | Her sayı gerçek veriden | PISA 2022 Türkiye ve UCI ile analiz, güven aralıkları, kararlılık testleri | `04` 14, ADR-028 |
 | Güvenlik ölçülür | 40+ vakalık YZ güvenlik değerlendirme seti, çıktıda kişisel veri taraması, alan şifreleme, hash zincirli log | `04` 10.4, ADR-025 |
 | Önce güvenlik | Kırmızı bayrakta bütün YZ katmanları kapalı; veliye otomatik hiçbir şey gitmez | `04` 8.4, ADR-012 |
@@ -62,14 +65,15 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 | [02-fikir-havuzu-ve-secim.md](02-fikir-havuzu-ve-secim.md) | 6 fikir, karar matrisi, duyarlılık analizi, seçim gerekçesi |
 | [03-rakip-ve-ozgunluk.md](03-rakip-ve-ozgunluk.md) | MEB EUS, MEBİ, e-Okul, Panorama ve diğerleri; özgünlük iddiası |
 | [04-muhendislik-mimarisi.md](04-muhendislik-mimarisi.md) | Mimari, veri akışı, rol menüleri, API, model, LLM katmanı, adalet, KVKK, ölçek, teknoloji yığını |
-| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M24 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
+| [05-mvp-ve-canli-demo.md](05-mvp-ve-canli-demo.md) | M1-M26 çekirdek özellikler, 24 saatlik plan, kesme listesi, 5 dakikalık demo |
 | [06-riskler-ve-b-plani.md](06-riskler-ve-b-plani.md) | En kritik 3 risk, fallback stratejileri ve diğer riskler tablosu |
 | [07-startup-ve-buyume.md](07-startup-ve-buyume.md) | Segmentler, iş modeli, pazar yöntemi, büyüme gerekçeleri |
-| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 37 jüri sorusu |
+| [08-sorgulama-ve-juri-hazirligi.md](08-sorgulama-ve-juri-hazirligi.md) | Artı/eksi tablosu, somut durum örnekleri, kanıtların sınırları, 39 jüri sorusu |
 | [09-ajan-orkestrasyonu.md](09-ajan-orkestrasyonu.md) | Personalar, akış, devir protokolü (Avenor esinli) |
 | [10-hazirlik-ve-gecis-kontrolu.md](10-hazirlik-ve-gecis-kontrolu.md) | Hackathon öncesi yapılacaklar ve kodlamaya geçiş denetimi |
 | [11-kesintisiz-calisma.md](11-kesintisiz-calisma.md) | Sıfırdan açılan Claude Code oturumu için başlangıç komutları, paket kuralları, kesinti önlemleri, hackathon öncesi geliştirme sırası |
-| [kaynakca.md](kaynakca.md) | 75 kaynak ve her birinin doğrulama durumu |
+| [kullanici-verileri/](kullanici-verileri/README.md) | Kullanıcının elle aktardığı bilgiler (ör. OECD sayfası) için giriş alanı; Claude doğrulayıp kaynakçaya işler |
+| [kaynakca.md](kaynakca.md) | 82 kaynak ve her birinin doğrulama durumu |
 | [DECISIONS.md](DECISIONS.md), [PROGRESS.md](PROGRESS.md) | Karar kayıtları ve orkestratör durumu |
 | [../REQUIREMENTS.md](../REQUIREMENTS.md), [../CLAUDE.md](../CLAUDE.md) | Gereksinimler, kurulum, orkestratör kuralları |
 
@@ -78,9 +82,9 @@ Altı aday yedi ölçütle puanlandı. KÖPRÜ 425/500 ile birinci, en yakın ad
 ## Uyum kontrol listesi
 
 ### Kesin kurallar
-- [x] **1. Kapsam zorunluluğu:** Kimlik Alt Tema 3 (Ailenin Eğitime Katılımı, Adil YZ, Öğretmeni Güçlendiren YZ); sorun ve uzun vadeli hedef Alt Tema 2 (Okul Terkini Önleme, Duygusal ve Sosyal Destek). Toplam beş alan. Özgün katman: kapalı müdahale döngüsü, yanlılığın kaynağını gösteren adalet paneli, rehber kapasitesine göre triyaj ve rol bazlı bilgi izolasyonu (`02` 5-6. bölümler, `03` 2. bölüm: on yedi katman).
+- [x] **1. Kapsam zorunluluğu:** Kimlik Alt Tema 3 (Ailenin Eğitime Katılımı, Adil YZ, Öğretmeni Güçlendiren YZ); sorun ve uzun vadeli hedef Alt Tema 2 (Okul Terkini Önleme, Duygusal ve Sosyal Destek). Toplam beş alan. Özgün katman: kapalı müdahale döngüsü, yanlılığın kaynağını gösteren adalet paneli, rehber kapasitesine göre triyaj ve rol bazlı bilgi izolasyonu (`02` 5-6. bölümler, `03` 2. bölüm: on sekiz katman).
 - [x] **2. Gerçekçilik:** Somut kullanıcılar (öğretmen, rehber, veli, öğrenci, müdür), günlük hayattaki karşılığı (velinin telefonuna gelen mesaj, rehberin vaka listesi) ve 24 saatlik MVP planı (`05`).
-- [x] **3. Delil ve kaynakça:** 75 numaralı kaynak (K1-K76, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
+- [x] **3. Delil ve kaynakça:** 82 numaralı kaynak (K1-K83, K31 bilinçli olarak çıkarıldı), her birinde doğrulama durumu. Akademik künyeler DOI veya başlık üzerinden Crossref/OpenAlex ile doğrulandı. Doğrulanamayan rakamlar etiketlendi; düzeltilen iddialar listelendi (`kaynakca.md`).
 - [x] **4. Mühendislik derinliği:** Veri akışı, mimari, teknoloji gerekçeleri ve ödünleşimler, darboğazlar, ölçeklenebilirlik, güvenlik ve KVKK (`04`, `06`).
 
 ### Seçilen konu için mühendislik bölümü (5. madde)

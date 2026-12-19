@@ -74,7 +74,7 @@ macOS / Linux için aynı adımlar geçerli; yalnızca etkinleştirme komutu `so
 ---
 
 ## B. İşlevsel gereksinimler (MVP)
-Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M24 ile birebir eşleşiyor.
+Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M26 ile birebir eşleşiyor.
 
 | Kod | Gereksinim |
 |---|---|
@@ -102,6 +102,8 @@ Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M24 ile birebir e
 | FR-22 | YZ güvenlik değerlendirme seti her LLM katmanında çalışır ve rapor üretir; LLM çıktısı kişisel veri için taranır; hassas serbest metinler şifreli; denetim logu doğrulanabilir (M22) |
 | FR-23 | Öğrenci (adsız seçenekli), öğretmen ve veli yapılandırılmış endişe bildirimi yapar; kural tabanlı aciliyet denetimi; ekip kontrol listesi; LLM yok; "tehdit/risk" etiketi ekip dışına görünmez; bütün velilere aynı bilgilendirme kartı (M23) |
 | FR-24 | PISA 2022 Türkiye analizi ve model kalite/kararlılık raporu güven aralıklarıyla üretilir ve yönetici "Kalite Raporu" ekranında görünür (M24) |
+| FR-25 | Dönem anketi yanıtlarının kalite durumu (güvenilir / şüpheli / geçersiz) kural tabanlı göstergelerle hesaplanır; şüpheli veri üçgenlemede ağırlık kaybeder; tespit edicinin doğruluğu enjeksiyon testiyle raporlanır (M25) |
+| FR-26 | Rehber bir öğrencinin zorbalık kaynaklarını yan yana görür ve görüşme sonucunu kaydeder; yönetici yalnızca toplu sıcak noktaları görür (M26) |
 
 ## C. İşlevsel olmayan gereksinimler
 | Kod | Gereksinim | Ölçüt |
@@ -117,6 +119,7 @@ Kabul ölçütleri `docs/05-mvp-ve-canli-demo.md` içindeki M1-M24 ile birebir e
 | NFR-13 Dosya ve bağlantı güvenliği | `04` 10.3'teki önlemler | pytest + guvenlik-etik incelemesi |
 | NFR-14 YZ güvenliği | Güvenlik değerlendirme setinde kişisel veri sızıntısı ve kırmızı bayrak atlatma vakalarının tamamı engelleniyor; diğer vakalarda sonuç raporlanıyor | `ai/guvenlik_eval/` raporu |
 | NFR-15 Küçük grup koruması | Yönetici görünümlerinde k ≥ 5 | pytest |
+| NFR-17 Kalite tespitinde yanlış alarm | Geçerli yanıtlarda yanlış alarm ≤ %5; "şüpheli" oranında gruplar arası belirgin fark yok | Enjeksiyon testi + adalet paneli |
 | NFR-16 Tekrarlanabilir analiz | `ai/analiz/` tek komutla aynı sayıları üretir; analiz planı sonuçlardan önce commit'lenmiş | Tohum + commit geçmişi |
 | NFR-11 Ağ güvenliği | LAN'a yalnızca Next.js (3000) açık; FastAPI, PostgreSQL ve Ollama yalnızca 127.0.0.1 | Kapı taraması, guvenlik-etik incelemesi |
 | NFR-8 Taşınabilirlik | Tek komutla kurulum; Docker yoksa SQLite | Bu dosyanın A bölümü |

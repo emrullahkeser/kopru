@@ -52,7 +52,7 @@ Sunumda sorun sayılarla değil, sistemin bugün kaçırdığı **somut durumlar
 - Otomatik mesaj göndermiyoruz; her mesajda insan onayı var.
 - Kırmızı bayrak taşıyan vakada YZ kullanmıyoruz ve veliye otomatik bildirim yapmıyoruz.
 
-## 4. Olası jüri soruları ve cevaplarımız (37 soru)
+## 4. Olası jüri soruları ve cevaplarımız (39 soru)
 1. **"MEB EUS'tan farkınız ne?"** EUS riski tespit ediyor; kamuya açık bilgilere göre müdahale, veli ve etki takibi katmanı yok [K4][K5]. Biz tespitten sonrasını yapıyoruz ve EUS'u girdi olarak alabilecek şekilde tasarlıyoruz.
 2. **"Panorama zaten var."** ABD'de var ve satın alınıyor [K34]; bu pazarın gerçek olduğunu gösteriyor. Türkiye'ye özgü KVKK, dil, MEB etik uyumu ve görünür adalet bizim farkımız.
 3. **"Modeliniz gerçek veriyle mi eğitildi?"** Hayır, bilerek. Reşit olmayanların verisi demo için kullanılamaz. Hat UCI'deki gerçek bir veri setinde doğrulandı; o verinin bağlam farkını da söylüyoruz [K21].
@@ -94,6 +94,9 @@ Sunumda sorun sayılarla değil, sistemin bugün kaçırdığı **somut durumlar
 35. **"Okul saldırılarını önceden tahmin eden bir modeliniz var mı?"** Bilerek yok. ABD Gizli Servisi 41 saldırıyı inceledi ve saldırganın bir profili olmadığını yazdı [K64]. Çok nadir bir olayı tahmin etmeye çalışan bir model, yüksek doğrulukla bile her okulda masum çocukları işaretler. Kanıtın gösterdiği yol başka: saldırganların hepsi önceden endişe verici davranış göstermiş, %77'si niyetini paylaşmış. Biz bu davranışın bildirilmesini kolaylaştırıyor ve insan ekibin yapılandırılmış değerlendirmesine bağlıyoruz; bu yaklaşım uzaklaştırmaları da azaltıyor [K67].
 36. **"Çocuğu onun haberi olmadan mı izliyorsunuz?"** Hayır. Gizlenen etiket, izleme değil. Öğrenci kendisine "tehdit" veya "risk" dendiğini görmez; yalnızca olağan bir rehberlik görüşmesi görür. Mesaj, sosyal medya veya kamera taraması yok; olsaydı hem KVKK ve çocuk hakları açısından savunulamazdı hem de işe yaramazdı.
 37. **"Sunumdaki sayılar gerçek mi, sentetik mi?"** İkisini ayırıyoruz. Sorunun gerçekliğini PISA 2022 Türkiye verisinde (196 okul, 7.250 öğrenci) önceden yazdığımız analiz planıyla, ağırlıklı lojistik regresyon ve güven aralıklarıyla sınadık [K72]. Model kalitesini gerçek UCI verisinde bootstrap güven aralıklarıyla raporluyoruz. Demo ekranındaki oranlar ise sentetik verinin kurulu mekanizmasından geliyor ve bunu ekranda yazıyoruz. Okuldaki gerçek etki ancak pilotla ölçülür; onu sonuç değil, ölçüm planı olarak sunuyoruz.
+
+38. **"Öğrenci ankete yanlış cevap verirse ne olacak?"** Bunu bekliyoruz ve ölçüyoruz. Her yanıt setinin bir kalite durumu var: yönerge maddesi, düz çizgi, ters madde tutarlılığı ve dil grubuna göre ayarlanmış hız eşiği [K77][K78][K83]. Şüpheli veri karardaki ağırlığını kaybeder, ama öğrenci suçlanmaz. Tespit edicinin doğruluğunu bilinen oranda bozuk yanıt ekleyerek ölçüyor, PISA 2022 Türkiye verisinde taramanın sonuçları değiştirip değiştirmediğine bakıyoruz [K80].
+39. **"Zorbalık verisi nasıl doğrulanıyor?"** Tek kaynağa güvenmiyoruz. ABD'de rehber görüşmesiyle takip edilen öz bildirimlerin yalnızca %56'sı doğrulandı [K79]. Bizde öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi yan yana duruyor; rehber görüşme sonucunu kaydediyor ve okulun doğrulanma oranı izleniyor. Akran adlandırma anketi bilerek yok.
 
 ## 5. Puanlamada önemli olabilecek ek noktalar (tahmin)
 - **Etik ve veri güvenliği:** çocuk verisi olduğu için jürinin hassas olması bekleniyor.

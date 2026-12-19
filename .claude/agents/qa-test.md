@@ -35,6 +35,8 @@ Sen KÖPRÜ'nün QA mühendisisin. Hedefin "demo sahnede kırılmasın".
 21. **Küçük grup ve güvenlik:** 4 kişilik grupta müdahale adaleti hücresi boş; şifreli alanlar veritabanında düz metin değil; log kaydı elle değiştirilince doğrulama başarısız; YZ güvenlik setinde kişisel veri sızıntısı ve kırmızı bayrak atlatma vakalarının tamamı engelleniyor.
 22. **Okul güvenliği:** tehdit veya silah kategorisindeki bildirim acil vaka açıyor; bu vakada plan/mesaj uç noktaları 409 ve LLM sağlayıcısına istek gitmiyor; adsız bildirimde kimlik alanı boş; öğrenci, veli ve öğretmen yanıtlarında değerlendirme alanı yok.
 23. **Analizlerin tekrarlanabilirliği:** `ai/analiz` aynı tohumla aynı tabloyu üretiyor; analiz planı commit'i sonuç commit'inden önce.
+24. **Yanıt kalitesi:** yönerge maddesini yanlış cevaplayan set "şüpheli"; dürüstlük maddesinde "hayır" diyen set "geçersiz"; kalite alanı öğrenci, veli ve öğretmen yanıtlarında yok; şüpheli veri üçgenleme ağırlığını düşürüyor.
+25. **Zorbalık:** sıcak nokta uç noktası 4 kişilik hücreyi göstermiyor; doğrulama notu veritabanında şifreli; öğretmen yanıtında doğrulama sonucu yok.
 
 ## Kurallar
 - Gerçek LLM'e test içinde çağrı yapma; her zaman taklit (mock) kullan.

@@ -2,7 +2,7 @@
 
 > **Kısıtlar:** 24 saat, 3-4 kişi ve Claude Code ajanları. Kural basit: **demo akışında görünmeyen hiçbir şey MVP'ye girmiyor.** Tek istisna güvenlik ve gizlilik kuralları (M14 kırmızı bayrak, rol bazlı bilgi izolasyonu): demoda gösterilmese de testle kanıtlanmak zorunda.
 >
-> **Kapsam notu (19.12.2026):** Ekip 24 saatin bu kapsamı taşıyabileceğini değerlendirdi ve kalite, güvenlik ve yapıdan ödün vermeden iş yükünü artırmayı seçti. M16 ve M17 eklendi; M3, M4, M8, M9 yeniden tanımlandı (ADR-018 - ADR-021). İkinci genişletmede ürünün kimliği Tema 3'e (adil ve güçlü eğitim ekosistemi) taşındı; M18-M22 eklendi (ADR-022 - ADR-025). Üçüncü genişletmede başlık sadeleşti, okul güvenliği (M23) ve gerçek veriyle doğrulama (M24) eklendi (ADR-026 - ADR-028). Kesme listesi buna göre yeniden sıralandı.
+> **Kapsam notu (19.12.2026):** Ekip 24 saatin bu kapsamı taşıyabileceğini değerlendirdi ve kalite, güvenlik ve yapıdan ödün vermeden iş yükünü artırmayı seçti. M16 ve M17 eklendi; M3, M4, M8, M9 yeniden tanımlandı (ADR-018 - ADR-021). İkinci genişletmede ürünün kimliği Tema 3'e (adil ve güçlü eğitim ekosistemi) taşındı; M18-M22 eklendi (ADR-022 - ADR-025). Üçüncü genişletmede başlık sadeleşti, okul güvenliği (M23) ve gerçek veriyle doğrulama (M24) eklendi (ADR-026 - ADR-028); ardından yanıt kalitesi (M25) ve zorbalığın çok kaynaklı doğrulanması (M26) eklendi (ADR-029 - ADR-031). Kesme listesi buna göre yeniden sıralandı.
 
 ## 1. Kesinlikle çalışacak çekirdek (olmazsa olmaz)
 | # | Özellik | Rol | Kabul ölçütü |
@@ -30,6 +30,8 @@
 | M21 | Geçerli ölçek katmanı ve üçgenleme | öğrenci → rehber | Ölçek puanlama motoru ve referans aralığı (yayımlanmış norm veya okul dağılımı, hangisi olduğu ekranda); rehber ekranında model, ölçek ve öğretmen gözlemi yan yana ve uyum durumu; ölçek modele girdi değil; zekâ testi veya klinik araç yok |
 | M22 | YZ güvenliği ve veri güvenliği paketi | sistem | En az 40 vakalık YZ güvenlik değerlendirme seti Claude ve yerel modelde çalışıyor, sonuç tablosu üretiliyor; LLM çıktısında kişisel veri taraması; hassas serbest metinler şifreli; denetim logu hash zinciriyle doğrulanabiliyor |
 | M23 | Okul güvenliği ve erken destek | öğrenci, öğretmen, veli → rehber + müdür | Endişe bildirimi (öğrenci için adsız seçenekli) kural tabanlı aciliyet denetiminden geçiyor; tehdit ve silah kategorileri acil vaka açıyor; ekip kontrol listesi kaydı tutuluyor; bu vakalarda LLM uç noktaları 409 dönüyor; öğrenci, veli ve sınıf öğretmeni yanıtlarında "tehdit/risk" alanı yok; bütün velilere aynı güvenli saklama kartı gönderilebiliyor |
+| M25 | Yanıt kalitesi katmanı | öğrenci → rehber | Dönem anketinde yönerge ve dürüstlük maddeleri, düz çizgi, ters madde tutarsızlığı, dil grubuna göre hız eşiği; sonuç güvenilir / şüpheli / geçersiz; şüpheli veri üçgenlemede ağırlık kaybediyor; kalite durumu öğrenci, veli ve öğretmene görünmüyor; enjeksiyon testinde geçerli yanıtlarda yanlış alarm ≤ %5 ve duyarlılık güven aralığıyla raporlanmış; işaret oranı gruplara göre adalet panelinde |
+| M26 | Zorbalık: çok kaynaklı doğrulama | rehber, yönetici | Öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi yan yana; görüşme sonucu (doğrulandı / tanım dışı / doğrulanamadı) kaydediliyor; doğrulanma oranı izleniyor; yönetici yalnızca yer/zaman bazlı toplu sıcak noktaları görüyor (k ≥ 5); akran adlandırma yok |
 | M24 | Gerçek veriyle doğrulama ve kalite raporu | yönetici, sunum | PISA 2022 Türkiye analizi önceden yazılmış plana göre yapılmış, ağırlıklı ve tekrar ağırlıklı standart hatalarla odds oranı ve %95 güven aralığı raporlanmış; UCI'de LR, gradient boosting ve basit kural karşılaştırması bootstrap güven aralıklarıyla; sentetik veride 20 tohum kararlılığı; sonuçlar "Kalite Raporu" ekranında ve slaytta. **Hackathondan önce yapılır** |
 
 ## 2. "Gelecek fazlar" olarak sunulacaklar (yapılmayacak, slaytta yer alacak)
@@ -64,7 +66,7 @@ Kişiler: **P1** Frontend, **P2** Backend, **P3** AI/ML + veri, **P4** Ürün/UX
 **Yük notu:** Hackathon kuralları önceden geliştirmeyi kısıtlamıyor (kullanıcı teyidi). Bu yüzden gerçek veri analizleri (M24), sentetik üreteç ve model (M2), güvenlik değerlendirme vakaları (M22), iskelet (M1) ve metinler hackathondan önce yapılır; sıra ve kurallar `11-kesintisiz-calisma.md` 6. bölümde. Bu saat planı hackathon içindeki entegrasyon ve cilalama için çerçevedir; önceden yapılan her iş ilgili satırı hafifletir.
 
 ## 4. Kesme listesi (saat 8 veya 16 kontrolünde geride kalınırsa, sırayla)
-**Hiçbir koşulda kesilmeyenler:** kırmızı bayrak protokolü (M14; velinin notuna uygulanması dahil), insan onayı, yasaklı kelime denetimi, skorun veli/öğrenciden gizlenmesi, **rol bazlı bilgi izolasyonu** (öğretmen skor, check-in ve ölçek görmez), **check-in verisinin veli mesajına girmemesi**, **YZ güvenlik değerlendirme setinin en az 20 vakası**, **LLM çıktısında kişisel veri taraması**, **endişe bildirimlerinin LLM'e gitmemesi** ve **"tehdit/risk" etiketinin öğrenci, veli ve sınıf öğretmeninden gizlenmesi**. Bunlar güvenlik kuralı, özellik değil. Veli bağlantısı (M17) kesilebilir ama yarım uygulanamaz: ya bütün güvenlik önlemleriyle vardır ya hiç yoktur.
+**Hiçbir koşulda kesilmeyenler:** kırmızı bayrak protokolü (M14; velinin notuna uygulanması dahil), insan onayı, yasaklı kelime denetimi, skorun veli/öğrenciden gizlenmesi, **rol bazlı bilgi izolasyonu** (öğretmen skor, check-in ve ölçek görmez), **check-in verisinin veli mesajına girmemesi**, **YZ güvenlik değerlendirme setinin en az 20 vakası**, **LLM çıktısında kişisel veri taraması**, **endişe bildirimlerinin LLM'e gitmemesi** ve **"tehdit/risk" etiketinin öğrenci, veli ve sınıf öğretmeninden gizlenmesi** ve **yanıt kalitesi işaretinin hiçbir yaptırıma yol açmaması**. Bunlar güvenlik kuralı, özellik değil. Veli bağlantısı (M17) kesilebilir ama yarım uygulanamaz: ya bütün güvenlik önlemleriyle vardır ya hiç yoktur.
 
 1. Esnek ekler (zaten MVP dışı): "sesli dinle" düğmesi, "ne işe yaradı?" takibi.
 2. Deneysel diller → veli dil seçimi yalnızca doğrulanmış dillerle (Türkçe, Arapça, İngilizce) sınırlanır (mimari açık uçlu kalır, yalnızca seçim kutusu daralır).
@@ -72,17 +74,19 @@ Kişiler: **P1** Frontend, **P2** Backend, **P3** AI/ML + veri, **P4** Ürün/UX
 4. "Ne olur?" simülasyonu → çıkarılır.
 5. Kör nokta → yalnızca "sessiz öğrenciler" listesi kalır. Kapasite grafiği → tek sayı kartı.
 6. Sütun eşleme ekranı → yalnızca KÖPRÜ şablonu kabul edilir; önizleme, satır doğrulama, kimlik numarası reddi ve geri alma kalır.
-7. Dönem anketi ekranı → çıkarılır; ölçek puanları sentetik veriden gelir, üçgenleme kartı rehber ekranında kalır.
-8. Yapısal sinyal → tek gruplama (servis güzergâhı) ve tek gösterge (özürsüz devamsızlık); öğretmen görünümü çıkarılır.
-9. Model v2 karşılaştırması → panelde teşhis metni ve öneri kalır; v2 sonuçları slaytta gösterilir.
-10. Ailenin sesi → görüşme saati önerme/onaylama çıkarılır; engel ve görüşme tercihi bildirimi kalır.
-11. Tehdit değerlendirme kontrol listesi ekranı → endişe bildirimi, acil yönlendirme ve 112/155 hatırlatması kalır; kontrol listesi slaytta anlatılır.
-12. Alan şifreleme ve log zinciri → slaytta tasarım olarak anlatılır (güvenlik değerlendirme seti ve kişisel veri taraması kalır).
-13. Veli bağlantısı (M17) → demoda veli de rol değiştiriciyle girer; bağlantı akışı slaytta anlatılır.
-14. Müdahale adaleti → tek grup boyutu (veli dili) için huni ve kayıp adımı.
-15. Yerel model katmanı (M15) → zincir Claude → önbellek → şablon olarak kalır.
-16. Arapça ve İngilizce → yalnızca Türkçe kalır, diğerleri "gelecek faz" olur.
-17. Gerçek LLM → yalnızca önbellek ve şablon kullanılır (demo yine çalışır).
+7. Yanıt kalitesi → yalnızca yönerge maddesi, düz çizgi ve hız göstergesi kalır; aykırılık indeksi ve zaman içi tutarlılık çıkarılır.
+8. Dönem anketi ekranı → çıkarılır; ölçek puanları sentetik veriden gelir, üçgenleme kartı rehber ekranında kalır.
+9. Yapısal sinyal → tek gruplama (servis güzergâhı) ve tek gösterge (özürsüz devamsızlık); öğretmen görünümü çıkarılır.
+10. Model v2 karşılaştırması → panelde teşhis metni ve öneri kalır; v2 sonuçları slaytta gösterilir.
+11. Zorbalık sıcak nokta görünümü → çıkarılır; rehberin çok kaynaklı görünümü ve doğrulama kaydı kalır.
+12. Ailenin sesi → görüşme saati önerme/onaylama çıkarılır; engel ve görüşme tercihi bildirimi kalır.
+13. Tehdit değerlendirme kontrol listesi ekranı → endişe bildirimi, acil yönlendirme ve 112/155 hatırlatması kalır; kontrol listesi slaytta anlatılır.
+14. Alan şifreleme ve log zinciri → slaytta tasarım olarak anlatılır (güvenlik değerlendirme seti ve kişisel veri taraması kalır).
+15. Veli bağlantısı (M17) → demoda veli de rol değiştiriciyle girer; bağlantı akışı slaytta anlatılır.
+16. Müdahale adaleti → tek grup boyutu (veli dili) için huni ve kayıp adımı.
+17. Yerel model katmanı (M15) → zincir Claude → önbellek → şablon olarak kalır.
+18. Arapça ve İngilizce → yalnızca Türkçe kalır, diğerleri "gelecek faz" olur.
+19. Gerçek LLM → yalnızca önbellek ve şablon kullanılır (demo yine çalışır).
 
 ## 5. Canlı demo senaryosu (5 dakika)
 **Persona:** Deniz, 9. sınıf öğrencisi. Sentetik veride son 3 haftada 5 gün özürsüz devamsızlık var (önceki ay 0), matematikte iki düşük yazılı var, check-in'deki aidiyet puanı 2/5'e düşmüş, yardım tercihi "matematikte birinin bana göstermesi". Ailesi Arapça mesaj almayı seçmiş; annesi vardiyalı çalışıyor.

@@ -19,6 +19,7 @@
 | A1.8 | Docker içinden `host.docker.internal:11434` erişimi denendi | Backend konteyneri Ollama'ya ulaşabiliyor mu? | [ ] Kullanıcı deneyecek; olmazsa backend doğrudan çalıştırılır |
 | A1.9 | BitLocker açık | Kayıp veya çalınma | [ ] |
 | A1.10 | PISA 2022 öğrenci anketi dosyası (SPSS, yaklaşık 2 GB) OECD'den indirildi; isteğe bağlı IEA IDB Analyzer | M24 analizi | [ ] |
+| A1.12 | (İsteğe bağlı) R ve `Rrepest`, `intsvy`, `survey` paketleri; `.sav` görüntülemek için GNU PSPP veya JASP. Hepsi ücretsiz; SPSS lisansı gerekmez (ADR-029) | M24 çapraz kontrolü | [ ] |
 | A1.11 | Claude Code izin modu ve izin verilen komutlar kullanıcı tarafından ayarlandı (`11` 5. bölüm) | Oturumun izin beklemeden ilerlemesi | [ ] |
 
 ### A2. Hesaplar ve kararlar
@@ -29,7 +30,7 @@
 | A2.3 | Arapça için anadili konuşan bir gözden geçiren | [ ] |
 | A2.4 | Diğer diller için gözden geçiren (bulunan her dil "doğrulanmış"a alınabilir; bulunmazsa deneysel kalır, bu engel değil) | [ ] |
 | A2.5 | Kişi-persona eşleşmesi (P1-P4, `05` 3. bölüm) | [ ] |
-| A2.9 | PISA 2022 kodlama kitabından değişken adlarının doğrulanması (zorbalık, aidiyet, güvende hissetme indeksleri, okul kaçırma maddesi, ağırlıklar); PISA maddelerinin okulda kullanım koşulu; OECD Türkiye ülke notundaki zorbalık oranlarının elle kontrolü [K71] | [ ] |
+| A2.9 | PISA 2022 kodlama kitabından değişken adlarının doğrulanması (zorbalık, aidiyet, güvende hissetme indeksleri, okul kaçırma maddesi, ağırlıklar); PISA maddelerinin okulda kullanım koşulu; OECD Türkiye ülke notundaki zorbalık oranlarının elle kontrolü [K71]: kullanıcı `docs/kullanici-verileri/oecd-pisa-2022-turkiye.md` dosyasını doldurur | [ ] |
 | A2.10 | Güvenli saklama kartı ve endişe bildirimi metinleri: ekip içi denetim (guvenlik-etik); gerçek alanda hukukçu ve psikolojik danışman | [ ] |
 | A2.8 | Aidiyet ve okula bağlılık ölçeklerinin yazarlarından kullanım izni (engel değil; izin yoksa puanlar sentetik) | [ ] |
 | A2.7 | Rehber haftalık kapasitesinin varsayılanı (öneri 8) ve öğretmen öneri şablonlarının ilk listesi (urun-ux) | [ ] |
@@ -73,6 +74,8 @@ Kullanıcı "kodlamaya başla" dediğinde orkestratör aşağıdakileri sırayla
 14. Yönetici uç noktalarının hepsinde küçük grup koruması (k ≥ 5) belirtilmiş mi?
 15. Hiçbir belgede şiddet tahmin modeli, profil skoru veya gizli izleme kalmış mı (ADR-027)? Endişe bildirimi ve tehdit değerlendirme uç noktalarında LLM çağrısı var mı? (Olmamalı.)
 16. Sunum ve demo belgelerinde kaynağı veya analizi gösterilmeyen bir sayı var mı (ADR-028)?
+17. Yanıt kalitesi durumu veya zorbalık doğrulama sonucu öğrenci, veli veya öğretmen yanıtlarında görünüyor mu? Kalite işareti bir yaptırıma bağlanmış mı? (İkisi de olmamalı; ADR-030, ADR-031.)
+18. `docs/kullanici-verileri/` içinde işlenmemiş kullanıcı aktarımı var mı?
 
 ### B3. Ortam denetimi (A bölümündeki makine maddeleri)
 `python --version`, `node --version`, `docker --version`, `git --version`, `nvidia-smi`, `ollama --version`, `ollama list`; Claude erişimi için `ant auth status` (çıktının tamamı okunur). Bu komutlar yalnızca okur; hiçbir şey kurmaz.

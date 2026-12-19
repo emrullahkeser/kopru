@@ -42,7 +42,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `frontend/` (aşağıdaki istisnalar hariç) | frontend |
 | `frontend/lib/menu.ts` | urun-ux |
 | `frontend/tests/`, `backend/tests/` | qa-test |
-| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/`, `aile/`, `olcek/`, `okul_guvenligi/` dahil), `docker-compose.yml` | backend |
+| `backend/` (aşağıdaki istisnalar hariç; `app/services/llm/`, `guvenlik/`, `triyaj/`, `ice_aktarim/`, `aile/`, `olcek/`, `zorbalik/`, `okul_guvenligi/` dahil), `docker-compose.yml` | backend |
 | `ai/` (`ai/yapisal_sinyal.py`, `ai/guvenlik_eval/` ve `ai/analiz/` dahil), `backend/app/services/risk/`, `backend/app/services/adalet/`, `backend/app/prompts/`, `backend/app/onbellek/` | ai-ml |
 | `backend/app/templates/` (mesaj ve öğretmen öneri şablonları) | backend yazar; metin içeriğini urun-ux önerir |
 | `docs/` araştırma belgeleri, `docs/kaynakca.md` | analist |
@@ -50,6 +50,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `docs/inceleme/` | guvenlik-etik |
 | `docs/sunum/` | demo-pitch |
 | `docs/PROGRESS.md`, `docs/DECISIONS.md` | orkestratör |
+| `docs/kullanici-verileri/` | kullanıcı yazar; orkestratör veya analist doğrular ve altına "İşlendi" notu ekler |
 
 **API sözleşmesi değişikliği sırası:** backend → `frontend/lib/api` istemcisinin yeniden üretimi (frontend) → ekranlar.
 
@@ -74,6 +75,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 18. **Yönetici görünümlerinde 5 kişiden küçük grup gösterilmez;** velinin serbest notu LLM'e otomatik gitmez ve kırmızı bayrak denetiminden geçer (ADR-022, ADR-025).
 19. **Şiddet tahmin modeli, profil skoru ve gizli izleme yoktur** (mesaj, sosyal medya, kamera taraması). Endişe bildirimi ve tehdit değerlendirme kayıtları hiçbir LLM'e gitmez, yalnızca değerlendirme ekibi görür; öğrenciye, veliye ve sınıf öğretmenine "tehdit/risk" etiketi görünmez (ADR-027).
 20. **Sunumdaki her sayı gerçek bir analizden veya doğrulanmış kaynaktan gelir;** sentetik veriden gelen oran ekranda ve slaytta "sentetik" diye etiketlenir (ADR-028).
+21. **Yanıt kalitesi işareti "yalan" olarak adlandırılmaz ve yaptırıma yol açmaz;** yalnızca verinin ağırlığını düşürür. Kalite durumu ve zorbalık doğrulama sonucu yalnızca rehberde görünür; akran adlandırma anketi yoktur (ADR-030, ADR-031).
 
 ## 5. Teknoloji yığını (özet)
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts.

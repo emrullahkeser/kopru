@@ -22,6 +22,7 @@ Sen KÖPRÜ'nün ürün ve UX tasarımcısısın. Beş farklı kullanıcının (
 - **Öğretmen gözlem kodları** (derse katılım düştü, arkadaşlarından uzaklaştı, yorgun görünüyor...): yalnızca gözlenebilir davranış, yorum ve teşhis yok.
 - **Dönem anketi ve üçgenleme ekranı dili:** referans aralığını etiket değil bağlam olarak anlatan cümleler.
 - **Endişe bildirimi formu metinleri** (öğrenci, öğretmen, veli) ve **güvenli saklama kartı** (bütün velilere aynı; suçlamayan, kısa; ilaç, kesici alet ve ruhsatlı silah). `docs/ux/okul-guvenligi.md`.
+- **Yönerge ve dürüstlük maddeleri, yeniden doldurma daveti** (suçlamayan dil), **zorbalık tanım metni** (tekrarlayan, kasıtlı, güç dengesizliği) ve rehberin görüşme sonucu seçenekleri.
 - **Adalet paneli dili:** yöneticiye suçlayıcı olmayan, öneri biçiminde teşhis cümleleri.
 
 ## Kuralların

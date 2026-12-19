@@ -105,7 +105,7 @@ Her rol kendi Next.js route grubunda ve kendi layout'unda: `app/(ogretmen)`, `(r
 | Rol | Sol menü (MVP'de olanlar kalın) | Ne görmez |
 |---|---|---|
 | **Sınıf öğretmeni** | **Sınıfım** (sınıf düzeyi yapısal sinyaller dahil), **Destek Önerileri**, **Rehbere Danıştıklarım**, **Endişe Bildir** (4.6), Haftalık özet | Risk skoru ve risk seviyesi, check-in cevapları, başka sınıflar, rehber görüşme notları |
-| **Rehber öğretmen** | **Acil** (kırmızı bayrak, en üstte), **Haftalık Triyaj** (kapasite kadar vaka + bekleyenler), **Vaka Listesi** (üçgenleme görünümüyle), **Endişe Bildirimleri ve Güvenlik Değerlendirmeleri** (4.6; yalnızca değerlendirme ekibi), **Görüşmeler** (velinin seçtiği saat ve biçim), **Aile Engelleri**, **Sessiz Öğrenciler**, **Müdahale Planları**, **Veli Mesajları (onay kuyruğu)**, **Veli Bağlantıları**, Müdahale Kataloğu, Görüşme Notları | Sayısal olasılık (hiçbir rolde gösterilmez; 4.1), yöneticinin model ayarları |
+| **Rehber öğretmen** | **Acil** (kırmızı bayrak, en üstte), **Zorbalık** (çok kaynaklı görünüm ve doğrulama; 4.8), **Haftalık Triyaj** (kapasite kadar vaka + bekleyenler), **Vaka Listesi** (üçgenleme görünümüyle), **Endişe Bildirimleri ve Güvenlik Değerlendirmeleri** (4.6; yalnızca değerlendirme ekibi), **Görüşmeler** (velinin seçtiği saat ve biçim), **Aile Engelleri**, **Sessiz Öğrenciler**, **Müdahale Planları**, **Veli Mesajları (onay kuyruğu)**, **Veli Bağlantıları**, Müdahale Kataloğu, Görüşme Notları | Sayısal olasılık (hiçbir rolde gösterilmez; 4.1), yöneticinin model ayarları |
 | **Veli** (telefon öncelikli, şifresiz giriş) | **Mesaj kartı** (tek ekran, velinin dilinde), **Bize Söyleyin** (engel ve görüşme tercihi, velinin dilinde; okula bir endişe bildirme dahil), **Çocuğum** (sade durum), **Yapabilecekleriniz** (rehberin onayladığı okul dışı destekler dahil: etüt merkezi, burs, servis), Dil seçimi | Risk skoru ve seviyesi, check-in cevapları, diğer öğrenciler, öğretmen notları |
 | **Öğrenci** | **Haftalık Check-in** (gönüllü; gizlilik açıklamasıyla; "bana en çok ne yardımcı olur?" dahil), **Dönem Anketi** (geçerli ölçek, dönemde bir, gönüllü), **Bir Endişem Var** (isterse adsız; 4.6), Hedeflerim, Rehberime yaz | Risk skoru ve seviyesi, kendi hakkındaki model açıklaması |
 | **Okul yöneticisi** | **Okul Paneli**, **Veri İçe Aktarma**, **Adalet Paneli** (model adaleti, müdahale adaleti, kör nokta), **Yapısal Sinyaller**, **Kapasite ve Huni**, **Güvenlik Değerlendirmeleri** (müdür ekip üyesi olarak), **Kalite Raporu** (14. bölüm), **Sistem Durumu** (etkin LLM katmanı), **Denetim Logu** (bütünlük doğrulamalı), Kullanıcılar | Bireysel check-in cevapları ve görüşme notlarının içeriği (yalnızca toplu ve en az 5 kişilik gruplar) |
@@ -127,6 +127,8 @@ Gerekçe: Öğretmen bir öğrencinin "riskli" olduğunu bildiğinde farkında o
 | Öğrencinin "önce yalnızca rehberle konuşmak istiyorum" tercihi | Hayır | Evet | Hayır | Hayır | Kendi tercihi |
 | Geçerli ölçek puanı ve referans aralığı | Hayır | **Evet** | Yalnızca toplu, en az 5 kişilik gruplar | Hayır | Hayır (yalnızca "teşekkürler, cevapların rehber öğretmenine ulaştı") |
 | Velinin bildirdiği engel ve görüşme tercihi | Hayır | **Evet** | Yalnızca toplu, en az 5 kişilik gruplar | Kendi bildirdiği | Hayır |
+| Yanıt kalitesi durumu (4.7) | Hayır | **Evet** | Yalnızca toplu oran (adalet panelinde gruplara göre) | Hayır | Hayır |
+| Zorbalık kaynakları ve doğrulama sonucu (4.8) | Hayır (yalnızca kendi gözlemi) | **Evet** | Yalnızca yer/zaman bazlı toplu sayılar (k ≥ 5) | Hayır (rehber görüşmede anlatır) | Hayır |
 | Yapısal sinyal | Kendi sınıfı/dersi için, öğrenci adı olmadan | Evet, öğrenci listesiyle | Evet, öğrenci adı olmadan | Hayır | Hayır |
 | Endişe bildirimi ve güvenlik değerlendirme kaydı (4.6) | Kendi yaptığı bildirimin "alındı" durumu | Evet (ekip üyesi) | Müdür ekip üyesi olarak; diğer yöneticiler yalnızca toplu sayı | Kendi bildirimi; çocuğu hakkındaki kayıt **hayır** (ekip görüşmede kendisi anlatır) | Kendi bildiriminin "alındı" durumu; hakkındaki kayıt **asla** |
 | Özürlü devamsızlığın **sebebi** (rapor, hastalık) | Sisteme hiç alınmaz (yalnızca gün sayısı) | — | — | — | — |
@@ -198,6 +200,7 @@ Gerekçe: Öğretmen bir öğrencinin "riskli" olduğunu bildiğinde farkında o
 
 **Sınırlar (açıkça yazılır):**
 - Ölçeklerin Türkçe uyarlaması Türkçe okuma yeterliliğini varsayar. Türkçesi sınırlı öğrencide geçerlik belirsiz; ekranda bu not çıkar ve ölçek puanının gruplara göre dağılımı adalet panelinde izlenir.
+- Öz bildirim yanıltılabilir; her yanıt setinin kalite durumu ölçülür ve düşük kaliteli veri karardaki ağırlığını kaybeder (4.7).
 - Ölçek maddeleri yazarların kullanım iznine tabi. İzin alınana kadar altyapı (puanlama motoru, referans aralığı, sürümleme) hazırdır; demoda puanlar sentetik veriden gelir.
 - **Kullanılmayanlar ve nedeni:** Zekâ testleri ve klinik tarama araçları (ADR-024). Yüz, ses veya kamera ile duygu çıkarımı (AB YZ Yasası eğitim kurumlarında bunu yasaklıyor [K60]).
 
@@ -214,13 +217,65 @@ Gerekçe: Öğretmen bir öğrencinin "riskli" olduğunu bildiğinde farkında o
 **Bileşenler:**
 1. **Endişe bildirimi:** Öğrenci (isterse adsız), öğretmen ve veli yapılandırılmış bir formla bildirir: tehdit içeren söz veya yazı; okula silah veya kesici alet getirildiği bilgisi; süreklileşmiş zorbalık (bildiren kendisi veya bir arkadaşı); kendine zarar işareti; diğer. Bildirim rehber ve müdüre gider. **Kural tabanlı, LLM yok;** kırmızı bayrak protokolüyle (8.4) aynı yol: tehdit ve silah kategorileri acil vaka açar ve ekrana 112/155 hatırlatması çıkar. Adsız bildirim kötüye kullanılabilir; bu yüzden adı geçen öğrenci için hiçbir şey otomatik değişmez, kaydı yalnızca ekip görür ve doğrular.
 2. **Davranışsal tehdit değerlendirme kaydı:** Ekip (müdür, rehber, öğrencinin öğretmeni; gerekirse kolluk ve sağlık) yapılandırılmış bir kontrol listesiyle çalışır: bilgi topla, öğrenciyle ve gerekirse veliyle görüş, "geçici mi, ciddi mi?" kararını ekip verir, destek planı yaz, takip tarihi koy. Yazılım yalnızca adımları ve zamanı tutar, hatırlatır; karar insanındır. Bu yaklaşımın ceza odaklı değil destek odaklı olduğu ölçülmüş: Virginia yönergeleriyle yapılan randomize çalışmada uzun süreli uzaklaştırma olasılığı belirgin biçimde düşük çıktı (OR 0,35); sonraki sürümde uzaklaştırma (OR 0,59) ve kolluk işlemi (OR 0,47) daha azdı [K67]. Sınır: bu çalışmaların çoğu yöntemi geliştiren ekipten; protokol ABD'ye ait ve Türkiye'de MEB, kolluk ve hukuk çerçevesine göre uyarlanması gerekir. KÖPRÜ protokolün adını veya kılavuz metnini kopyalamaz; Gizli Servis'in kamuya açık ilkelerine dayanan genel adımları kullanır.
-3. **Zorbalık mağduriyetinin ölçülmesi:** Dönem anketine kısa bir mağduriyet ölçeği eklenir (4.5'teki üçgenlemenin parçası). Aday: PISA'nın zorbalık maddeleri (kısa; Türkçe çevirisi var; ulusal referans dağılımı PISA'dan alınabilir, 14.1) veya Türkçe geçerliği yapılmış Akran Zorbalığı Belirleme Ölçeği Ergen Formu'nun mağdur boyutu [K76]. Süreklileşmiş mağduriyet rehbere "görüşme öner" olarak düşer; tehdit kaydı değil, destek kaydıdır. Saldırganların büyük çoğunluğunun zorbalığa uğramış olması [K64], mağduru desteklemenin hem devamsızlığı hem şiddeti önlemenin ortak noktası olduğunu gösteriyor.
+3. **Zorbalık mağduriyetinin ölçülmesi:** Dönem anketine kısa bir mağduriyet ölçeği eklenir (4.5'teki üçgenlemenin parçası). Aday: PISA'nın zorbalık maddeleri (kısa; Türkçe çevirisi var; ulusal referans dağılımı PISA'dan alınabilir, 14.1) veya Türkçe geçerliği yapılmış Akran Zorbalığı Belirleme Ölçeği Ergen Formu'nun mağdur boyutu [K76]. Süreklileşmiş mağduriyet rehbere "görüşme öner" olarak düşer ve çok kaynaklı zorbalık görünümüne girer (4.8); tehdit kaydı değil, destek kaydıdır. Saldırganların büyük çoğunluğunun zorbalığa uğramış olması [K64], mağduru desteklemenin hem devamsızlığı hem şiddeti önlemenin ortak noktası olduğunu gösteriyor.
 4. **Bütün velilere aynı güvenli saklama bilgisi:** Dönem başında **her veliye** aynı kısa kart gider: ilaçlar, kesici aletler ve evde ruhsatlı silah varsa kilitli, boş ve mermisi ayrı yerde saklanması. Silahın boş ve kilitli, mermisinin ayrı saklanması, çocuk ve gençlerin ateşli silahla yaralanma riskindeki belirgin düşüşle ilişkili bulundu [K68]. Mesaj **herkese** gittiği için hiçbir aileyi işaretlemez. Tehdit değerlendirmesi açılan vakada rehber bu konuyu veliyle yüz yüze konuşur.
 5. **Damgasız destek:** Öğrenciye görünen yalnızca olağan bir rehberlik görüşmesidir. "Tehdit", "risk" veya "şüpheli" etiketi öğrencide, velide ve sınıf öğretmeninde yoktur. Değerlendirme kaydı ayrı tabloda, şifreli, yalnızca ekibin erişimine açık ve denetim loguna yazılı; saklama süresi sonunda silinir.
 
 **Bilerek yapılmayanlar (ADR-027):** Öğrencinin mesajlarının, sosyal medyasının veya kamera görüntüsünün taranması; kişilik veya profil skoru; "potansiyel saldırgan" listesi; bu kayıtların hiçbir LLM katmanına gönderilmesi. "Çocuk fark etmeden destek" ilkesi **etiketin** gizlenmesi demektir, **izlemenin** gizlenmesi değil: gizli izleme hem KVKK ve çocuk hakları açısından savunulamaz hem de Gizli Servis bulgusuna göre işe yaramaz.
 
 **Gerçek alan sınırı:** Bu modül MEB'in okul güvenliği mevzuatı, kolluk iş birliği ve okulun mevcut kriz ekibiyle birlikte çalışmalıdır; hukukçu ve psikolojik danışman desteği olmadan sahaya çıkmaz.
+
+### 4.7 Yanıt kalitesi: tutarsız ve güvenilmez yanıtın tespiti (M25)
+**Sorun:** Öz bildirime dayanan her ölçek yanıltılabilir: öğrenci dikkatsiz doldurabilir, hepsine aynı cevabı verebilir, şaka yapabilir veya bir durumu olduğundan farklı gösterebilir. Araştırmalar bu tür yanıtların gözden kaçırılınca değişkenler arasındaki ilişkileri bozabildiğini gösteriyor [K77][K78]. Zorbalık öz bildirimleri taranınca ergen örneklerinde ortalamalar, yaygınlık oranları ve zorbalık-uyum ilişkileri değişti; yazarlar tarama yapılmasını öneriyor [K80]. Bu yüzden ölçek katmanı (4.5) tek başına bırakılmaz; her yanıt setinin bir **kalite durumu** vardır.
+
+**İlke:** Sistem "öğrenci yalan söyledi" demez ve kalite işareti hiçbir yaptırıma yol açmaz. Düşük kalite yalnızca **o verinin karardaki ağırlığını** düşürür ve rehbere kısa bir görüşme önerir.
+
+**1. Önleme (anket tasarımında):**
+- Kısa ölçek, ekranda tek madde, sakin ve açık gizlilik metni (4.2): kimin göreceğini bilen öğrenci daha dürüst cevap verir.
+- Ters yönlü maddeler dengeli dağıtılır (düz çizgi yanıtı fark edilsin diye).
+- Bir **yönerge maddesi** ("Bu soruda 'Katılıyorum'u işaretle") ve bir **dürüstlük maddesi** ("Bu ankete içtenlikle cevap verdim"). Bu tür doğrulama maddeleri okul zorbalık anketlerinde kullanılıyor [K80].
+
+**2. Tespit (kural tabanlı, LLM yok; `app/services/olcek/kalite.py`):**
+| Gösterge | Neyi yakalar | Not |
+|---|---|---|
+| Yönerge maddesine yanlış cevap | Dikkatsizlik | En doğrudan gösterge [K77] |
+| Dürüstlük maddesinde "hayır" | Öğrencinin kendi beyanı | Yanıt geçersiz sayılır |
+| Düz çizgi (ardışık aynı cevap, ters maddeler dahil) | Okumadan doldurma | Ters maddeli ölçekte anlamlı [K78] |
+| Ters madde tutarsızlığı (eş ve zıt anlamlı madde çiftleri) | Rastgele cevap | Tutarlılık indeksi [K77][K78] |
+| Madde başına süre (çok hızlı) | Okumadan geçme | Eşik sabit değil: PISA 2022'de anket dili ve doğduğu ülke yanıt süresini etkiliyor [K83]. Eşik dil grubuna göre, PISA zamanlama verisinden ve okulun kendi dağılımından ayarlanır |
+| Kişi-uyum / çok değişkenli aykırılık (Mahalanobis) | Örüntüsü örneklemle uyuşmayan rastgele yanıt | Okulda en az 50 yanıt varsa çalışır [K78] |
+| Zaman içi tutarlılık | Check-in aidiyet puanı ile dönem anketi aidiyet puanı çok farklı | "Tutarsız" demez, "farklı kaynaklar farklı söylüyor" der |
+
+**Sonuç üç durumdan biridir:** **güvenilir** (ağırlık tam), **şüpheli** (üçgenlemede ağırlık düşer; rehber ekranında "Bu dönemin ölçek verisi dikkatle yorumlanmalı; kısa bir görüşme önerilir"), **geçersiz** (yok sayılır; öğrenciye suçlamayan bir yeniden doldurma daveti gider). Öğrenci, veli ve öğretmen kalite durumunu görmez.
+
+**3. Doğruluk oranı nasıl ölçülür (gerçek sayı):**
+- **Tespit edicinin doğruluğu:** Sentetik yanıtlara bilinen oranda dikkatsiz, rastgele, düz çizgi ve "abartılı" yanıtlayıcı eklenir; tespit edicinin duyarlılığı, özgüllüğü ve yanlış alarm oranı bootstrap güven aralığıyla raporlanır. Hedef eşik: geçerli yanıtlarda yanlış alarm ≤ %5.
+- **Gerçek veride etkisi:** PISA 2022 Türkiye verisinde düz çizgi ve zamanlama göstergeleriyle şüpheli yanıt oranı hesaplanır ve 14.1'deki ilişkiler taramadan önce ve sonra karşılaştırılır (14.3). Bu, ABD'deki tarama bulgusunun [K80] Türkiye verisinde sınanmasıdır.
+- **Ölçek güvenirliği:** Her dönem okulun yanıtlarında Cronbach alfa ve McDonald omega, madde-toplam korelasyonları; alfa 0,70'in altına düşerse rehber ekranında uyarı.
+- **Adalet:** "Şüpheli" işaretinin gruplara göre oranı adalet panelinde izlenir. Türkçesi sınırlı öğrenciler daha yavaş okuduğu için hız eşiği yanlılık üretebilir; işaret oranı bu grupta belirgin yüksekse tespit edicinin kendisi yanlı sayılır ve eşik düzeltilir.
+
+**4. Türkçesi sınırlı öğrenci:** Ölçek maddeleri onaylı bir çevirisi varsa öğrencinin dilinde gösterilebilir (PISA anket maddelerinin resmî çevirileri; kullanım koşulu `10` A2.9). Onaylı çeviri yoksa madde Türkçe kalır ve sonuç "dil yeterliliği nedeniyle sınırlı geçerlik" notuyla gösterilir. Maddeler LLM ile çevrilmez: çeviri ölçeğin geçerliğini bozar.
+
+### 4.8 Zorbalık: çok kaynaklı doğrulama ve etkinin ölçülmesi (M26)
+**Neden ayrı bir bölüm:** Zorbalık hem devamsızlığın [K69][K70] hem okul şiddetinin [K64] ortak noktası. Ama tek bir öz bildirim yeterli değil: rehber görüşmesiyle takip edilen 43 ortaokul öğrencisinin öz bildiriminin 24'ü (%56) doğrulandı [K79]. Doğrulanmayanların hepsi yalan değildir: öğrenci arkadaş kavgasını zorbalık sanmış olabilir ya da zorbalığı görüşmede anlatmak istemeyebilir.
+
+**Kaynaklar (her biri ayrı kaydedilir, hiçbiri tek başına karar vermez):**
+1. **Öğrencinin öz bildirimi:** dönem anketindeki mağduriyet ölçeği (4.6 madde 3), kalite denetiminden geçmiş (4.7).
+2. **Endişe bildirimi:** öğrencinin kendisi, bir arkadaşı (adsız olabilir), veli veya öğretmen (4.6).
+3. **Öğretmen gözlemi:** yapılandırılmış kodlar (ör. "dışlandığını gözlemledim").
+4. **Davranış verisi:** belirli gün veya derslerde yoğunlaşan devamsızlık; yapısal sinyal (9.3) belirli bir yer ve zamanda (ör. bir servis güzergâhı, teneffüs sonrası ders) yoğunlaşmayı gösterebilir.
+5. **Rehber görüşmesi (doğrulama adımı):** Rehber standart tanımla (tekrarlayan, kasıtlı, güç dengesizliği içeren davranış [K64]) görüşür ve sonucu kaydeder: **doğrulandı / tanım dışı (çatışma) / doğrulanamadı / görüşme yapılmadı**.
+
+**Zorbalık olayı kaydı:** tür (fiziksel, sözel, dışlama, söylenti, siber, eşyaya zarar), yer ve zaman dilimi, tekrar edip etmediği, kaynakları. Kişi adı içermeyen toplu özetler yöneticinin "sıcak nokta" görünümüne gider (k ≥ 5).
+
+**Tutarsızlık nasıl gösterilir:** Rehber ekranında kaynaklar yan yana: "Öz bildirim yüksek, öğretmen gözlemi yok, devamsızlık pazartesi yoğunlaşıyor." Sistem kimin haklı olduğuna karar vermez; hangi kaynağın ne söylediğini ve verinin kalitesini gösterir. Öğretmen gözleminin olmaması zorbalığın olmadığı anlamına gelmez; bu not ekranda yazılıdır.
+
+**Etkinin ölçülmesi:**
+- **Ulusal düzey (gerçek veri):** PISA 2022 Türkiye'de zorbalığa uğrama ile okul kaçırma ilişkisi (14.1, soru 1), tarama öncesi ve sonrası (14.3).
+- **Okul düzeyi (pilot ölçüm planı):** doğrulanmış mağduriyet vakalarında destek sonrası 4 ve 8 haftalık devam değişimi; aynı dönemde destek alamayan benzer vakalarla karşılaştırma. Hackathonda sonuç değil, ölçüm planı olarak sunulur.
+- **Ölçümün kendi doğruluğu:** öz bildirimlerin rehber görüşmesiyle doğrulanma oranı izlenir ve literatürdeki oranla [K79] karşılaştırılır. Oran çok düşükse anket maddesi veya tanım metni gözden geçirilir.
+
+**Bilerek yapılmayanlar:** Akran adlandırma ("sınıfında kim zorbalık yapıyor?") anketi kullanılmaz; öğrencileri birbirini işaretlemeye yönlendirir ve damgalar. Zorbalık yapan öğrenci hakkındaki kayıt da yalnızca rehberde durur ve destek planına bağlanır; ceza kararı okulun disiplin sürecindedir, KÖPRÜ'de değil.
 
 ## 5. Veri modeli (ilk sürüm)
 ```
@@ -253,7 +308,10 @@ gorusme(id, vaka_id, veli_id, tercih_zaman, tercih_bicim, tercuman_gerekli, oner
 okul_gorusme_saati(id, okul_id, rehber_id, baslangic, bitis, bicim)   -- akşam ve telefon saatleri dahil
 olcek(id, ad, surum, kaynak_kodu, madde_sayisi, alt_boyutlar_json, referans_json, referans_turu, izin_durumu)
      -- referans_turu: pisa_turkiye | yayimlanmis_norm | okul_dagilimi
-olcek_yaniti(id, ogrenci_id, olcek_id, donem, alt_puanlar_json, tamamlandi, zaman)
+olcek_yaniti(id, ogrenci_id, olcek_id, donem, alt_puanlar_json, tamamlandi, zaman,
+             madde_sureleri_json, kalite_durumu, kalite_gostergeleri_json, dil)   -- kalite_durumu: guvenilir | supheli | gecersiz (4.7)
+zorbalik_olayi(id, okul_id, magdur_id_nullable, tur, yer, zaman_dilimi, tekrar, kaynaklar_json, durum)
+zorbalik_dogrulama(id, ogrenci_id, rehber_id, sonuc, gorusme_zamani, not_sifreli)   -- sonuc: dogrulandi | tanim_disi | dogrulanamadi | yapilmadi
 ogretmen_gozlemi(id, ogrenci_id, ogretmen_id, gozlem_kodlari, zaman)   -- yapılandırılmış; serbest metin yok
 yapisal_sinyal(id, okul_id, gruplama, grup_degeri, gosterge, etkilenen, grup_buyuklugu, p_duzeltilmis,
                durum, ele_alan_id, ele_alma_notu)   -- gruplama: sinif | ders | servis_guzergahi | gun
@@ -305,6 +363,9 @@ denetim_logu(id, kullanici_id, eylem, hedef_tur, hedef_id, zaman, onceki_ozet, o
 | `POST /endise-bildirimi` | öğrenci, öğretmen, veli | Yapılandırılmış endişe bildirimi; öğrenci için adsız seçeneği. Sunucu kural tabanlı aciliyet denetimini çalıştırır (4.6) |
 | `GET /ekip/bildirimler`, `POST /ekip/degerlendirmeler`, `PUT /ekip/degerlendirmeler/{id}` | rehber, müdür | Değerlendirme ekibinin kuyruğu ve kontrol listesi kaydı; LLM uç noktaları bu vakalarda 409 |
 | `POST /yonetici/veli-bilgilendirme` | yönetici | Bütün velilere aynı bilgilendirme kartını (ör. güvenli saklama) doğrulanmış dillerde gönderir |
+| `GET /rehber/ogrenciler/{id}/zorbalik` | rehber | Zorbalık kaynaklarının yan yana görünümü ve veri kalitesi (4.8) |
+| `POST /rehber/zorbalik-dogrulama` | rehber | Görüşme sonucu: doğrulandı / tanım dışı / doğrulanamadı |
+| `GET /yonetici/zorbalik-sicak-noktalar` | yönetici | Yer ve zaman dilimine göre toplu olay sayıları (k ≥ 5, ad yok) |
 | `GET /yonetici/kalite-raporu` | yönetici | 14. bölümdeki kalite ve kararlılık sonuçları (güven aralıklarıyla) |
 | `POST /ogrenci/checkin` | öğrenci | Gönüllü check-in: ruh hali, aidiyet, yardım tercihi, isteğe bağlı not, "önce yalnızca rehber" tercihi. Sunucu önce kırmızı bayrak denetimini çalıştırır |
 | `GET /rehber/acil` | rehber | Kırmızı bayraklı vakalar |
@@ -580,6 +641,8 @@ backend/
   app/services/triyaj/    kademelendirme, kapasite, öğretmen öneri şablonları
   app/services/aile/      veli engeli, görüşme tercihi, görüşme saatleri (4.4)
   app/services/olcek/     ölçek puanlama motoru, referans aralığı, üçgenleme (4.5)
+  app/services/olcek/kalite.py yanıt kalitesi göstergeleri (4.7)
+  app/services/zorbalik/  çok kaynaklı görünüm, doğrulama kaydı, sıcak noktalar (4.8)
   app/services/okul_guvenligi/ endişe bildirimi, değerlendirme kontrol listesi, veli bilgilendirme (4.6; LLM'siz)
   app/services/guvenlik/  ... + sifreleme.py (alan şifreleme), denetim_zinciri.py
   app/services/ice_aktarim/ csv/xlsx okuma, sütun eşleme, doğrulama, geri alma
@@ -607,7 +670,11 @@ docker-compose.yml
   3. Okulda güvende hissetme okulu kaçırmayla ilişkili mi? (M23'ün gerekçesi)
   - Kontroller: sosyoekonomik indeks, cinsiyet, sınıf düzeyi, okul türü.
 - **Yöntem:** Öğrenci ağırlıklarıyla lojistik regresyon; standart hatalar PISA'nın tekrar ağırlıklarıyla (Fay düzeltmeli BRR, 80 ağırlık); sonuçlar odds oranı ve %95 güven aralığı. Okul düzeyindeki farklar için çok düzeyli model ek analiz. Değişken adları (zorbalık, aidiyet, güvende hissetme indeksleri ve okul kaçırma maddesi) OECD kodlama kitabından doğrulanır; doğrulanmadan analiz başlamaz (`10` A2.9).
-- **Araçlar:** Python (`pyreadstat` ile `.sav` okuma, `statsmodels`); sonuç tablosu SPSS'te de açılabilsin diye `.sav` olarak da yazılır. PISA'nın resmi SPSS aracı olan IEA IDB Analyzer ile bir tablonun çapraz kontrolü yapılır.
+- **Araçlar (lisanslı yazılım gerekmez, ADR-029):**
+  - **Ana analiz:** Python (`pyreadstat` ile `.sav` okuma, `statsmodels`); Fay düzeltmeli BRR varyansı (80 tekrar ağırlığı, k = 0,5) açık formülle kodlanır.
+  - **Bağımsız çapraz kontrol:** R'de OECD'nin geliştirdiği ücretsiz `Rrepest` paketi (ortalama, oran, doğrusal regresyon) [K82] ve PISA için yazılmış `intsvy` paketi [K81]; lojistik regresyon için R'nin `survey` paketiyle tekrar ağırlıklı tasarım. Aynı tabloyu iki bağımsız uygulama üretmeli.
+  - **En güçlü kontrol:** OECD'nin Türkiye için yayımladığı bir değeri (ör. bir indeksin ortalaması ve standart hatası) kendi kodumuzla birebir yeniden üretmek. Üretemezsek analiz durur.
+  - **SPSS'e ihtiyaç yok:** Sonuçlar isteyen jüri üyesi için `.sav` olarak da yazılır; `.sav` dosyaları ücretsiz GNU PSPP veya JASP ile açılabilir (bu programlar tekrar ağırlıklı varyansı hesaplamaz, yalnızca görüntüleme ve betimsel istatistik için).
 - **Referans aralığı:** Okul içindeki ölçek puanı için referans olarak **Türkiye'nin ulusal temsilî PISA dağılımı** (ağırlıklı yüzdelikler) kullanılabilir. Bu, 4.5'teki "okulun kendi dağılımı" seçeneğinden daha güçlü bir referanstır; okulun PISA maddelerini kullanmasına bağlıdır (madde kullanım koşulu `10` A2.9).
 - **Kararlılık:** PISA 2025 sonuçları Eylül 2026'da yayımlandı (Türkiye: 203 okul, 7.702 öğrenci) [K73]. Öğrenci dosyası erişilebilirse aynı analiz 2025 verisinde tekrarlanır. İki bağımsız ulusal örneklemde aynı yönde çıkan ilişki, tek örneklemdekinden çok daha güçlü bir kanıttır.
 - **Sınırlar (sunumda yazılır):** Kesitsel veri; ilişki nedensellik değildir. Örneklem 15 yaş. Okul kaçırma öz bildirim. **Sonuç ne çıkarsa o sunulur:** ilişki zayıf veya yoksa bu da söylenir ve tasarım ona göre gözden geçirilir.
@@ -622,5 +689,10 @@ docker-compose.yml
 | Grup farkı gerçek mi? | YPO/YNO farkları bootstrap güven aralığıyla; v1 ve v2 karşılaştırması | Sentetik (kurulu mekanizma) |
 | Özelliklerimiz literatürdeki risk alanlarını kapsıyor mu? | Meta-analizdeki devamsızlık ve terk risk alanlarıyla eşleme tablosu [K69]; MEB EUS'un 29 göstergesiyle karşılaştırma [K41] | Belge |
 | YZ güvenliği | Güvenlik değerlendirme seti sonuçları, katman bazında (10.4) | Değerlendirme seti |
+
+### 14.3 Yanıt kalitesinin gerçek veride sınanması
+- **PISA 2022 Türkiye:** Ters maddeli ölçeklerde düz çizgi oranı ve (zamanlama dosyası erişilebilirse) çok hızlı yanıt oranı hesaplanır; hız eşiği anket diline göre ayrı belirlenir [K83].
+- 14.1'deki üç ilişki taranmış ve taranmamış veride ayrı ayrı tahmin edilir. Fark raporlanır; fark yoksa bu da bulgudur [K80].
+- **Tespit edicinin doğruluğu:** 4.7'deki enjeksiyon testi (duyarlılık, özgüllük, yanlış alarm; bootstrap %95 güven aralığı).
 
 **Sunum kuralı:** "Sayılarla KÖPRÜ" slaytında yalnızca bu analizlerden çıkan sayılar, her birinin yanında kaynağı ve güven aralığıyla yer alır. UCI verisi Portekiz yükseköğretiminden geldiği için yalnızca yöntemin kalitesini gösterir, Türkiye'deki etkiyi değil; bu ayrım slaytta yazılıdır. Gerçek alandaki etki (devamsızlıkta düşüş, görüşmeye gelme oranı) ancak pilot uygulamayla ölçülebilir ve sunumda **ölçüm planı** olarak anlatılır, sonuç gibi değil.

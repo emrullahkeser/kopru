@@ -162,3 +162,18 @@
 - **Bağlam:** Kullanıcı sunumda gerçek sayısal veri, başka çalışmalarla karşılaştırma ve istatistik programlarıyla (SPSS gibi) yapılmış analiz istedi.
 - **Karar:** (1) PISA 2022 Türkiye öğrenci verisinde (196 okul, 7.250 öğrenci) zorbalık, aidiyet, güvende hissetme ile okul kaçırma arasındaki ilişki önceden yazılmış bir planla, öğrenci ağırlıkları ve tekrar ağırlıklarıyla sınanır; PISA 2025 öğrenci dosyası erişilebilirse tekrarlanır [K72][K73]. (2) Model kalitesi UCI verisinde basit kural ve gradient boosting ile, bootstrap güven aralıklarıyla karşılaştırılır; sentetik veride tohum kararlılığı ölçülür (`04` 14). (3) Araçlar Python (`statsmodels`, `pyreadstat`); çıktılar SPSS'te açılabilir `.sav` olarak da yazılır.
 - **Sonuçlar:** Sunumdaki her sayının kaynağı veya analizi vardır; sentetik oranlar etiketlenir. Analiz sonuçları önceden bilinmez; beklenen ilişki çıkmazsa bu da sunulur. Analizler hackathondan önce yapılır.
+
+## ADR-029: Analizler lisanslı yazılım olmadan yapılır
+- **Bağlam (19.12.2026, 7. tur):** Kullanıcı SPSS lisansına ihtiyaç olup olmadığını sordu.
+- **Karar:** Ana analiz Python'da (`pyreadstat`, `statsmodels`; Fay düzeltmeli BRR açık formülle). Bağımsız çapraz kontrol R'de ücretsiz paketlerle: OECD'nin `Rrepest` paketi [K82], `intsvy` [K81], lojistik regresyon için `survey`. En güçlü kontrol, OECD'nin yayımladığı bir Türkiye değerini birebir yeniden üretmek. SPSS gerekmez; sonuçlar `.sav` olarak da yazılır ve GNU PSPP veya JASP ile açılabilir.
+- **Değerlendirilen ve reddedilen:** IEA IDB Analyzer ile çapraz kontrol (ADR-028'deki ilk plan): araç ücretsiz ama ürettiği sözdizimi SPSS veya SAS ortamında çalışacak şekilde tasarlanmış; lisans gerektirmeyen yollar yeterli.
+
+## ADR-030: Yanıt kalitesi katmanı
+- **Bağlam:** Kullanıcı öz bildirimin yanıltılabileceği zayıflığının güçlendirilmesini, tutarsız verinin tespit edilmesini ve doğruluk oranının ölçülmesini istedi.
+- **Karar:** Dönem anketine yönerge ve dürüstlük maddeleri; kural tabanlı göstergeler (düz çizgi, ters madde tutarsızlığı, dil grubuna göre hız eşiği, aykırılık, zaman içi tutarlılık) [K77][K78][K83]; sonuç güvenilir / şüpheli / geçersiz. Tespit edicinin doğruluğu bilinen oranda bozuk yanıt eklenerek ölçülür; PISA 2022 Türkiye'de taramanın ilişkilere etkisi sınanır [K80]. İşaret oranları gruplara göre izlenir (`04` 4.7, 14.3; M25).
+- **Değerlendirilen ve reddedilen:** Öğrenciye "tutarsız cevap verdin" uyarısı veya yaptırım: dürüstlüğü azaltır ve güveni bozar. Maddeleri LLM ile çevirmek: ölçeğin geçerliğini bozar.
+
+## ADR-031: Zorbalık çok kaynaklı doğrulanır
+- **Bağlam:** Kullanıcı zorbalığın etkisinin çalışma alanına alınmasını ve verinin doğruluğunun bilimsel olarak sağlanmasını istedi. Öz bildirimlerin önemli bir kısmı rehber görüşmesinde doğrulanmıyor [K79].
+- **Karar:** Öz bildirim, endişe bildirimi, öğretmen gözlemi, devamsızlık örüntüsü ve rehber görüşmesi ayrı kaydedilir ve yan yana gösterilir; rehber görüşme sonucunu (doğrulandı / tanım dışı / doğrulanamadı) kaydeder; doğrulanma oranı izlenir. Etki ulusal düzeyde PISA 2022 Türkiye'de, okul düzeyinde pilot ölçüm planıyla ölçülür (`04` 4.8; M26).
+- **Değerlendirilen ve reddedilen:** Akran adlandırma anketi (damgalar, öğrencileri birbirini işaretlemeye yönlendirir). Zorbalık yapan öğrenci için otomatik disiplin önerisi (ceza okulun disiplin sürecindedir).
