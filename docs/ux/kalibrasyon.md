@@ -24,18 +24,18 @@
 | | Ortaokul | Lise | Üniversite |
 |---|---|---|---|
 | 1 | Şu anda bu odada neler görüyorsun, anlatır mısın? | Bu odayı hiç görmemiş birine nasıl anlatırdın? | Bu odayı hiç görmemiş birine nasıl tarif ederdin? |
-| 2 | Bir tost nasıl yapılır, adım adım anlatır mısın? | Bildiğin basit bir yiyeceği adım adım nasıl hazırlarsın? | Çay veya kahve nasıl hazırlanır, adım adım anlatır mısın? |
+| 2 | Kâğıttan uçak ya da başka bir şey nasıl yapılır, adım adım anlatır mısın? | Bildiğin basit bir işi adım adım nasıl yaparsın? | Çay veya kahve nasıl hazırlanır, adım adım anlatır mısın? |
 | 3 | Hangi mevsimi seversin? O mevsimde hava nasıl olur? | Dört mevsimi hava durumuna göre karşılaştırır mısın? | Bu şehirde hava yıl boyunca nasıl değişir? |
 | 4 | Bildiğin bir oyunun kurallarını anlatır mısın? | Bildiğin bir oyunun veya sporun kurallarını anlatır mısın? | Kapıdan kütüphaneye nasıl gidilir, tarif eder misin? |
 
 ## Süre yetmezse ek sorular (bütün yaşlar)
-1. En sevdiğin yemek ne, içinde neler var?
+1. Sevdiğin bir hayvanı, hiç görmemiş birine nasıl anlatırdın?
 2. Bir bitkiye nasıl bakılır, neler yapmak gerekir?
-3. Telefonda alarm nasıl kurulur, adım adım anlatır mısın?
+3. Trafik ışıklarında karşıya nasıl geçilir, adım adım anlatır mısın?
 
 Yanıt kısa kalırsa yalnızca şunu ekleyin: "Biraz daha anlatır mısın?" Yine yetmezse zorlamayın: `guven.kalibrasyon.yetersiz.aciklama` metni görünür ve sonraki görüşmede yeniden denenir.
 
 ## Neden bu sorular?
 - Öğrenciyi 10-20 saniye konuşturan **tarif ve betimleme** soruları seçildi; tek sözcükle yanıtlanan sorular süreyi doldurmaz.
-- Aile, arkadaş, not, para, tatil, ev ve "dün ne yaptın" gibi sorular bilerek yok: kimi öğrencide yük taşır ve olağan konuşmayı bozar. `docs/04` 3.1'deki "Dün okuldan sonra ne yaptın?" yalnızca örnektir; yerine bu liste önerilir.
+- Aile, arkadaş, not, para, tatil, ev, yemek ve "dün ne yaptın" gibi sorular bilerek yok: kimi öğrencide yük taşır ve olağan konuşmayı bozar. `docs/04` 3.1'deki "Dün okuldan sonra ne yaptın?" ve "En sevdiğin yemek ne?" yalnızca örnektir; yerlerine bu liste önerilir.
 - Her görüşmeye aynı türden bir soruyla başlamak, nötr açılış bölümünün referansı güncellemesine yardım eder.

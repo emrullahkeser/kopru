@@ -11,7 +11,7 @@
 | Öğrenci detayı | Görüşmeler · Zaman içindeki değişim · Ölçekler · Hedefler sekmeleri | "Görüşme yükle" öğrenci seçili açılır; "Öğrenciyi bırak" sayfanın sonundadır |
 | Görüşme yükle | Öğrenci → tür → dosya → yükle → adım ilerlemesi | Rıza yoksa dosya alanı yerine açıklama ve "Yazılı not ekle" |
 | Görüşme detayı | Acil uyarı (varsa) → önerilen adım → alt sinyaller → güven → döküm → özet | Öneri ile güven aynı ekranda görünür; uyumsuzluk notu yalnızca alt sinyallerde |
-| Acil uyarı | Uyarı → destek hatları → adımlar → Gördüm → vaka | Yedek ve diğer rehberde yalnızca uyarı; rehbersiz öğrencide "Öğrenciyi üstlen" |
+| Acil uyarı | Uyarı → destek hatları → adımlar (ikincisi aileyle iletişim uyarısı) → Gördüm → vaka | Yedek ve diğer rehberde yalnızca uyarı: kaynak ve vaka bağlantısı yok; rehbersiz öğrencide "Öğrenciyi üstlen" |
 | Kasa | Dökümde etikete bas → gerekçe → tek değer | Değer pencere kapanınca ekrandan kalkar |
 | Vakalar | Liste → durumu değiştir → gerekçe → geçmiş | Öncelik sözcükle yazılır |
 | Veli onay kutusu | Talep → taslak → düzenle → onayla veya reddet | Taslağı hangi katmanın hazırladığı görünür; toplu onay yok |
@@ -34,7 +34,7 @@
 - Gövde metni en az 16 px; %200 büyütmede içerik kaybolmaz.
 
 **Duyurular**
-- Yeni acil uyarı `role="alert"` ile duyurulur; odağı çalmaz, kendiliğinden kapanmaz, ses çalmaz ve yanıp sönmez.
+- Yeni acil uyarı `role="alert"` ile duyurulur; odağı çalmaz, kendiliğinden kapanmaz, ses çalmaz ve yanıp sönmez. Sayfalar üstü duyuru adsızdır (`acil.duyuru`), çünkü odada başka bir öğrenci veya veli olabilir. Ad ve tür yalnızca Bugün sayfasında veya uyarı açılınca görünür.
 - Adım ilerlemesi `aria-live="polite"` ile yalnızca adım değişince duyurulur.
 - Form hatası alanın yanında yazar ve `aria-describedby` ile bağlanır; girilen metin silinmez.
 
@@ -44,7 +44,7 @@
 
 **Giriş ve oturum**
 - Parola yapıştırılabilir, parola yöneticisi engellenmez, bilmece türü doğrulama yoktur.
-- Oturum süresi dolunca `hata.oturum` metni gösterilir. Yazılı not ve veli mesajı gibi gönderilmemiş metin, yeniden girişe kadar sayfada kalır; hassas olduğu için tarayıcı deposuna yazılmaz.
+- Oturum süresi dolunca `hata.oturum` metni gösterilir. Yazılı not ve veli mesajı gibi gönderilmemiş metin giriş penceresinin arkasında gizlenir; yalnızca aynı kullanıcı yeniden girerse gösterilir, başka kullanıcı girerse silinir. Tarayıcı deposuna yazılmaz.
 
 **Sade dil**
 - Cümleler kısa, düğmeler eylem bildirir ("Onayla ve veliye göster"). Kısaltma ilk geçtiği yerde açıklanır.
@@ -63,3 +63,8 @@
 3. Gri tonlamada durum, öncelik ve konuşmacı ayırt edilir.
 4. Öğrenci ve veli sayfalarında sinyal, öncelik ve vaka **durumu** görünmez. Rıza metnindeki "vaka (takip) kaydı" açıklaması bunun dışındadır.
 5. `{` ile başlayan doldurulmamış yer tutucu ekranda görünmez.
+6. Rıza geri çekme penceresi, acil uyarısı olan ve olmayan öğrencide (ve velisinde) birebir aynıdır; API yanıtında uyarı veya vaka bilgisi yoktur.
+7. Öğrencinin rıza ekranı velinin kararını, velininki öğrencinin kararını göstermez; API yanıtında da yoktur.
+8. Aileyle iletişim uyarısı atanmış, yedek ve rehbersiz sürümlerin üçünde de ve bütün uyarı türlerinde görünür.
+9. Yedek ve diğer rehberlerin uyarısında kaynak yazmaz; sayfalar üstü duyuruda öğrencinin adı yoktur.
+10. Yazıya çevirme hata verince hem görüşmede hem Bugün sayfasında acil denetimin tamamlanmadığı yazar.

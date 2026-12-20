@@ -7,7 +7,8 @@
 - Süslü parantez yer tutucudur. **Yer tutucuya ek getirilmez** (`{ogrenci_ad}'ın` yazılmaz); cümleler buna göre kuruldu.
 - Rehber ve veliye "siz", öğrenciye "sen" denir.
 - `{SES_SAKLAMA_GUN}`, `{SLA_ACIL_DAKIKA}`, `{SES_MAKS_MB}`, `{KASA_GEREKCE_MIN_KARAKTER}`, `{KALIBRASYON_MIN_SANIYE}` sunucu ayarından gelir; arayüze sabit sayı yazılmaz.
-- "Koşul" sütunu varsa metin yalnızca o durumda gösterilir.
+- Metnin sonundaki "(Koşul: ...)" ve "(Yer: ...)" açıklamaları frontend içindir, **ekrana kopyalanmaz**. Koşul varsa metin yalnızca o durumda gösterilir.
+- "Karar bekliyor" notu, metnin bugünkü plana göre yazıldığını ve kullanıcı kararıyla değişebileceğini gösterir; harfler `docs/PROGRESS.md` "Engeller" listesindendir. Not ekrana kopyalanmaz.
 
 ## 1. Ortak
 | Anahtar | Metin |
@@ -47,7 +48,8 @@
 |---|---|
 | `bugun.baslik` | Bugün |
 | `bugun.acil.baslik` | Acil uyarılar |
-| `bugun.acil.bos` | Şu anda bekleyen acil uyarı yok. |
+| `bugun.acil.bos` | Şu anda bekleyen acil uyarı yok. Kural bazı ifadeleri kaçırabilir. |
+| `bugun.acil.denetim_eksik` | Acil durum denetimi tamamlanmayan {sayi} görüşme var. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. (Koşul: sayı 0'dan büyük; uyarı listesi boş olsa da olmasa da gösterilir. Sayıyı API döndürür: P7a) |
 | `bugun.sure.baslik` | Süresi dolan vakalar |
 | `bugun.sure.bos` | Süresi dolan vaka yok. |
 | `bugun.istek.baslik` | Görüşme istekleri |
@@ -82,6 +84,8 @@
 | `birak.onay.dugme` | Bırak |
 | `birak.basarili` | Öğrenciyi bıraktınız. |
 
+> Karar bekliyor (c): Açık acil vakası olan öğrencinin bırakılması bugünkü planda engellenmiyor; engellenirse `birak.onay.metin` değişir.
+
 ## 5. Görüşme yükleme ve yazılı not
 | Anahtar | Metin |
 |---|---|
@@ -94,10 +98,11 @@
 | `yukle.dosya` | Ses dosyası |
 | `yukle.dosya_sec` | Dosya seç |
 | `yukle.dosya_yardim` | WAV, MP3, M4A veya WEBM. En fazla {SES_MAKS_MB} MB. |
-| `yukle.saklama` | Ses bu bilgisayarda şifreli saklanır ve yüklemeden {SES_SAKLAMA_GUN} gün sonra silinir. |
-| `yukle.saklama_sifir` | Ses bu bilgisayarda şifreli saklanır ve analiz bittikten sonra silinir. (Koşul: `SES_SAKLAMA_GUN=0`) |
+| `yukle.ozgun_kopya` | Kaydı, bulut yedeği kapalı bir cihazla yapın. Sistem yalnızca yüklediğiniz kopyayı şifreler ve siler. |
+| `yukle.saklama` | Yüklediğiniz kopya bu bilgisayarda şifreli saklanır. {SES_SAKLAMA_GUN} gün dolduktan sonra günlük silme işleminde silinir. |
+| `yukle.saklama_sifir` | Yüklediğiniz kopya bu bilgisayarda şifreli saklanır ve analiz bittikten sonra silinir. (Koşul: `SES_SAKLAMA_GUN=0`) |
 | `yukle.dugme` | Yükle |
-| `yukle.basarili` | Kayıt yüklendi. İşlenirken bu sayfadan ayrılabilirsiniz. |
+| `yukle.basarili` | Kayıt yüklendi. İşlenirken bu sayfadan ayrılabilirsiniz. İşleme bitince kayıt cihazındaki ve bu bilgisayardaki özgün dosyayı silin; sistem onları silemez. |
 | `yukle.riza_yok` | Ses kaydı için gerekli rıza yok. Kayıt yükleyemezsiniz; görüşmeyi yapıp yazılı not ekleyebilirsiniz. |
 | `yukle.riza_yok.dugme` | Yazılı not ekle |
 | `yukle.akustik_riza_yok` | Ses tonu analizi için rıza yok. Kayıt ses tonu ve duraksama analizi olmadan işlenir. |
@@ -128,10 +133,11 @@ Adım kodlarını backend belirler; yalnızca `dokum_kural_maske` sabittir (ADR-
 | `adim.durum` | Bekliyor · Sürüyor · Bitti · İşlenemedi · Atlandı |
 | `adim.atlandi.akustik` | Ses tonu analizi atlandı: rıza yok veya modül kapalı. |
 | `adim.atlandi.ozet` | Özet taslağı hazırlanmadı: açık bir acil vaka var. Özeti kendiniz yazabilirsiniz. |
-| `adim.hepsi_bitti` | Görüşme hazır. |
+| `adim.hepsi_bitti` | Görüşme hazır. Kayıt cihazındaki ve bu bilgisayardaki özgün ses dosyasını henüz silmediyseniz şimdi silin. |
 | `adim.hata` | Bu adım işlenemedi. |
+| `adim.hata.dokum_kural_maske` | Bu kaydın yazıya çevrilmesi ve acil durum denetimi tamamlanmadı. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. Görüşmede sizi endişelendiren bir şey varsa beklemeden harekete geçin ve yazılı not ekleyin. (Koşul: hata `dokum_kural_maske` adımında veya daha önceki bir adımdaysa; `adim.hata` ile birlikte) |
 | `adim.hata.yardim` | Yeniden denediğinizde yalnızca işlenemeyen adımlar kuyruğa girer. Sorun sürerse yazılı not ekleyebilirsiniz. |
-| `adim.riza_geri` | Rıza geri çekildiği için işleme durdu. |
+| `adim.riza_geri` | Rıza geri çekildiği için işleme durdu. Acil durum denetimi tamamlanmamış olabilir; kendi gözleminize göre hareket edin. |
 | `adim.yeniden_dene.cakisma` | Yeniden denenecek bir adım yok. |
 
 ## 6. Döküm
@@ -232,6 +238,7 @@ Konu adları: Aile · Akranlar ve dışlanma · Zorbalık · Okul uyumu · Okul 
 | `gb.istisna` | İstisnaydı (referansa ekleme) |
 | `gb.istisna.yardim` | O güne özel bir durum varsa seçin (ör. öğrenci hastaydı). Bu görüşme öğrencinin referansına eklenmez. |
 | `gb.not` | Not (isteğe bağlı) |
+| `gb.not.yardim` | Öğrencinin sözlerini veya kişi adlarını yazmayın. |
 | `gb.tesekkur` | Geri bildiriminiz kaydedildi. |
 
 ### 7.6 Zaman içindeki değişim
@@ -244,25 +251,30 @@ Konu adları: Aile · Akranlar ve dışlanma · Zorbalık · Okul uyumu · Okul 
 | `trend.bos` | Karşılaştırma için yeterli görüşme yok. |
 
 ## 8. Acil uyarı
-Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikte görünür. Yönlendirme maddeleri gerçek alanda psikolojik danışman tarafından gözden geçirilir.
+Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikte görünür. Yönlendirme maddeleri gerçek alanda psikolojik danışman tarafından gözden geçirilir. Adımlar tablodaki sırayla gösterilir; **aileyle iletişim uyarısı üç sürümde de ikinci adımdır ve uyarının türüne göre gizlenmez.**
+
+Bildirimin yasal yükümlülük olup olmadığı metinde söylenmez; analist kaynağı doğrulayınca eklenir (inceleme O8). ALO 183 tanımının kaynağı: [K51].
 
 ### 8.1 Ortak parçalar
 | Anahtar | Metin |
 |---|---|
 | `acil.etiket` | Acil uyarı |
+| `acil.duyuru` | Yeni bir acil uyarı var. Açmak için seçin. (Yer: sayfalar üstü duyuru; öğrencinin adı ve uyarının türü burada yazmaz) |
 | `acil.tur.kendine_zarar` | Kendine zarar ifadesi olabilir |
 | `acil.tur.istismar` | İstismar ifadesi olabilir |
 | `acil.tur.siddet` | Ağır şiddet ifadesi olabilir |
-| `acil.kaynak` | Kaynak: Görüşme · Form yanıtı · Öğrencinin notu · Rehber notu |
 | `acil.neden` | Bu uyarı ifade listesine göre çalışan bir kuraldan geldi. Emin olunamayan ifadeler de uyarı olarak düşer; değerlendirme sizindir. |
 | `acil.yz` | Bu vakada yapay zekâ metin üretmez |
 | `acil.veli` | Veliye otomatik bir şey gönderilmedi. |
 | `acil.hat.112` | 112 Acil Çağrı Merkezi: hemen yardım gerekiyorsa |
 | `acil.hat.183` | ALO 183 Sosyal Destek Hattı: ihmal, istismar ve şiddet bildirimi, danışma |
 | `acil.ara` | {numara} numarasını ara |
-| `acil.goruldu` | Gördüm, ilgileniyorum |
+| `acil.goruldu` | Gördüm |
+| `acil.goruldu.yardim` | Uyarıyı gördüğünüzü kaydeder. Tek başına yeterli değildir: öğrenciyle kimin ilgilendiğinden emin olun. |
 | `acil.goruldu.basarili` | Uyarı görüldü olarak işaretlendi. |
 | `acil.goruldu_bilgi` | Görüldü: {zaman} |
+
+> Karar bekliyor (b ve inceleme Y1): "Gördüm" sonrasında uyarının kimde açık kalacağı ve yedek rehberin ne yapabileceği planda tanımsız. Metin bu yüzden uyarının açık kaldığını da kapandığını da söylemez.
 
 ### 8.2 Atanmış rehber
 | Anahtar | Metin |
@@ -270,9 +282,10 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `acil.atanmis.baslik` | {ogrenci_ad} için acil uyarı |
 | `acil.atanmis.metin` | {tur}. Önce ilgili bölüme bakın, sonra öğrenciyle mümkün olan en kısa sürede yüz yüze görüşün. |
 | `acil.atanmis.adim1` | Hemen yardım gerekiyorsa 112'yi arayın ve öğrencinin yanında kalın. |
-| `acil.atanmis.adim2` | İhmal, istismar veya şiddet şüphesinde ALO 183'ten destek alın ve okulunuzun koruma sürecini başlatın. |
-| `acil.atanmis.adim3` | İstismar şüphesinde aileyle iletişime geçmeden önce koruma sürecine danışın. |
-| `acil.atanmis.adim4` | Yaptıklarınızı vaka kaydına yazın. |
+| `acil.atanmis.adim2` | Aileyi aramadan önce ilgili bölümü okuyun. İstismar veya ev içi şiddet şüphesi varsa ya da bundan emin değilseniz, okulunuzun koruma sürecine danışmadan aileye haber vermeyin. |
+| `acil.atanmis.adim3` | İhmal, istismar veya şiddet şüphesinde emin olmayı beklemeden okulunuzun koruma sürecini başlatın. ALO 183'e danışabilir ve bildirim yapabilirsiniz. Öğrenciye olayı ayrıntılarıyla anlattırmayın. |
+| `acil.atanmis.adim4` | Yaptıklarınızı vaka kaydına yazın; öğrencinin sözlerini aktarmayın. |
+| `acil.kaynak` | Kaynak: Görüşme · Form yanıtı · Öğrencinin notu · Rehber notu (Koşul: yalnızca atanmış rehber; yedek ve diğer rehberlerin API yanıtında da bulunmaz) |
 | `acil.atanmis.kanit` | İlgili bölümü aç |
 | `acil.atanmis.vaka` | Vakayı aç |
 | `acil.atanmis.sure` | {SLA_ACIL_DAKIKA} dakika içinde görüldü olarak işaretlenmezse uyarı yedek rehber öğretmene, o yoksa okuldaki bütün rehber öğretmenlere de düşer. |
@@ -283,9 +296,10 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `acil.yedek.baslik` | {ogrenci_ad} ({sinif}) için acil uyarı |
 | `acil.yedek.metin` | {tur}. Uyarı {zaman} saatinde oluştu ve süresi içinde görülmediği için size de düştü. |
 | `acil.yedek.sinir` | Yalnızca bu uyarıyı görüyorsunuz. Öğrencinin görüşmeleri ve diğer bilgileri size kapalı. |
-| `acil.yedek.adim1` | Öğrencinin şu anda nerede ve güvende olduğunu öğrenin. |
-| `acil.yedek.adim2` | Hemen yardım gerekiyorsa 112'yi arayın. İhmal, istismar veya şiddet şüphesinde ALO 183'ten destek alın. |
-| `acil.yedek.adim3` | Okulunuzun koruma sürecini izleyin. |
+| `acil.yedek.adim1` | Öğrencinin nerede olduğunu okul içinden, uyarıdan söz etmeden öğrenin (yoklama veya nöbetçi öğretmen). Okuldaysa yanına gidin ve yalnız bırakmayın. Okulda değilse evi aramadan okulunuzun koruma sürecine danışın. |
+| `acil.yedek.aile` | Evi aramadan önce durun: sorunun kaynağı ev olabilir ve bunu bu uyarıdan anlayamazsınız. Okulunuzun koruma sürecine danışmadan aileye haber vermeyin. Can güvenliğinden endişe ediyorsanız beklemeden 112'yi arayın. |
+| `acil.yedek.adim2` | Hemen yardım gerekiyorsa 112'yi arayın. İhmal, istismar veya şiddet şüphesinde ALO 183'e danışabilir ve bildirim yapabilirsiniz. |
+| `acil.yedek.adim3` | Emin olmayı beklemeden okulunuzun koruma sürecini başlatın. Öğrenciye olayı ayrıntılarıyla anlattırmayın. |
 
 ### 8.4 Rehberi olmayan öğrenci
 | Anahtar | Metin |
@@ -294,13 +308,15 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `acil.rehbersiz.metin` | {tur}. Bu öğrencinin rehber öğretmeni yok; uyarı okuldaki bütün rehber öğretmenlere düştü. |
 | `acil.rehbersiz.sinir` | Yalnızca bu uyarıyı görüyorsunuz. Ayrıntılar, öğrenciyi üstlenince açılır. |
 | `acil.rehbersiz.dugme` | Öğrenciyi üstlen |
-| `acil.rehbersiz.adim1` | Öğrenciyle kimin ilgileneceğini meslektaşlarınızla hemen netleştirin. |
-| `acil.rehbersiz.adim2` | Hemen yardım gerekiyorsa 112'yi arayın. İhmal, istismar veya şiddet şüphesinde ALO 183'ten destek alın. |
+| `acil.rehbersiz.adim1` | Öğrenciyle şimdi ilgilenebilecekseniz üstlenin. İlgilenemeyecekseniz kimin ilgilendiğini öğrenin; kimse yoksa okul yönetimine hemen haber verin. |
+| `acil.rehbersiz.aile` | Evi aramadan önce durun: sorunun kaynağı ev olabilir ve bunu bu uyarıdan anlayamazsınız. Okulunuzun koruma sürecine danışmadan aileye haber vermeyin. Can güvenliğinden endişe ediyorsanız beklemeden 112'yi arayın. |
+| `acil.rehbersiz.adim2` | Hemen yardım gerekiyorsa 112'yi arayın. İhmal, istismar veya şiddet şüphesinde emin olmayı beklemeden okulunuzun koruma sürecini başlatın; ALO 183'e danışabilir ve bildirim yapabilirsiniz. Öğrenciye olayı ayrıntılarıyla anlattırmayın. |
 
 ### 8.5 Yapay zekâ kapalıyken
 | Anahtar | Metin |
 |---|---|
-| `acil.llm_kapali.taslak` | Bu öğrencinin açık bir acil vakası var. Yapay zekâ taslak hazırlamaz; metni kendiniz yazabilirsiniz. |
+| `acil.llm_kapali.ozet` | Bu öğrencinin açık bir acil vakası var. Yapay zekâ taslak hazırlamaz; özeti kendiniz yazabilirsiniz. (Yer: görüşme özeti) |
+| `acil.llm_kapali.veli` | Bu öğrencinin açık bir acil vakası var. Yapay zekâ taslak hazırlamaz. Veliye mesaj göndermeden önce okulunuzun koruma sürecine danışın; istismar şüphesinde bu ekrandan mesaj göndermeyin. (Yer: veli onay kutusu. Yeni mesajda ve vaka açılmadan önce oluşmuş olanlar dahil bekleyen her mesajda "Onayla" düğmesinin üstünde) |
 | `acil.llm_kapali.gorusme` | Bu görüşmede acil uyarı oluştuğu için vaka kapansa da yapay zekâ taslağı açılmaz. |
 
 ## 9. Kasa
@@ -340,7 +356,7 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `vaka.gecis.gerekce` | Gerekçe |
 | `vaka.gecis.gerekce.yardim` | Ne yaptığınızı kısaca yazın. Öğrencinin sözlerini veya kişi adlarını yazmayın; bu kayıt rıza geri çekilse de kalır. |
 | `vaka.gecis.gerekce.hata` | Durumu değiştirmek için gerekçe yazın. |
-| `vaka.kapat.acil` | Acil vakayı kapatıyorsunuz. Atılan adımları ve öğrencinin şu anki durumunu gerekçeye yazın. |
+| `vaka.kapat.acil` | Acil vakayı kapatıyorsunuz. Atılan adımları ve öğrencinin şu anki durumunu kendi cümlelerinizle gerekçeye yazın; öğrencinin sözlerini aktarmayın. |
 | `vaka.gecmis` | Geçmiş |
 | `vaka.bos` | Açık vakanız yok. |
 
@@ -352,13 +368,13 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `velionay.bos` | Onay bekleyen mesaj yok. |
 | `velionay.durum` | Onayınızı bekliyor · Onaylandı · Reddedildi |
 | `velionay.yeni` | Yeni mesaj hazırla |
-| `velionay.otomatik` | Bu talebi sistem, karttaki öneriye göre açtı. Göndermek zorunda değilsiniz. |
+| `velionay.otomatik` | Bu talebi sistem, karttaki öneriye göre açtı. Göndermek zorunda değilsiniz. Öğrenci evle ilgili bir zorluk anlattıysa önce onunla konuşun; mesajın evde ona zarar vermeyeceğinden emin değilseniz reddedin. |
 | `velionay.girdi` | Taslak için yalnızca takma ad, destek türü, önerilen adım ve görüşme tercihi kullanılır. |
 | `velionay.uretici.claude` | Taslağı hazırlayan: Claude (çevrimiçi hizmet) |
 | `velionay.uretici.yerel` | Taslağı hazırlayan: bu bilgisayardaki yapay zekâ |
 | `velionay.uretici.sablon` | Taslağı hazırlayan: hazır şablon |
 | `velionay.duzenle` | Mesajı düzenleyin |
-| `velionay.kontrol` | Göndermeden önce: Öğrencinin size özel anlattığı bir şey mesajda var mı? Mümkünse öğrenciye bu mesajdan önceden söz edin. |
+| `velionay.kontrol` | Göndermeden önce: Öğrencinin size özel anlattığı bir şey mesajda var mı? Mesaj evde onu zor durumda bırakabilir mi? Mümkünse öğrenciye bu mesajdan önceden söz edin. |
 | `velionay.onayla` | Onayla ve veliye göster |
 | `velionay.onayla.basarili` | Mesaj onaylandı. Veli portalında görünür. |
 | `velionay.reddet` | Reddet |
@@ -366,6 +382,9 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `velionay.dogrulayici` | Mesajda uygun olmayan bir ifade var: "{ifade}". Daha sade ve destekleyici bir ifadeyle değiştirin. |
 | `velionay.yanit` | Velinin yanıtı: {yanit} |
 | `velionay.yanit_yok` | Veli henüz yanıt vermedi. |
+
+> Karar bekliyor (g, inceleme Y3): Bugünkü planda aile konusu otomatik talep açıyor. Otomatik talep kaldırılırsa `velionay.otomatik` silinir.
+> Karar bekliyor (d): 18 yaşını doldurmuş öğrencinin velisine mesaj bugünkü planda ayrıca sınırlanmıyor; karar çıkarsa burada ve `riza-metinleri.md` B.0'da koşul yazılır.
 
 ## 12. Özet ve hedefler (rehber)
 | Anahtar | Metin |
@@ -395,11 +414,12 @@ Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikt
 | `ogrenci.istek.baslik` | Rehberimle görüşmek istiyorum |
 | `ogrenci.istek.aciklama` | Bir neden yazman gerekmez. İstersen kısa bir not bırakabilirsin. |
 | `ogrenci.istek.not` | Notun (isteğe bağlı) |
-| `ogrenci.istek.not.yardim` | Notunu rehber öğretmenin okur. Senin ya da bir başkasının zarar görebileceğini düşündüren bir şey yazarsan acil uyarı oluşur. |
-| `ogrenci.istek.not.yardim_rehbersiz` | İsteğini okuldaki bütün rehber öğretmenler adınla görür. Notunu ise seni üstlenen rehber öğretmen okur. Senin ya da bir başkasının zarar görebileceğini düşündüren bir şey yazarsan hepsine acil uyarı gider; uyarıda notun yazmaz. |
+| `ogrenci.istek.not.yardim` | Notunu rehber öğretmenin okur. Senin ya da bir başkasının zarar görebileceğini düşündüren bir şey yazarsan acil uyarı oluşabilir. Uyarı hemen görülmeyebilir, özellikle okul saatleri dışında. |
+| `ogrenci.istek.not.yardim_rehbersiz` | İsteğini okuldaki bütün rehber öğretmenler adınla görür. Notunu ise seni üstlenen rehber öğretmen okur. Senin ya da bir başkasının zarar görebileceğini düşündüren bir şey yazarsan hepsine acil uyarı gidebilir; uyarıda notun yazmaz. Uyarı hemen görülmeyebilir, özellikle okul saatleri dışında. |
 | `ogrenci.istek.gonder` | İsteği gönder |
 | `ogrenci.istek.basarili` | İsteğin iletildi. |
-| `ogrenci.istek.durum` | Gönderildi · Görüldü · Görüşme planlandı · Kapandı |
+| `ogrenci.istek.durum` | Gönderildi · Görüldü · Görüşme planlandı · Tamamlandı |
+| `ogrenci.istek.tamamlandi.yardim` | Yeniden konuşmak istersen her zaman yeni istek gönderebilirsin. (Koşul: durum "Tamamlandı", API değeri `kapandi`) |
 | `ogrenci.olcek.baslik` | Ölçeklerim |
 | `ogrenci.olcek.bos` | Şu anda doldurman istenen bir form yok. |
 | `ogrenci.gizlilik.baslik` | Gizlilik ve rıza |
@@ -438,15 +458,22 @@ Silinen ve kalan veriler `docs/04` 3.4 tablosuyla aynıdır. O tablo değişirse
 | `riza.durum.verildi` | İzin verdin: {tarih} | İzin verdiniz: {tarih} |
 | `riza.durum.yok` | İzin vermedin | İzin vermediniz |
 | `riza.durum.geri` | İznini geri çektin: {tarih} | İzninizi geri çektiniz: {tarih} |
-| `riza.bekleyen` | Velinin izni bekleniyor. O da izin verene kadar bu araç kullanılmaz. | Çocuğunuzun izni bekleniyor. O da izin verene kadar bu araç kullanılmaz. |
+| `riza.bekleyen` | Kararın kaydedildi. Bu araç yalnızca velin de izin verirse kullanılır. | Kararınız kaydedildi. Bu araç yalnızca çocuğunuz da izin verirse kullanılır. |
 | `riza.akustik.kosul` | Bu izin, ses kaydı izni varsa verilebilir. | Bu izin, ses kaydı izni varsa verilebilir. |
 | `riza.ver` / `riza.verme` | İzin veriyorum / İzin vermiyorum | İzin veriyorum / İzin vermiyorum |
 | `riza.geri.dugme` | İznimi geri çek | İznimi geri çek |
 | `riza.geri.hizmet` | İznini geri çekmen rehberinle görüşmeni ve alacağın desteği azaltmaz. | İzninizi geri çekmeniz çocuğunuzun alacağı desteği azaltmaz. |
 | `riza.geri.kalici` | Silinen veriler geri getirilemez. Sonra yeniden izin verirsen yalnızca yeni kayıtlar kullanılır. | Silinen veriler geri getirilemez. Sonra yeniden izin verirseniz yalnızca yeni kayıtlar kullanılır. |
-| `riza.geri.korunan` | Daha önce bir acil uyarı oluştuysa uyarı kaydı, vaka (takip) kaydı ve işlem kayıtları kalır. Bunlarda görüşmenin metni yer almaz. | Daha önce bir acil uyarı oluştuysa uyarı kaydı, vaka (takip) kaydı ve işlem kayıtları kalır. Bunlarda görüşmenin metni yer almaz. |
+| `riza.geri.korunan` | Daha önce bir acil uyarı oluştuysa adına kayıtlı olarak uyarının türü ve zamanı, vaka (takip) kaydı ve işlem kayıtları kalır. Görüşmenin yazısı bunlara kopyalanmaz; rehberinin yazdığı kısa açıklamalar bulunabilir. Bu kayıtların ne kadar saklanacağı henüz belirlenmedi. | Daha önce bir acil uyarı oluştuysa çocuğunuzun adına kayıtlı olarak uyarının türü ve zamanı, vaka (takip) kaydı ve işlem kayıtları kalır. Görüşmenin yazısı bunlara kopyalanmaz; rehber öğretmenin yazdığı kısa açıklamalar bulunabilir. Bu kayıtların ne kadar saklanacağı henüz belirlenmedi. |
 | `riza.geri.onay` | Geri çek ve sil | Geri çek ve sil |
 | `riza.geri.basarili` | İznin geri çekildi. Silme işlemi başladı. | İzniniz geri çekildi. Silme işlemi başladı. |
+
+**Sızıntıyı önleyen iki kural**
+- `riza.geri.korunan` her öğrenci ve veliye **her zaman aynı biçimde** gösterilir; uyarı veya vaka bulunup bulunmadığına göre değişmez. API bu ekrana uyarı veya vaka bilgisi göndermez.
+- `riza.bekleyen` 18 yaş altında, karşı taraf izin vermiş olsa da olmasa da, karar kaydedildikten sonra hep aynı görünür. Her taraf yalnızca **kendi** kararını görür; API karşı tarafın kararını döndürmez.
+
+> Karar bekliyor (f, inceleme Y7): Bugünkü planda silme, açık acil vaka olsa da hemen başlar. Silmenin ertelenmesi kabul edilirse `riza.geri.korunan` ve `riza.geri.basarili` **herkes için** değişir; kişiye özel erteleme iletisi gösterilmez.
+> Karar bekliyor (a, inceleme O1): Döküm, kart, akustik değer ve form yanıtlarının üst saklama süresi yok; belirlenirse bu bölüm ve `riza-metinleri.md` değişir.
 
 Onay penceresi sırası: başlık → ne silinir → ne kalır → `riza.geri.korunan` → `riza.geri.kalici` → `riza.geri.hizmet` → düğmeler (Vazgeç, Geri çek ve sil). Aşağıdaki listeler iki rolde ortaktır.
 
@@ -455,6 +482,14 @@ Onay penceresi sırası: başlık → ne silinir → ne kalır → `riza.geri.ko
 | `riza.geri.akustik_analiz` | Ses tonu analizi iznini geri çek | Ses tonu sonuçları, sesin olağan hâline ait karşılaştırma bilgisi ve duraksama ölçümleri. Rehber öğretmenin ekranındaki kartlar bu bilgiler olmadan yeniden hesaplanır. | Ses kayıtları (saklama süresi bitene kadar), adları gizlenmiş görüşme yazısı ve form yanıtları. |
 | `riza.geri.ses_kaydi` | Ses kaydı iznini geri çek | Ses kayıtları, gizlenen adların gerçek karşılıkları, ses tonu sonuçları, karşılaştırma bilgisi ve duraksama ölçümleri. Adları gizlenmiş görüşme yazısı ve ondan hazırlanan kartlar da silinir. Ses tonu analizi izni de sona erer. | Form yanıtları, hedefler, rehber öğretmenin onayladığı özetler ve yazılı notları. |
 | `riza.geri.olcek` | Form iznini geri çek | Form yanıtları ve puanları. | Görüşme verileri. |
+
+Üç türde de "Ne kalır" metninden sonra şu cümle gösterilir:
+
+| Anahtar | Öğrenci | Veli |
+|---|---|---|
+| `riza.geri.kalan_ortak` | Görüşme tarihlerin, görüşme isteklerin ve veline gönderilmiş mesajlar. | Görüşme tarihleri, size gönderilmiş mesajlar ve çocuğunuzun diğer kayıtları. |
+
+Onaylanmamış özet taslağının silinip silinmediği `docs/04` 3.4 tablosunda yazmıyor (inceleme O3). Tabloya eklenince `ses_kaydi` satırının silinenlerine "onaylanmamış özet taslakları" yazılır.
 
 `RIZA_SONRASI_METIN_SIL=false` ise `ses_kaydi` satırında "Adları gizlenmiş görüşme yazısı ve ondan hazırlanan kartlar da silinir." cümlesi yerine şu yazılır: "Adları gizlenmiş görüşme yazısı ve ondan hazırlanan kartlar analizden çıkarılır, ancak silinmez."
 

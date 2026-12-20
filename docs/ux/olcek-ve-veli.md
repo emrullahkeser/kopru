@@ -17,7 +17,7 @@ Nötr ad öğrenciyi etiketten korur ama içeriği gizlemez: hassas konular yön
 | `olcek.sure` | {madde_sayisi} soru var. Acele etmene gerek yok. |
 | `olcek.yonerge` | Bu bir sınav değil, doğru ya da yanlış yanıt yok. Her soruda sana en yakın seçeneği işaretle. |
 | `olcek.konular` | Bazı sorular sigara, alkol, madde kullanımı, okulu bırakma veya kendine zarar verme düşüncesi gibi hassas konularda olabilir. Zorlanırsan durup rehber öğretmeninle konuşabilirsin. |
-| `olcek.kim_gorur` | Yanıtlarını rehber öğretmenin görür. Senin ya da bir başkasının zarar görebileceğini düşündüren yanıtlarda acil uyarı oluşur. |
+| `olcek.kim_gorur` | Yanıtlarını rehber öğretmenin görür. Kendine zarar verme düşüncesiyle ilgili bazı yanıtlar acil uyarı oluşturabilir. Uyarı hemen görülmeyebilir. |
 | `olcek.kaydetme` | Yanıtların formu gönderdiğinde kaydedilir. Yarıda çıkarsan baştan başlaman gerekir. |
 | `olcek.basla` | Başla |
 | `olcek.ilerleme` | Soru {sira} / {toplam} |
@@ -51,7 +51,8 @@ Rehber ekranı: `olcek.kalite.guvenilir` "Yanıtlar tutarlı" · `olcek.kalite.s
 5. **Öğrencinin sözünü taşıma:** Görüşmede anlatılanlar, ses tonu, form sonucu ve vaka bilgisi yazılmaz. Olanak varsa öğrenciye mesajdan önceden söz edilir.
 6. **Tanı ve etiket yok.** Ortak doğrulayıcının yasakladığı sözcükler ("risk", "tehlike" ve tanı adları dahil) kullanılmaz.
 7. **Ek sorunu:** `{takma_ad}` sonra gerçek adla değişir; ek getirilmez. "{takma_ad} için", "{takma_ad} ile" gibi yapılar kullanılır.
-8. Acil vakada taslak yoktur; iletişimi rehber ve okulun koruma süreci yürütür.
+8. Açık acil vakada yapay zekâ taslağı yoktur. Veliyle iletişimden önce okulun koruma sürecine danışılır; istismar şüphesinde portaldan mesaj gönderilmez (`acil.llm_kapali.veli`).
+9. **Önce öğrencinin evdeki güvenliği:** Öğrenci evle ilgili bir zorluk anlattıysa mesajdan önce onunla konuşulur; mesajın ona zarar vermeyeceğinden emin olunmazsa gönderilmez.
 
 ## 5. Velinin hazır yanıtları
 Metinler `docs/04` 3.10 ile aynıdır; kodlar öneridir.
@@ -71,9 +72,9 @@ Her mesaj: selam + gövde + `{gorusme_cumlesi}` + kapanış.
 
 | `destek_turu` | `gorusmeye_davet` | `evde_konusma` | `okul_etkinligi` |
 |---|---|---|---|
-| `okula_uyum` | {takma_ad} için okulda kendini daha rahat hissedeceği bir düzen kurmak istiyoruz. Siz onu en iyi tanıyanlardansınız. Birlikte küçük bir plan yapmak için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için okul günlerini kolaylaştıracak küçük adımlar üzerinde çalışıyoruz. Bu hafta uygun bir akşam, okulda günün en güzel anını sorup yalnızca dinlemeniz iyi bir başlangıç olur. | {takma_ad} için okulda kendini rahat hissedeceği yeni ortamlar açmak istiyoruz. Okuldaki etkinliklerden hangisinin ilgisini çekebileceğini birlikte konuşup seçimi ona bırakabilirsiniz. |
-| `akran_iliskileri` | {takma_ad} için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Sizin gözlemleriniz bize yol gösterir. Birlikte konuşmak için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Bu hafta birlikte vakit geçirirken kimlerle neler yapmaktan hoşlandığını sorabilirsiniz. Öğüt vermeden dinlemeniz yeterli. | {takma_ad} için yaşıtlarıyla ortak ilgi alanlarında buluşabileceği ortamlar arıyoruz. Katılmak isteyebileceği bir okul etkinliğini birlikte seçmeniz güzel bir adım olur. |
-| `ders_motivasyonu` | {takma_ad} için derslere ilgisini destekleyecek bir çalışma düzeni planlıyoruz. Evdeki düzeni sizden dinlemek bize yardımcı olur. Bunun için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için derslere ilgisini destekleyecek küçük hedefler belirliyoruz. Bu hafta hangi konuyu öğrenmekten keyif aldığını sorabilir, gösterdiği çabayı fark ettiğinizi söyleyebilirsiniz. | {takma_ad} için öğrendiklerini kullanabileceği etkinlikler arıyoruz. Okuldaki kulüp ve etkinliklerden ilgisini çekeni birlikte konuşup seçimi ona bırakabilirsiniz. |
+| `okula_uyum` | {takma_ad} için okulda kendini daha rahat hissedeceği bir düzen kurmak istiyoruz. Siz onu en iyi tanıyanlardansınız. Birlikte küçük bir plan yapmak için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için okul günlerini kolaylaştıracak küçük adımlar üzerinde çalışıyoruz. Bu hafta uygun bir akşam, gününün nasıl geçtiğini sorup yalnızca dinlemeniz iyi bir başlangıç olur. | {takma_ad} için okulda kendini rahat hissedeceği yeni ortamlar açmak istiyoruz. Okuldaki etkinliklerden hangisinin ilgisini çekebileceğini birlikte konuşup seçimi ona bırakabilirsiniz. |
+| `akran_iliskileri` | {takma_ad} için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Sizin gözlemleriniz bize yol gösterir. Birlikte konuşmak için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Bu hafta birlikte vakit geçirirken neler yapmaktan hoşlandığını sorabilirsiniz. Öğüt vermeden dinlemeniz yeterli. | {takma_ad} için yaşıtlarıyla ortak ilgi alanlarında buluşabileceği ortamlar arıyoruz. Katılmak isteyebileceği bir okul etkinliğini birlikte seçmeniz güzel bir adım olur. |
+| `ders_motivasyonu` | {takma_ad} için derslere ilgisini destekleyecek bir çalışma düzeni planlıyoruz. Ona nasıl bir çalışma düzeninin iyi geldiğini sizden dinlemek bize yardımcı olur. Bunun için sizi kısa bir görüşmeye davet ediyorum. | {takma_ad} için derslere ilgisini destekleyecek küçük hedefler belirliyoruz. Bu hafta hangi konuyu öğrenmekten keyif aldığını sorabilir, gösterdiği çabayı fark ettiğinizi söyleyebilirsiniz. | {takma_ad} için öğrendiklerini kullanabileceği etkinlikler arıyoruz. Okuldaki kulüp ve etkinliklerden ilgisini çekeni birlikte konuşup seçimi ona bırakabilirsiniz. |
 
 **`{gorusme_cumlesi}`** yalnızca `gorusmeye_davet` satırında kullanılır. `gorusme_tercihi` değerleri planda tanımlı değil; öneri:
 
