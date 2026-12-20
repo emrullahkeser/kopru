@@ -44,6 +44,8 @@ class Kullanici(SQLModel, table=True):
     rol: Rol = Field(sa_type=secenek(Rol))
     gorunen_ad_sifreli: bytes = Field(repr=False)
     aktif: bool = True
+    # Artınca kullanıcının bütün oturumları kapanır.
+    oturum_surumu: int = 0
     olusturma: datetime = Field(default_factory=simdi, sa_type=UtcZaman)
 
 

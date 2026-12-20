@@ -20,6 +20,8 @@ class AnahtarDurumu(StrEnum):
 
 class DenetimEylemi(StrEnum):
     OGRENCI_GORUNTULEME = "ogrenci_goruntuleme"
+    OGRENCI_USTLENME = "ogrenci_ustlenme"
+    OGRENCI_BIRAKMA = "ogrenci_birakma"
     SES_DINLEME = "ses_dinleme"
     KASA_ACMA = "kasa_acma"
     RIZA_DEGISIKLIGI = "riza_degisikligi"

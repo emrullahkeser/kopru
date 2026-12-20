@@ -9,7 +9,7 @@ python-multipart==0.0.37   # ses yükleme
 pydantic==2.14.4
 pydantic-settings==2.16.4
 python-dotenv==1.2.4
-slowapi==0.1.10            # oran sınırlama
+limits==5.8.0              # oran sınırlama (slowapi değil: çalışma klasöründeki .env'i okur)
 
 # --- Veritabanı ---
 sqlmodel==0.0.51

@@ -17,7 +17,9 @@ _YAZMA = "kopru_yazma"
 @lru_cache
 def motor() -> Engine:
     # hide_parameters: hata iletileri ve günlükler sorgu değerlerini (metin, not) içermez.
-    yeni = create_engine(ayarlar().database_url, hide_parameters=True)
+    # max_overflow: bir istek okuma oturumu açıkken yazma işlemi de açabilir. Havuz sınırlı olsaydı
+    # istekler birbirinin bağlantısını beklerdi; sayıyı iş parçacığı havuzu zaten sınırlar.
+    yeni = create_engine(ayarlar().database_url, hide_parameters=True, max_overflow=-1)
     if yeni.dialect.name == "sqlite":
         Path(yeni.url.database).parent.mkdir(parents=True, exist_ok=True)
         event.listen(yeni, "connect", _sqlite_ayarla)

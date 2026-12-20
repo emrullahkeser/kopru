@@ -60,6 +60,9 @@ class Ayarlar(BaseSettings):
 
     jwt_secret: SecretStr
     jwt_expire_minutes: int = Field(default=60, ge=1)
+    oturum_maks_saat: int = Field(default=10, ge=1)
+    # Varsayılan güvenli; HTTP üzerinden LAN demosunda .env ile kapatılır.
+    cerez_guvenli: bool = True
     giris_maks_hatali_deneme: int = Field(default=5, ge=1)
 
     alan_sifreleme_anahtari: SecretStr

@@ -4,14 +4,18 @@ import sys
 from contextlib import asynccontextmanager
 
 import uvicorn
-from fastapi import FastAPI, Request
-from fastapi.exceptions import RequestValidationError
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from app.config import AyarHatasi, ayarlar
 from app.db import motor, tablolari_olustur
-from app.routers import sistem
+from app.hatalar import BuyukGovdeYaniti, HataKodu, belge, hatalari_bagla
+from app.routers import auth, rehber_ogrenciler, sistem
+from app.yetki import kapi, rotalari_denetle
+
+ROUTERLAR = (auth.router, rehber_ogrenciler.router, sistem.router)
+# Router başına uygulanır; ses yükleme router'ı kendi sınırıyla (SES_MAKS_MB) bağlanacak.
+GOVDE_SINIRI = 1024 * 1024
 
 
 @asynccontextmanager
@@ -21,19 +25,20 @@ async def _yasam(_: FastAPI):
     motor().dispose()
 
 
-async def _gecersiz_girdi(_: Request, hata: RequestValidationError) -> JSONResponse:
-    # Varsayılan yanıt gönderilen değeri (parola, not) geri yansıtır; yalnızca yer ve tür döner.
-    detay = [{"loc": h["loc"], "msg": h["msg"], "type": h["type"]} for h in hata.errors()]
-    return JSONResponse({"detail": detay}, status_code=422)
-
-
-async def _beklenmeyen_hata(_: Request, __: Exception) -> JSONResponse:
-    return JSONResponse({"detail": "Beklenmeyen bir hata oluştu."}, status_code=500)
-
-
 def uygulama_olustur() -> FastAPI:
     ayar = ayarlar()
-    uygulama = FastAPI(title="KÖPRÜ API", version="0.1.0", lifespan=_yasam, docs_url=None, redoc_url=None)
+    uygulama = FastAPI(
+        title="KÖPRÜ API",
+        version="0.1.0",
+        lifespan=_yasam,
+        docs_url=None,
+        redoc_url=None,
+        dependencies=[Depends(kapi)],
+        responses=belge(HataKodu.GECERSIZ_ISTEK, HataKodu.SUNUCU_HATASI),
+        # operationId = işlev adı; arayüz tipleri bu ada bağlıdır.
+        generate_unique_id_function=lambda rota: rota.name,
+    )
+    uygulama.add_middleware(BuyukGovdeYaniti)
     uygulama.add_middleware(
         CORSMiddleware,
         allow_origins=ayar.cors_origins,
@@ -41,9 +46,10 @@ def uygulama_olustur() -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Content-Type"],
     )
-    uygulama.add_exception_handler(RequestValidationError, _gecersiz_girdi)
-    uygulama.add_exception_handler(Exception, _beklenmeyen_hata)
-    uygulama.include_router(sistem.router)
+    hatalari_bagla(uygulama)
+    for router in ROUTERLAR:
+        rotalari_denetle(router)
+        uygulama.include_router(router, max_body_size=GOVDE_SINIRI)
     return uygulama
 
 
@@ -52,4 +58,11 @@ if __name__ == "__main__":
         ayar = ayarlar()
     except AyarHatasi as hata:
         sys.exit(str(hata))
-    uvicorn.run("app.main:uygulama_olustur", factory=True, host=ayar.api_host, port=ayar.api_port)
+    uvicorn.run(
+        "app.main:uygulama_olustur",
+        factory=True,
+        host=ayar.api_host,
+        port=ayar.api_port,
+        # Next.js, X-Forwarded-For üretmez ama istemcinin yazdığını aynen geçirir: gelen değer hep sahtedir.
+        proxy_headers=False,
+    )

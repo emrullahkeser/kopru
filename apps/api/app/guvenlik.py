@@ -1,8 +1,10 @@
 """Alan şifreleme (AES-256-GCM) ve parola özeti (Argon2id)."""
 
 import os
+import threading
 
 from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -13,6 +15,8 @@ _NONCE_BAYT = 12
 _ETIKET_BAYT = 16
 
 _parola = PasswordHasher()  # kütüphanenin Argon2id varsayılanları
+# Her doğrulama 64 MB bellek kullanır; eşzamanlı giriş denemeleri belleği doldurmasın.
+_parola_kapisi = threading.BoundedSemaphore(4)
 
 
 class SifreCozmeHatasi(Exception):
@@ -49,3 +53,11 @@ def alan_coz(paket: bytes, baglam: str) -> str:
 
 def parola_ozetle(parola: str) -> str:
     return _parola.hash(parola)
+
+
+def parola_dogrula(ozet: str, parola: str) -> bool:
+    with _parola_kapisi:
+        try:
+            return _parola.verify(ozet, parola)
+        except (VerificationError, InvalidHashError):
+            return False

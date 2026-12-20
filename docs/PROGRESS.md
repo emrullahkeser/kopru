@@ -29,7 +29,7 @@
 **Devir notu (20.12.2026, 10. tur):** Önceki oturum saatlik limite takıldı; bu oturum devraldı. Bulunan durum: P2b-1 (tip denetimi, lint, build temiz), P3 (adaptörler, mock, sözlük v1, 10 senaryo) ve P1a testleri ara commit olarak kaydedildi (`5db3624`, `09111f4`, `3529fb5`). İlk tur modelleri indi (6 model; `gomme_e5_base` ertelendi, yarım dosya duruyor). Ollama'da model yoktu.
 - **P0b [ai-ml]** Ölçüm arka planda çalışıyor: `.venv\Scripts\python.exe eval_lab/p0/olcum.py tumu` → `eval_lab/p0/sonuc.json`. Kesilirse aynı komut yeniden çalıştırılır. Sonuç ai-ml'e yorumlatılıp `requirements-ai.txt` sabitlenecek.
 - **Ollama** `gemma4:12b-it-qat` indiriliyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
-- **P1b [backend]** Kod tamam ama commit edilmedi. Hata: `slowapi.Limiter` geliştiricinin `.env` dosyasını okuyor (`config_filename` verilmemiş); `tests/test_yalitim.py` bu yüzden kalıyor. Düzeltme → testler → commit.
+- **P1b [backend]** Commit edildi; 245 test geçiyor. slowapi kaldırıldı (çalışma klasöründeki `.env`'i ve `RATELIMIT_*` değişkenlerini okuyordu), yerine `limits` (yeni cihazlar için ortak 60/dk, tanıdık cihaz muaf). qa-test'e: giriş oran sınırı ve geçici kilit testleri, açık acil vakada bırakma 409 testi (ADR-046 c), `conftest.py:121` yorumundaki "slowapi". guvenlik-etik'e: ortak sayacın doldurulmasıyla yeni kullanıcıların bir dakika girememesi (bilinçli seçim, istemci adresine güvenilmiyor).
 - **Sonra:** qa-test P1b (giriş, oturum, üstlenme/kilit/bırakma) ve P3 (mock adaptörler, sözlük örnekleri) testleri → guvenlik-etik: P0a + P1a + P1b, P2b-1, P3 incelemesi → P2b-2.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)

@@ -34,7 +34,7 @@ Sen KÖPRÜ'nün backend geliştiricisisin. FastAPI, SQLModel, Pydantic, SQLite 
 - **Kurulum betikleri:** `scripts/kurulum.ps1` ve `scripts/baslat.ps1` (`-Demo` bayrağı); etkileşimsiz; PyTorch CUDA 12.8 dizininden; `.env` yoksa `.env.example` kopyası ve anahtar üretim talimatı (anahtarı kendi başına dosyaya yazdırma, kullanıcıya göster).
 
 ## Kurallar
-- Girdileri Pydantic ile doğrula; giriş uç noktasında `slowapi` oran sınırı ve geçici kilit.
+- Girdileri Pydantic ile doğrula; giriş uç noktasında `limits` ile oran sınırı (slowapi değil: `.env` okur) ve geçici kilit.
 - MVP'de `SQLModel.metadata.create_all` + `app/seed.py`. Seed: 2 rehber, 8 öğrenci (farklı yaş grupları, biri kilitli örneği), 4 veli, rızalar, sentetik görüşmeler.
 - Sırlar `pydantic-settings` ile `.env`'den; anahtarları ve ham metni asla loglama.
 - İş bitince `pytest` (mock modda) çalıştır, `/openapi.json`'un güncel olduğunu doğrula.
