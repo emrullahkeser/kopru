@@ -65,7 +65,7 @@ Her adım `is` tablosunda bir kayıttır: `(gorusme_id, adim)` benzersiz anahtar
 | 7 | Referans çizgisi | sinyaller → sapma (z) | 3.1; kalibrasyon yetersizse akustik sapma hesaplanmaz |
 | 8 | Kart | bütün sinyaller → üç eksenli kart (`rubric_v1`) | 3.6 |
 | 9 | Özet taslağı | maskeli döküm → rehber için özet taslağı | Yalnızca yerel LLM (Ollama) → şablon; acil vakada çalışmaz; rehber düzenleyip onaylayınca öğrenciye görünür |
-| 10 | Saklama görevi | süresi dolan ses → silinir | Günlük görev; ses silinince kanıt kartında "ses süresi doldu" yazar |
+| 10 | Saklama görevi | süresi dolan ses → silinir; ders yılı sonunda döküm, kart, akustik değer ve form yanıtları silinir | Günlük görev; ses silinince kanıt kartında "ses süresi doldu" yazar; açık acil vakada silme vaka kapanınca (ADR-046 a, f) |
 
 ### 3.1 Kalibrasyon ve kişisel referans çizgisi (ADR-042)
 - İlk görüşmenin başında rehber 3-4 nötr soru sorar (ör. "Dün okuldan sonra ne yaptın?", "En sevdiğin yemek ne?"). Bu bölüm `tur=kalibrasyon` olarak işaretlenir; toplam 30-60 saniye öğrenci konuşması hedeflenir.
@@ -143,7 +143,7 @@ Koşullar birlikte sağlanmalı: (a) metin olumlu/nötr ifade ("iyiyim", "sorun 
 - RDÖ'nün intihar eğilimi alt boyutunda yüksek yanıt → acil durum yoluna (3.3) ve "uzmana yönlendirme" önerisine gider.
 
 ### 3.10 Veli onay akışı ve LLM zinciri (ADR-037)
-- Talep iki yolla doğar: rehber elle oluşturur, ya da kart "aile desteği" konusunu öncelikli öneriyle birlikte gösterdiğinde sistem `onay_bekliyor` talebi açar. Öğrencinin kapanmamış acil vakası varken otomatik talep açılmaz ve taslak uç noktası 409 döner (3.3).
+- Talebi her zaman rehber açar (ADR-046 g); kart "aile desteği" konusunu öne çıkarınca yalnızca öneri gösterir. Reşit öğrencide talep için öğrencinin izni gerekir (ADR-046 d). Öğrencinin kapanmamış acil vakası varken otomatik talep açılmaz ve taslak uç noktası 409 döner (3.3).
 - Taslak girdisi yalnızca yapılandırılmış alanlardır: `takma_ad`, `destek_turu` (ör. okula uyum, akran ilişkileri, ders motivasyonu), `onerilen_adim_turu` (görüşmeye davet, evde konuşma önerisi, okul etkinliği), `gorusme_tercihi`. Döküm ve sinyal değerleri gitmez.
 - Zincir: `LLM_SAGLAYICI_SIRASI=claude,yerel,sablon`. Claude: `anthropic` SDK, `claude-opus-5-5`, structured outputs (Pydantic şeması), `stop_reason` kontrolü, `LLM_TIMEOUT_SECONDS`; hata, ret veya şema hatasında sonraki katman. Yerel: Ollama `/api/chat`, `format` = JSON şeması. Şablon: Jinja2.
 - Ortak doğrulayıcı: şema, uzunluk, yasaklı kelime (teşhis, suçlama, "yalan", "risk", "tehlike"), Türkçe. Sonuç `uretici` alanına yazılır.
@@ -201,7 +201,7 @@ denetim_log(id, kisi_id, eylem, hedef, zaman, onceki_ozet, ozet)            -- g
 |---|---|---|---|
 | `POST /auth/giris`, `POST /auth/cikis`, `GET /auth/ben` | hepsi | M2 | JWT httpOnly çerez; oran sınırı |
 | `GET /rehber/ogrenciler` | rehber | M3 | `durum: benim / bos / kilitli`; kilitlide rehber adı yok |
-| `POST /rehber/ogrenciler/{id}/ustlen` · `POST .../birak` | rehber | M3 | Atomik; kilitliyse 409 |
+| `POST /rehber/ogrenciler/{id}/ustlen` · `POST .../birak` | rehber | M3 | Atomik; kilitliyse 409; açık acil vakada bırakma 409 (ADR-046 c) |
 | `GET /rehber/ogrenciler/{id}` | atanmış rehber | M3, M5 | Görüşmeler, referans durumu, ölçekler, hedefler |
 | `GET /rehber/ogrenciler/{id}/trend` | atanmış rehber | M14 | Görüşme bazında sapmalar (akustik, duraksama, konular) |
 | `POST /rehber/gorusmeler` · `POST /rehber/gorusmeler/{id}/ses` | atanmış rehber | M4, M6 | Rıza denetimi; dosya doğrulama; iş kuyruğa düşer |

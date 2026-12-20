@@ -269,3 +269,18 @@
   9. **Küçük düzeltmeler:** öğrenci ölçeği nötr ekran adıyla görür; plan belgelerinin sahibi orkestratör; iş paketleri tek personaya bölünür; Python 3.13; kütüphane telemetrisi kapatılır ve P0'da doğrulanır.
 - **Değerlendirilen ve reddedilen:** Öğrenci başına tek DEK (yalnızca akustik rıza çekildiğinde crypto-shredding yapılamaz). Ham metni işler arasında şifreli dosyayla taşımak (ham metnin diske hiç yazılmaması daha basit ve denetlenebilir; bedeli, yeniden denemede yazıya çevirmenin tekrarlanması).
 - **Sonuçlar:** Rehbersiz öğrencinin acil uyarısında adı bütün rehberlere görünür; bu, yedek rehbere yükseltme gibi, ADR-040 görünürlük kuralının bilinçli bir istisnasıdır. Acil uyarı ve vaka kayıtlarının rıza geri çekildikten sonraki saklama süresi gerçek alanda hukukçuya sorulacak.
+
+## ADR-046: P2a'nın açtığı yedi kullanıcı kararı
+**Tarih:** 20.12.2026 · **Durum:** Kabul (kullanıcı yedi önerinin hepsini onayladı)
+
+| # | Karar | Etkilediği paket |
+|---|---|---|
+| a | Döküm, kart, akustik değer ve form yanıtları ders yılı sonunda silinir; süre `VERI_SAKLAMA_SONU` ile ayarlanabilir. Ses için `SES_SAKLAMA_GUN` ayrıca geçerlidir. | P4a, P4b |
+| b | Atanmış rehberi olmayan öğrencinin acil uyarısı biri üstlenene kadar bütün etkin rehberlerde açık kalır (yalnızca uyarı; ADR-045 ile uyumlu). | P7a |
+| c | Öğrencinin kapanmamış acil vakası varken rehber öğrenciyi bırakamaz (`POST .../birak` 409). | P1b, P7a |
+| d | 18 yaşını doldurmuş öğrencinin velisine mesaj yalnızca öğrencinin izniyle gider; izin yoksa veli talebi açılamaz. | P4a, P8a |
+| e | Acil kural rehber olarak etiketlenen bölümlerde de çalışır. Konuşmacı etiketi kesin değilse veya eşleşme rehber bölümündeyse uyarıya "konuşmacıyı kontrol edin" notu eklenir; uyarı düşürülmez. | P5b |
+| f | Açık acil vaka varken ses rızası geri çekilirse işleme hemen durur; silme (crypto-shredding) vaka kapanınca yapılır ve bu bekleme denetim kaydına yazılır. Gerçek alanda hukukçuya sorulacak. | P4a |
+| g | Veli talebi kendiliğinden açılmaz; talebi her zaman rehber açar. Kart yalnızca "aile desteği düşünülebilir" önerisi gösterir. | P8a |
+
+**Gerekçe:** Kaçırmak yanlış alarmdan pahalıdır (b, e); acil süreçte veri ve sorumluluk kopmamalıdır (c, f); reşit öğrencinin özerkliği (d); veliye giden her şeyin bir insan kararıyla başlaması (g, kural 3).
