@@ -24,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1 -Gercek
 | Veli | `veli1` (Defne), `veli2` (Mert) | `kopru-veli-demo` |
 | Öğrenci | `ogrenci1` (Defne), `ogrenci2` (Mert) | `kopru-ogrenci-demo` |
 
-## Model mimarisi (hedef sürüm)
+## Kullanılan modeller
 
 | Görev | Model |
 |---|---|
