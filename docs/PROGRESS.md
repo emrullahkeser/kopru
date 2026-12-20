@@ -21,24 +21,24 @@
 - [x] İlk araştırma (`docs/01`), eski kapsamın planlaması (`docs/arsiv/`)
 - [x] Yeni kapsamın planı: `docs/00`, `03`-`08`, `10`, `11`, `REQUIREMENTS.md`, `CLAUDE.md`, ADR-032 - ADR-044, personalar, `.env.example`, `requirements*.txt`
 - [x] Geçiş denetimi (`docs/10` B) ve ADR-045 düzeltmeleri
+- [x] **P0a Sanal ortam ve PyTorch** (20.12.2026): Python 3.13.14, torch/torchaudio 2.11.0+cu128, torchcodec 1.0.0, ctranslate2 4.9.4, `av` 18.1.1 (19.x faster-whisper 1.2.1 ile uyumsuz). GPU hesabı CPU ile eşleşiyor, `pip check` temiz. `scripts/kurulum.ps1` (`-YapayZeka`, `-EnvAtla`) çalışıyor; `-YapayZeka` ile tek seferde sıfırdan kurulum ve gerçek web/seed dalları henüz sınanmadı. `guvenlik-etik` incelemesi P0b ile birlikte yapılacak.
 
 ## Süren
-- **P0a [backend] Sanal ortam ve PyTorch.** Dosyalar: `.venv/` (git dışı), `scripts/kurulum.ps1`, `requirements.txt`, `requirements-ai.txt`. İlk komut: `python -m venv .venv` (Python 3.13). Bitti sayılması için: `torch.cuda.is_available()` doğru ve GPU'da gerçek bir işlem çalışıyor.
+- **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/` (ölçüm betiği), `data/modeller/` (git dışı). Sonuçlar (VRAM, süre, model ve revizyon seçimi, telemetri) bu dosyaya yazılacak.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)
-1. **P0b [ai-ml] Modeller ve GPU duman testi:** Silero VAD, faster-whisper (GPU), emotion2vec+ (FunASR), Türkçe NER ve konuşmacı gömme adayı. Her biri için VRAM ve dakika başına süre → bu dosyaya. Erişim onayı isteyenler (pyannote, Bilge) ve Ollama, kullanıcı hazırlayınca. Kütüphane telemetrisi denetimi. Sorun çıkarsa `docs/06` T1-T2.
-2. **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1).
-3. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
-4. **P2a [urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri, ölçeklerin öğrenci ekran adları (M4, M5, M12, M15 metinleri).
-5. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
-6. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
-7. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
-8. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
-9. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
-10. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
-11. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
-12. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
-13. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
+1. **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1).
+2. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
+3. **P2a [urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri, ölçeklerin öğrenci ekran adları (M4, M5, M12, M15 metinleri).
+4. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
+5. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
+6. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
+7. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
+8. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
+9. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
+10. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
+11. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
+12. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
 
 Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışır (`CLAUDE.md` 2).
 
@@ -56,6 +56,7 @@ Ayrıntılı liste: `docs/10` A bölümü. Özet:
 - **GitHub uzak deposu:** bağlanmayacak; push yok (kullanıcı kararı, 19.12.2026).
 
 ## Notlar
+- **Yapay zekâ kodu için teknik kurallar (P0a ölçümü):** (1) ctranslate2/faster-whisper GPU'da kullanılmadan önce aynı süreçte `import torch` yapılır, yoksa `cublas64_12.dll` bulunamaz. (2) Sesler `av` veya `soundfile` ile bellekte çözülür; torchcodec dosya açamıyor (paylaşımlı FFmpeg DLL'i yok), bu yüzden pyannote ve torchaudio'ya dosya yolu verilmez. (3) Seed `apps/api` klasöründen `python -m app.seed` ile çalışır; `.env` ve `DATABASE_URL` depo köküne göre çözülmelidir.
 - "Avenox" = Avenor (kullanıcı teyidi, 19.12.2026).
 - Hackathon kuralları önceden geliştirmeyi kısıtlamıyor (kullanıcı teyidi, 19.12.2026). Kullanıcı kodlamayı sıfırdan açılan bir Claude Code oturumuyla yapacak ve oturumun yarıda kesilmemesini önemsiyor (`docs/11`).
 - Kullanıcı önceliği: yenilikçilik, çözülen sorunun gerçekliği ve arkasındaki mühendislik; sunumda gerçek sayısal veri ve istatistiksel analiz.

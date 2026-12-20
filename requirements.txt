@@ -1,4 +1,4 @@
-# KÖPRÜ çekirdek bağımlılıkları (Python 3.12+; bu makinede 3.13)
+# KÖPRÜ çekirdek bağımlılıkları (Python 3.13)
 # Demo/mock modu yalnızca bu dosyayla çalışır. GPU'lu yapay zekâ bileşenleri: requirements-ai.txt
 # Sürümler 19.12.2026'da sabitlenmişti; yeni eklenenler 20.12.2026 PyPI son sürümleri. P0 paketi `pip install --dry-run` ile doğrular.
 
@@ -22,7 +22,7 @@ cryptography==51.0.1       # AES-GCM, zarf şifreleme
 
 # --- Ses (çekirdek, CPU) ---
 soundfile==0.14.0
-av==19.1.0                 # MP3/M4A/WEBM çözümleme (faster-whisper de kullanır)
+av==18.1.1                 # MP3/M4A/WEBM çözümleme; 19.x, faster-whisper 1.2.1 decode_audio ile uyumsuz (metadata_errors kaldırıldı)
 numpy==2.5.5
 
 # --- Analiz ve doğrulama laboratuvarı ---
