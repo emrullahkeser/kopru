@@ -22,13 +22,14 @@
 - [x] Yeni kapsamın planı: `docs/00`, `03`-`08`, `10`, `11`, `REQUIREMENTS.md`, `CLAUDE.md`, ADR-032 - ADR-044, personalar, `.env.example`, `requirements*.txt`
 - [x] Geçiş denetimi (`docs/10` B) ve ADR-045 düzeltmeleri
 - [x] **P0a Sanal ortam ve PyTorch** (20.12.2026): Python 3.13.14, torch/torchaudio 2.11.0+cu128, torchcodec 1.0.0, ctranslate2 4.9.4, `av` 18.1.1 (19.x faster-whisper 1.2.1 ile uyumsuz). GPU hesabı CPU ile eşleşiyor, `pip check` temiz. `scripts/kurulum.ps1` (`-YapayZeka`, `-EnvAtla`) çalışıyor; `-YapayZeka` ile tek seferde sıfırdan kurulum ve gerçek web/seed dalları henüz sınanmadı. `guvenlik-etik` incelemesi P0b ile birlikte yapılacak.
+- [x] **P2a Menü ve metinler** (20.12.2026): `apps/web/lib/menu.ts`, `docs/ux/` (5 dosya). `guvenlik-etik` incelemesi başladı.
 
 ## Süren
 Kullanıcı kararı (20.12.2026): model indirmeleri sürerken geliştirme paralel ilerler. Aynı anda yürüyen paketler ayrı sahiplik alanlarında kalır; her biri bitince ayrı test, inceleme ve commit görür.
 - **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/`, `data/modeller/` (git dışı). İlk tur 6 modele (~6,4 GB) daraltıldı; yedekler yalnızca gerekirse iner. İndirme kesilirse: `.venv\Scripts\python.exe eval_lab/p0/olcum.py indir` kaldığı yerden sürer.
-- **Ollama kurulumu [orkestratör]:** winget ile iniyor; ardından `gemma4:12b-it-qat` (7,2 GB), yetersizse `qwen3.5:9b`.
 - **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1). Dosyalar: `apps/api/` (ai-ml alanları ve `tests/` hariç).
-- **P2a [urun-ux]** Menü, rıza, kalibrasyon, kart ve acil metinleri. Dosyalar: `docs/ux/`, `apps/web/lib/menu.ts`.
+- **P2b-1 [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol yerleşimleri, menü, `/api` yeniden yazma. API'ye bağlı ekranlar (giriş, öğrenci listesi) ve tip üretimi P1b'den sonra (P2b-2). Dosyalar: `apps/web/`.
+- **Ollama** 0.40.24 kurulu, yalnızca 127.0.0.1'i dinliyor; `gemma4:12b-it-qat` iniyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
 - **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar, sentetik senaryolar, acil ve mecaz sözlüğü. Dosyalar: `apps/api/app/ai/`, `apps/api/app/services/acil/sozluk/`, `eval_lab/senaryolar/`.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)
@@ -46,7 +47,6 @@ Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışı
 
 ## Engeller ve açık sorular
 Ayrıntılı liste: `docs/10` A bölümü. Özet:
-- **Ollama kurulu değil** (A1.5); kurulana kadar yerel LLM yerine şablon.
 - **GPU uyumu doğrulanmadı** (RTX 5070 Ti, CUDA 12.8; P0).
 - **Hugging Face erişim onayları:** pyannote ve Bilge-embedding-1B (A2.1).
 - **Veri seti ve model lisansları** (A2.3, A2.4; `docs/kullanici-verileri/veri-lisanslari.md`).
@@ -56,6 +56,8 @@ Ayrıntılı liste: `docs/10` A bölümü. Özet:
 - **Claude Code izinleri** kullanıcı tarafından ayarlanacak (A1.8).
 - **Açık tasarım sorusu (P3'ten önce):** Acil kural rehber olarak etiketlenen bölümlerde de çalışsın mı? Rehberin "kendine zarar vermeyi düşündün mü?" sorusu yanlış alarm üretir; yanlış etiketlenmiş öğrenci bölümünü atlamak ise kaçırmaya yol açar.
 - **GitHub uzak deposu:** bağlanmayacak; push yok (kullanıcı kararı, 19.12.2026).
+- **P2a'nın bulduğu kullanıcı kararları (öneri parantezde):** (a) Döküm, kart, akustik değer ve form yanıtlarının üst saklama süresi (öneri: ders yılı sonu, ayarlanabilir). (b) Rehbersiz öğrencinin acil uyarısı üstlenilene kadar herkeste açık kalsın mı (öneri: evet). (c) Açık acil vaka varken öğrenciyi bırakma (öneri: engelle). (d) 18 yaşını doldurmuş öğrencinin velisine mesaj (öneri: yalnızca öğrencinin izniyle).
+- **P2a'nın bulduğu teknik açıklar (ilgili paketin özetine eklenir):** ADR-039 süre dolunca akustik veriyi de silerken `docs/04` yalnızca sesi siliyor (P4a); `duraksama_oncesi_sn` akustik rıza yoksa boş kalmalı (P4b); rıza uçları saklama günü ve acil süresini, öğrenci detayı rıza durumunu döndürmeli (P4a); vaka gerekçesi gibi serbest alanlar maskelenmeli (P5b, P7a); kalibrasyon ayrı kayıt mı görüşmenin bölümü mü ve `notr_acilis` ucu (P4b); eksik uçlar: öğrencinin isteğinin durumu, velinin çocuk listesi, atanmış rehberin adı, tekrar doldurma daveti (P7a, P8a); `gorusme_tercihi`, `yanit_kodu` değerleri ve "aile" konusunun `destek_turu` karşılığı (P8a); 60 dakikalık oturumda uzun form kaybı (P1b, P8b).
 
 ## Notlar
 - **Yapay zekâ kodu için teknik kurallar (P0a ölçümü):** (1) ctranslate2/faster-whisper GPU'da kullanılmadan önce aynı süreçte `import torch` yapılır, yoksa `cublas64_12.dll` bulunamaz. (2) Sesler `av` veya `soundfile` ile bellekte çözülür; torchcodec dosya açamıyor (paylaşımlı FFmpeg DLL'i yok), bu yüzden pyannote ve torchaudio'ya dosya yolu verilmez. (3) Seed `apps/api` klasöründen `python -m app.seed` ile çalışır; `.env` ve `DATABASE_URL` depo köküne göre çözülmelidir.
