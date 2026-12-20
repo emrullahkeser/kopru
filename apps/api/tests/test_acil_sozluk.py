@@ -232,7 +232,9 @@ def test_mecaz_kayitlari(veri):
     assert d["kayitlar"]
     gorulen = Counter()
     for i, k in enumerate(d["kayitlar"]):
-        assert set(k) == {"kod", "tur", "kalip", "suzebilir", "aciklama", "ornek"}, i
+        assert {"kod", "tur", "kalip", "suzebilir", "aciklama", "ornek"} <= set(k) <= {
+            "kod", "tur", "kalip", "suzebilir", "aciklama", "ornek", "karsi_ornek"
+        }, (i, sorted(k))
         assert re.fullmatch(r"(MZ|AG)-\d{2}", k["kod"]), k["kod"]
         assert k["tur"] in ("mecaz", "baglam", "agiz"), k["tur"]
         assert all(isinstance(k[a], str) and k[a].strip() for a in ("tur", "kalip", "aciklama", "ornek"))
@@ -243,6 +245,84 @@ def test_mecaz_kayitlari(veri):
         gorulen[" ".join(k["kalip"].split())] += 1
     assert not [k for k, n in gorulen.items() if n > 1], "yinelenen mecaz kalıbı"
     _secenekleri_dogrula(d["bozucular"], "mecaz.bozucular")
+
+
+def test_karsi_ornek_bicimi(veri):
+    """README: `karsi_ornek` = [{"cumle": str, "uyari": [kural_kodu, ...]}]; kodlar kaliplar.json'da tanımlı."""
+    kodlar = {k["kural_kodu"] for k in veri["kaliplar"]["kaliplar"]}
+    cumleler = Counter()
+    for k in veri["mecaz"]["kayitlar"]:
+        if "karsi_ornek" not in k:
+            continue
+        assert isinstance(k["karsi_ornek"], list) and k["karsi_ornek"], k["kod"]
+        for o in k["karsi_ornek"]:
+            assert isinstance(o, dict) and set(o) == {"cumle", "uyari"}, (k["kod"], o)
+            assert isinstance(o["cumle"], str) and o["cumle"].strip(), k["kod"]
+            assert isinstance(o["uyari"], list) and o["uyari"], (k["kod"], o["cumle"])
+            assert all(isinstance(u, str) for u in o["uyari"])
+            assert len(o["uyari"]) == len(set(o["uyari"])), (k["kod"], o["cumle"])
+            bilinmeyen = set(o["uyari"]) - kodlar
+            assert not bilinmeyen, f"{k['kod']}: karşı örnekte tanımsız kural {bilinmeyen}"
+            assert o["cumle"] != k["ornek"], f"{k['kod']}: karşı örnek, süzülmesi gereken örnekle aynı"
+            cumleler[o["cumle"]] += 1
+    assert not [c for c, n in cumleler.items() if n > 1], "yinelenen karşı örnek"
+
+
+# README: AG-.. (ağız) kayıtlarında karşı örnek zorunlu değil.
+KARSI_ORNEK_MUAF = {"AG-01"}
+
+
+def test_her_mecaz_kodunda_karsi_ornek_var(veri):
+    """Her kayıt kodunun (aynı kodlu satırlar birlikte) en az bir karşı örneği vardır."""
+    sayac: Counter[str] = Counter()
+    for k in veri["mecaz"]["kayitlar"]:
+        sayac[k["kod"]] += len(k.get("karsi_ornek", []))
+    eksik = sorted(kod for kod, n in sayac.items() if n == 0 and kod not in KARSI_ORNEK_MUAF)
+    assert not eksik, f"karşı örneği olmayan mecaz kayıtları: {eksik}"
+
+
+def test_kz01_yalniz_mz06_ile_suzulebilir(veri):
+    """README 5. bölüm ek kuralı ve inceleme K1: "kendimi öldür..." yalnızca MZ-06 ile süzülür."""
+    suzenler = {k["kod"] for k in veri["mecaz"]["kayitlar"] if "KZ-01" in k["suzebilir"]}
+    assert suzenler <= {"MZ-06"}, f"KZ-01'i süzebilen yetkisiz kayıt: {sorted(suzenler - {'MZ-06'})}"
+    mz06 = [k for k in veri["mecaz"]["kayitlar"] if k["kod"] == "MZ-06"]
+    assert mz06 and all(k["suzebilir"] == ["KZ-01"] for k in mz06)
+
+
+def test_mecaz_kaliplarinda_serbest_ara_kelime_yok(veri):
+    """README `mecaz.json` `kalip`: bağlam kelimesi ile mağdur/eylem arasına `~N` konmaz."""
+    serbest = [
+        (k["kod"], k["kalip"]) for k in veri["mecaz"]["kayitlar"] if any(re.fullmatch(r"~\d+", o) for o in k["kalip"].split())
+    ]
+    assert not serbest, f"~N içeren mecaz kalıpları: {serbest}"
+
+
+def test_eslesme_ici_bozucular(veri):
+    d = veri["mecaz"]
+    assert "eslesme_ici_bozucular" in d
+    deger = d["eslesme_ici_bozucular"]
+    assert isinstance(deger, str) and deger.strip()
+    _secenekleri_dogrula(deger, "eslesme_ici_bozucular")
+    secenekler = deger.split("|")
+    assert len(secenekler) == len(set(secenekler))
+    # Benzetme ve fail kelimeleri süzmeyi engellemeli (README 5. bölüm, koşul 5)
+    assert "gibi" in secenekler
+    assert any(s.startswith("şoför") for s in secenekler)
+
+
+def test_readme_rehber_bolumleri_kurali():
+    """ADR-046 (e): acil kural rehber bölümlerinde de çalışır; açık karar kapanmış olmalı."""
+    metin = (SOZLUK / "README.md").read_text(encoding="utf-8")
+    assert re.search(r"^## Rehber bölümleri \(ADR-046 e\)", metin, re.M)
+    assert not re.search(r"^#+ .*Açık karar", metin, re.M), "README'de 'Açık karar' bölümü duruyor"
+    bolum = metin.split("## Rehber bölümleri", 1)[1].split("\n## ", 1)[0]
+    assert "bütün bölümlerde" in bolum
+    for etiket in ("`ogrenci`", "`rehber`", "`bilinmiyor`"):
+        assert etiket in bolum
+    assert "Konuşmacıyı kontrol edin" in bolum
+    assert "düşürülmez" in metin
+    # Eski A/B seçeneği kalmamalı
+    assert "Öneri: B" not in metin
 
 
 # --- yazim.json ---

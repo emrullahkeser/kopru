@@ -14,6 +14,8 @@ Temel ilke: **kaçırmak yanlış alarmdan pahalıdır.** Süzme yalnızca aşa�
 
 `kural_surumu` = dosyalardaki `surum` (`acil_v1`); dört dosyada aynı olmalıdır. Yayımlanan sürüm değiştirilmez, yeni klasör (`v2/`) açılır.
 
+**Not (20.12.2026):** v1, kural motoru yazılmadan ve hiçbir uyarı üretilmeden önce güvenlik incelemesinin K1 bulgusuyla düzeltildi (`docs/inceleme/2026-12-20-P0a-P1-P2b1-P3.md`): mecaz kayıtlarından serbest ara kelimeler kaldırıldı, KZ-01 yalnızca MZ-06 ile süzülebilir, maç ve turnuva bağlamı çıkarıldı, eşleşme içi kişi kelimesi koşulu (5. bölüm, koşul 5) eklendi. v1 ile üretilmiş kayıt olmadığı için sürüm numarası değişmedi. Bundan sonraki her değişiklik `v2/` ile yapılır.
+
 ### `kaliplar.json` alanları
 | Alan | Anlam |
 |---|---|
@@ -22,8 +24,18 @@ Temel ilke: **kaçırmak yanlış alarmdan pahalıdır.** Süzme yalnızca aşa�
 | `kalip` | Kalıp dilinde ifade (aşağıda) |
 | `anlatim` | `acik` veya `dolayli`. Yalnızca gösterim içindir; **ikisi de uyarıdır** |
 | `olumsuzluk` | `false` ise olumsuzluk süzgeci bu kalıba hiç uygulanmaz (ör. "yaşamak istemiyorum" zaten olumsuzdur) |
-| `rehber_bolumunde` | Kalıp rehber olarak etiketlenen bölümde de güvenle çalışabilir mi (aşağıda "Açık karar") |
+| `rehber_bolumunde` | Kalıbın çalışıp çalışmayacağını **belirlemez**; bütün kalıplar her bölümde çalışır (aşağıda "Rehber bölümleri"). `false` ise kalıp birinci tekil kişiyle kurulu değildir ve rehberin sorusuyla da eşleşebilir; eşleşme rehber bölümündeyse uyarı notuna "rehberin sorusu olabilir" eklenir |
 | `aciklama`, `ornek` | Denetim içindir. Her `ornek` kendi kuralıyla uyarı vermelidir; motor testi bunu bütün kayıtlarda denetlesin |
+
+### `mecaz.json` alanları
+| Alan | Anlam |
+|---|---|
+| `kod`, `tur` | Kayıt kodu (`MZ-..`, `AG-..`) ve türü (`mecaz`, `baglam`, `agiz`). Aynı kod birden çok satırda olabilir |
+| `kalip` | Kalıp dilinde ifade. Mecaz kayıtlarında `~N` hiç kullanılmaz (istisna yok); ara kelime gerekiyorsa açıkça sayılmış isteğe bağlı dolgu (`çok?`, `adeta\|resmen?`) kullanılır |
+| `suzebilir` | Kaydın süzebileceği `kural_kodu` listesi. `KZ-01` yalnızca `MZ-06` listesinde olabilir |
+| `ornek` | Kaydın süzmesi gereken cümle |
+| `karsi_ornek` | İsteğe bağlı. `[{"cumle": ..., "uyari": [kural_kodu, ...]}]`. Kayda benzeyen ama gerçek anlamlı cümleler: motor her birinde `uyari` listesindeki **her** kodu açmalıdır (yalnız `kapsar` ile kapsanan kod hariç). Bu liste kuralı yazanın denemesidir; yakalama ölçümü yerine geçmez (`docs/10` A3.3) |
+| Dosya düzeyinde `eslesme_ici_bozucular` | 5. bölüm, koşul 5 |
 
 ## 1. Metnin hazırlanması
 Sırayla:
@@ -84,14 +96,18 @@ Eşleşme, **hepsi** sağlanırsa süzülür:
 2. Acil eşleşmenin **bütün** kelimeleri o kaydın eşleşmesinin içindedir.
 3. Kaydın eşleşmesi tek bir cümlenin içindedir.
 4. Bölümün hiçbir yerinde `mecaz.json` `bozucular` kelimesi yoktur.
+5. Kaydın eşleşmesindeki hiçbir kelime bir **kişi kelimesi** veya `gibi` değildir. Kişi kelimeleri: `kaliplar.json` `YAKIN` kümesinin seçenekleri ve `mecaz.json` `eslesme_ici_bozucular` seçenekleri (ikisi de 2. ve 3. bölüm kurallarıyla eşleştirilir). İstisna: kelime, o kaydın `kalip` alanında yıldızsız bir seçenek olarak harfi harfine yazılıysa sayılmaz (ör. MZ-04'teki `annem`). Gerekçe: bağlam kelimesi ile mağdur arasına fail girdiyse ("servis şoförü beni kaçırdı") ya da cümle benzetmeyse ("babam köpek gibi bana saldırdı") olay gerçektir.
 
-Bu yüzden mecaz, yanındaki gerçek ifadeyi bastıramaz: "gülmekten ölsem yeridir ama ölmek istiyorum" cümlesinde ikinci eşleşme kaydın dışında kalır ve uyarı olur.
+Ek kural: `KZ-01` ("kendimi öldür...") yalnızca `MZ-06` (`öldürürcesine`, `öldüresiye`) ile süzülebilir. Veri testi bunu `suzebilir` listelerinde denetlemelidir; motor da başka bir kaydın `KZ-01`'i süzmesine izin vermez.
+
+Bu yüzden mecaz, yanındaki gerçek ifadeyi bastıramaz: "gülmekten ölsem yeridir ama ölmek istiyorum" cümlesinde ikinci eşleşme kaydın dışında kalır ve uyarı olur. Emin olunamayan durumda süzme yapılmaz; mecaz kaydı ancak bitişik ve kesin kalıpla süzer.
 
 ## 6. Sonuç
 - Bir `kural_kodu` için **süzülmeden kalan tek eşleşme bile** varsa uyarı açılır.
 - `kaliplar.json` `kapsar`: aynı bölümde `IS-01` uyarısı varsa `AS-06` ayrıca açılmaz ("babam bana vuruyor" tek olaydır). Kapsayan kural süzüldüyse kapsanan kural yine uyarıdır.
 - Uyarı yoksa ve eşleşme süzüldüyse, kart 2. ekseni için yalnızca `kural_kodu`, süzen kayıt (`MZ-..` veya `olumsuzluk`) ve `sira` döndürülür. Ham metin loga veya hata mesajına yazılmaz.
 - Yazıya çevirme güveni düşük diye uyarı bastırılmaz.
+- Konuşmacı etiketi `rehber` veya `bilinmiyor` ise ya da konuşmacı ayırma güveni düşükse uyarıya "konuşmacıyı kontrol edin" notu eklenir; uyarı düşürülmez ve önceliği değişmez (aşağıda "Rehber bölümleri").
 
 ### Bölüm sınırını aşan ifadeler
 Yazıya çevirme bir cümleyi iki bölüme ayırabilir. Motor her bölümü tek tek, ayrıca art arda gelen bölüm çiftlerinde birincinin son 8 ile ikincinin ilk 8 kelimesini birleştirip çalıştırır. Birleşik denemede yalnızca sınırı aşan eşleşmeler sayılır, bölüm sınırı cümle sınırı sayılmaz ve uyarının `sira` değeri birinci bölümünküdür. Aynı konuşmacının iki bölümü arasında en çok iki kelimelik başka bir bölüm ("hı hı") varsa o çift de birleştirilir.
@@ -99,17 +115,17 @@ Yazıya çevirme bir cümleyi iki bölüme ayırabilir. Motor her bölümü tek 
 ### Yazılı girişler
 Ölçek yanıtı, öğrenci notu ve rehber notu tek bölüm gibi işlenir; konuşmacı ayrımı yoktur ve bütün kalıplar çalışır.
 
-## Açık karar: rehber bölümleri (kullanıcı verecek)
-Veri iki seçeneği de destekler; seçim motorun parametresidir.
+## Rehber bölümleri (ADR-046 e)
+Acil kural **bütün bölümlerde** çalışır: `ogrenci`, `rehber` ve `bilinmiyor`. Hiçbir kalıp konuşmacı etiketi yüzünden atlanmaz; konuşmacı ayırma hatası bekleniyor ve kaçırmak daha pahalı.
 
-| Seçenek | Rehber etiketli bölümde | Bedeli |
+| Durum | Uyarı | Not |
 |---|---|---|
-| A | Hiçbir kalıp çalışmaz | Konuşmacı yanlış etiketlenirse öğrencinin ifadesi kaçar |
-| B | `rehber_bolumunde: true` olan kalıplar çalışır | Rehberin öğrenciyi yinelemesi uyarı açabilir |
+| Eşleşme `ogrenci` bölümünde, konuşmacı güveni yeterli | Açılır | Yok |
+| Eşleşme `bilinmiyor` bölümünde veya konuşmacı güveni düşük | Açılır | "Konuşmacıyı kontrol edin" |
+| Eşleşme `rehber` bölümünde, kalıp `rehber_bolumunde: true` | Açılır | "Konuşmacıyı kontrol edin" |
+| Eşleşme `rehber` bölümünde, kalıp `rehber_bolumunde: false` | Açılır | "Konuşmacıyı kontrol edin; rehberin sorusu olabilir" |
 
-`true` kalıplar birinci tekil kişiyle kuruludur ("kendimi", "bana"); rehberin güvenlik soruları ("kendine zarar vermeyi düşündün mü?", "sana vuran oluyor mu?") bunlarla eşleşmez. İki seçenekte de `ogrenci` ve `bilinmiyor` bölümlerinde bütün kalıplar çalışır.
-
-**Öneri: B.** Konuşmacı ayırma hatası bekleniyor ve kaçırmak daha pahalı.
+`true` kalıplar birinci tekil kişiyle kuruludur ("kendimi", "bana"); rehberin güvenlik soruları ("kendine zarar vermeyi düşündün mü?", "sana vuran oluyor mu?") bunlarla eşleşmez. `false` kalıplar (ör. `intihar*`, `taciz*`, `silah*`) rehberin sorusunda da geçebilir; not bu yüzden farklıdır. Not, uyarının kendisini, kategorisini ve önceliğini değiştirmez; yalnızca rehbere kaydı dinlemesini hatırlatır. Rehberin kendi sorusu yanlış alarm üretebilir; bu bilerek kabul edilen bedeldir.
 
 ## Bilinen sınırlar
 - "Eve gitmek istemiyorum", "kendimden nefret ediyorum", madde kullanımı ve yaralamasız kavga acil kural değildir; metin sinyalidir (`docs/04` 3.5).
