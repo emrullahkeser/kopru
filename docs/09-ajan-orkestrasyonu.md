@@ -15,7 +15,7 @@ Bizdeki karşılıkları:
 
 | Avenor kavramı | KÖPRÜ'deki karşılığı |
 |---|---|
-| Jockey (yazamaz, devreder) | **Orkestratör** (ana Claude Code oturumu). Uygulama kodu yazmaz. Yalnızca `docs/PROGRESS.md` ve `docs/DECISIONS.md` dosyalarını günceller, işi personalara dağıtır |
+| Jockey (yazamaz, devreder) | **Orkestratör** (ana Claude Code oturumu). Uygulama kodu yazmaz. Yalnızca `docs/PROGRESS.md`, `docs/DECISIONS.md` ve plan belgelerini günceller, işi personalara dağıtır |
 | Horse / mule (uygulayıcılar) | `frontend`, `backend`, `ai-ml`: her biri yalnızca kendi klasörüne yazar |
 | İzin sınırları | Her persona dosyasındaki `tools` listesi + `CLAUDE.md` içindeki **dosya sahipliği tablosu** |
 | Odaklı istemler | `.claude/agents/<persona>.md` gövdesi |
@@ -25,7 +25,7 @@ Bizdeki karşılıkları:
 ## 2. Personalar
 | Persona | Dosya | Sorumluluk | Yazabildiği yerler | Araçlar |
 |---|---|---|---|---|
-| **Orkestratör** | `CLAUDE.md` (ana oturum) | İş paketlerine bölme, sıralama, devretme, kontrol noktaları, karar kaydı | `docs/PROGRESS.md`, `docs/DECISIONS.md` | Hepsi; uygulama kodu yazmama kuralı var |
+| **Orkestratör** | `CLAUDE.md` (ana oturum) | İş paketlerine bölme, sıralama, devretme, kontrol noktaları, karar kaydı | `docs/PROGRESS.md`, `docs/DECISIONS.md`, plan belgeleri (`CLAUDE.md` 3) | Hepsi; uygulama kodu yazmama kuralı var |
 | **Analist** | `analist.md` | Araştırma, kaynak doğrulama, gereksinim netleştirme, kabul ölçütleri | `docs/` (araştırma belgeleri, kaynakça) | Read, Grep, Glob, WebSearch, WebFetch, Write, Edit |
 | **Ürün / UX** | `urun-ux.md` | Kullanıcı akışları, rol-menü tablosu, metinler, veli mesajı yazım rehberi, erişilebilirlik | `docs/ux/`, `apps/web/lib/menu.ts` (yalnızca menü verisi) | Read, Grep, Glob, Write, Edit |
 | **Frontend** | `frontend.md` | Next.js, rol layout'ları, responsive tasarım, tipli API istemcisi | `apps/web/`, `packages/shared/` | Read, Grep, Glob, Write, Edit, Bash |
@@ -35,7 +35,7 @@ Bizdeki karşılıkları:
 | **Güvenlik / Etik** | `guvenlik-etik.md` | KVKK, RBAC ve görünürlük denetimi, veri yerelliği, kasa ve şifreleme, istem enjeksiyonu, yasaklı dil | Hiçbir kod dosyasına yazmaz; bulguları `docs/inceleme/` altına raporlar | Read, Grep, Glob, Write (yalnızca rapor) |
 | **Demo / Sunum** | `demo-pitch.md` | Demo senaryosu, slayt metni, jüri soru-cevap, yedek video planı | `docs/sunum/` | Read, Grep, Glob, Write, Edit |
 
-**Kullanıcıya açık soru:** Personaların ekipteki gerçek kişilerle (P1-P4) eşleşmesi 05 numaralı belgede öneri olarak verildi. Ekip "veri mühendisi" veya "DevOps" gibi ayrı bir persona isterse aynı şablonla eklenebilir.
+**Kullanıcıya açık soru:** Personaların ekipteki gerçek kişilerle eşleşmesi henüz yapılmadı (`docs/10` A2.7). Ekip "veri mühendisi" veya "DevOps" gibi ayrı bir persona isterse aynı şablonla eklenebilir.
 
 ## 3. Çalışma akışı
 ```mermaid
@@ -58,7 +58,7 @@ flowchart TD
 
 ## 4. Devir protokolü (limitler dolarsa veya makine değişirse)
 1. Her iş paketi bittiğinde orkestratör `docs/PROGRESS.md` dosyasına "biten / süren / sıradaki / engeller" bilgisini yazar ve değişiklikler commit'lenir.
-2. Yeni makinede `git clone` yapılır, ardından [REQUIREMENTS.md](../REQUIREMENTS.md) içindeki kurulum adımları izlenir.
+2. Yeni makineye klasör `.git` ve `.claude` ile birlikte taşınır (uzak depo yok), ardından [11](11-kesintisiz-calisma.md) 2. bölümdeki adımlar izlenir.
 3. Claude Code açılınca `CLAUDE.md` otomatik okunur. Orkestratörün ilk talimatı: `PROGRESS.md` ve `DECISIONS.md` dosyalarını oku, "süren" işi devam ettir.
 4. `.claude/agents/` repoda olduğu için personalar yeni makinede de aynen hazır gelir.
 

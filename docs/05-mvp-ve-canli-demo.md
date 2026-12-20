@@ -9,20 +9,20 @@
 | M1 | Monorepo iskeleti ve tek komutla kurulum | hepsi | `scripts/kurulum.ps1` temiz bir Windows makinede hatasız biter; `scripts/baslat.ps1` API, işçi ve web'i başlatır; `-Demo` ile GPU ve internet olmadan çalışır |
 | M2 | Kimlik doğrulama ve RBAC | hepsi | Kullanıcı adı + parola (Argon2id), JWT httpOnly çerez; üç rol; nesne düzeyinde sahiplik testleri geçer; kimlik numarası alanı yok |
 | M3 | Öğrenci listesi ve üstlenme | rehber | Liste `benim / bos / kilitli`; aynı anda iki üstlenme denemesinde biri 409; kilitli öğrencide rehber adı ve veri yok; bırakma çalışır |
-| M4 | Rıza | öğrenci, veli | Üç rıza türü; 18 yaş altında veli rızası; rıza yoksa ses yükleme 403; geri çekme silme işini başlatır ve hizmeti azaltmaz |
+| M4 | Rıza | öğrenci, veli | Üç rıza türü; 18 yaş altında veli rızası; rıza yoksa ses yükleme 403; geri çekme rıza türüne göre silme işini başlatır (`04` 3.4 tablosu), diğer türlerin verisine dokunmaz ve hizmeti azaltmaz; işçi her işin başında rızayı yeniden denetler |
 | M5 | Kalibrasyon ve kişisel referans çizgisi | rehber | Kalibrasyon kaydı işaretlenir; `KALIBRASYON_MIN_SANIYE` altında "yetersiz"; "istisnaydı" geri bildirimli görüşme referansa girmez |
-| M6 | Görüşme yükleme ve iş kuyruğu | rehber | Dosya doğrulama; AES-GCM ile şifreli disk; idempotent iş tablosu; adım ilerlemesi ekranda; hata durumunda yeniden dene; `SES_SAKLAMA_GUN` sonunda ses silinir |
+| M6 | Görüşme yükleme ve iş kuyruğu | rehber | Dosya doğrulama; AES-GCM ile şifreli disk; idempotent iş tablosu; adım ilerlemesi ekranda; ham metin `is` tablosunda, logda ve diskte yok (test); hata durumunda yeniden dene; kayıtsız görüşme için yazılı not; `SES_SAKLAMA_GUN` sonunda ses silinir |
 | M7 | Ön işleme ve konuşmacı ayırma | rehber | Silero VAD bölümleri ve duraksama süreleri; konuşmacı etiketleri (gerçek veya yedek yöntem); rehber düzeltebilir; "bilinmiyor" bölümleri akustik analize girmez |
 | M8 | Yazıya çevirme | rehber | Zaman damgalı Türkçe döküm ve bölüm güveni; eşik altı "manuel doğrulama önerilir"; rehber dökümü düzeltebilir |
-| M9 | Acil durum kuralı | rehber | Ayrı test setinde metin üzerinden kaçırma yok; olumsuzluk/mecaz testleri; uyarı 1 sn içinde; o vakada LLM uç noktaları 409 ve LLM'e istek gitmediği testle kanıtlı; SLA aşımında yedek rehber yalnızca uyarıyı görür |
-| M10 | Maskeleme ve şifreli kasa | rehber | Sentetik metinlerde ad/yer duyarlılığı ölçülür; analiz katmanı yalnızca maskeli metni görür; gerekçesiz kasa açma 422; denetim zinciri doğrulaması geçer; rıza geri çekilince DEK silinir |
+| M9 | Acil durum kuralı | rehber | Ayrı test setinde metin üzerinden kaçırma yok; olumsuzluk/mecaz testleri; uyarı 1 sn içinde; öğrencinin kapanmamış acil vakası varken bütün LLM uç noktaları 409 ve LLM'e istek gitmediği testle kanıtlı; SLA aşımında yedek rehber yalnızca uyarıyı görür; rehbersiz öğrencinin uyarısı anında bütün etkin rehberlere düşer; döküm düzeltilince kural yeniden çalışır |
+| M10 | Maskeleme ve şifreli kasa | rehber | Sentetik metinlerde ad/yer duyarlılığı ölçülür; analiz katmanı yalnızca maskeli metni görür; gerekçesiz kasa açma 422; denetim zinciri doğrulaması geçer; ses, akustik ve kasa ayrı DEK'lerle şifreli; rıza geri çekilince ilgili DEK silinir |
 | M11 | Sinyaller | rehber | Akustik sapma yalnızca öğrenci bölümlerinde ve kalibrasyon hazırsa; duraksama değişimi; metin konuları; `AKUSTIK_ANALIZ=kapali` iken hat çalışmaya devam eder |
 | M12 | Üç eksenli kart ve kaynak uyumsuzluğu | rehber | Eksenler ayrı; tek skor yok; "yüksek sinyal" iki farklı bağımsızlık grubu ister (ses grubu tek sayılır); uyumsuzluk notu sabit metinle ve yalnızca rehberde; zaman damgalı kanıt |
 | M13 | Vaka durum makinesi ve SLA | rehber | Altı durum; gerekçeli geçiş kaydı; süre aşımı rozeti ve acilde yedek rehbere bildirim; rehber geri bildirimi (Gerekli/Gereksiz/İstisna) |
 | M14 | Trend görünümü | rehber | Görüşme bazında akustik ve duraksama sapmaları ile konular zaman içinde; kalibrasyon yetersiz noktalar işaretli |
-| M15 | Ölçek modülü ve yanıt kalitesi | rehber, öğrenci | Yaşa göre ölçek listesi; form olarak uygulama; madde süreleri; kalite durumu; RDÖ intihar eğilimi alt boyutunda acil yolu; izinsiz ölçekte yer tutucu madde |
+| M15 | Ölçek modülü ve yanıt kalitesi | rehber, öğrenci | Yaşa göre ölçek listesi; form olarak uygulama; madde süreleri; kalite durumu; öğrenci ölçeği nötr ekran adıyla görür; RDÖ intihar eğilimi alt boyutunda acil yolu; izinsiz ölçekte yer tutucu madde |
 | M16 | Veli onay akışı | rehber, veli | Talep `onay_bekliyor`; taslak Claude → yerel → şablon, girdi yalnızca yapılandırılmış alan; yasaklı kelime denetimi; rehber onayı olmadan veli portalında görünmez; veli hazır yanıtla döner |
-| M17 | Öğrenci portalı | öğrenci | Görüşme tarihleri, onaylı özet, hedefler, görüşme isteği; yanıt şemalarında sinyal/öncelik/vaka alanı yok (test) |
+| M17 | Öğrenci portalı | öğrenci | Görüşme tarihleri, onaylı özet, hedefler, görüşme isteği; istek rehber ekranında görünür, rehbersiz öğrencinin isteği bütün rehberlere notsuz düşer; yanıt şemalarında sinyal/öncelik/vaka alanı yok (test) |
 | M18 | Görüşme özeti taslağı | rehber | Yerel LLM → şablon; rehber düzenler ve onaylar; acil vakada çalışmaz; `uretici` kaydı |
 | M19 | Doğrulama laboratuvarı ve kalite raporu | rehber | Beş ölçüm + akustik katkı karşılaştırması güven aralığıyla; her sayıda veri kaynağı ve "sentetik/oyuncu verisi" etiketi; v1→v2 yeniden puanlama yalnızca sentetik veride |
 | M20 | Sistem durumu ve demo modu | rehber | Adaptör modları, GPU, model sürümleri, LLM katmanı ve kuyruk görünür; demo modu bütün akışı mock ile tamamlar |
@@ -61,9 +61,9 @@ Yedek: aynı akışın ekran kaydı videosu ve `-Demo` modu (GPU veya internet s
 6. Türkçe NER → düzenli ifade + ad listesi.
 7. Görüşme özeti taslağı (M18) → şablon (bölüm listesi).
 8. Veli taslağında Claude/yerel → şablon.
-9. SLA yükseltme → yalnızca süre aşımı rozeti.
+9. Öncelikli (acil olmayan) vakada SLA takibi → yalnızca süre aşımı rozeti. Acil uyarının yükseltilmesi kesilmez.
 10. Devam/not alt sinyali → çıkarılır.
 11. Kasa ekranı → API + basit pencere.
 12. Gerçek adaptörlerin tamamı → demo modu (mock) ve önceden işlenmiş kayıtlar.
 
-**Asla kesilmez:** acil durum kuralı ve o vakada LLM'in kapalı olması; veli mesajında insan onayı; maskeleme (en azından düzenli ifade + ad listesi); öğrenci ve veli şemalarında sinyal alanının olmaması; rıza denetimi; ses silme görevi; "yalan" etiketinin olmaması; kaynak uyumsuzluğunun yalnızca rehberde kalması; kalite raporunda veri kaynağı etiketleri; demo modu.
+**Asla kesilmez:** acil durum kuralı, uyarının yedek rehbere veya rehbersiz öğrencide bütün rehberlere düşmesi ve o öğrencide LLM'in kapalı olması; veli mesajında insan onayı; maskeleme (en azından düzenli ifade + ad listesi); öğrenci ve veli şemalarında sinyal alanının olmaması; rıza denetimi; ses silme görevi; "yalan" etiketinin olmaması; kaynak uyumsuzluğunun yalnızca rehberde kalması; kalite raporunda veri kaynağı etiketleri; demo modu.

@@ -8,12 +8,12 @@
 | FR-1 | Tek komutla kurulum ve başlatma; demo modu GPU ve internet olmadan çalışır | M1 |
 | FR-2 | Kullanıcı adı + parola ile giriş; rehber, öğrenci, veli rolleri; nesne düzeyinde yetki; kimlik numarası yok | M2 |
 | FR-3 | Rehber öğrencileri listeler ve üstlenir; başka rehbere atanmış öğrenci kilitli ve atanan rehberin adı gizli | M3 |
-| FR-4 | Ses kaydı, akustik analiz ve ölçek için ayrı rıza; 18 yaş altında veli rızası; geri çekme verileri siler | M4 |
+| FR-4 | Ses kaydı, akustik analiz ve ölçek için ayrı rıza; 18 yaş altında veli rızası; geri çekme yalnızca ilgili türün verilerini ve anahtarlarını siler | M4 |
 | FR-5 | Kalibrasyon kaydıyla kişisel referans çizgisi; yetersizse akustik sapma hesaplanmaz | M5 |
-| FR-6 | Ses yükleme, şifreli saklama, idempotent iş kuyruğu, ayarlanabilir saklama süresi | M6 |
+| FR-6 | Ses yükleme, şifreli saklama, idempotent iş kuyruğu, ayarlanabilir saklama süresi; hatalı işi yeniden deneme; kayıtsız görüşmede yazılı not | M6 |
 | FR-7 | VAD, duraksama ölçümü, konuşmacı ayırma ve rehber düzeltmesi | M7 |
 | FR-8 | Zaman damgalı Türkçe döküm ve güven değeri; düşük güvende manuel doğrulama | M8 |
-| FR-9 | Kural tabanlı acil durum denetimi; anında uyarı; o vakada LLM kapalı; SLA yükseltmesi | M9 |
+| FR-9 | Kural tabanlı acil durum denetimi; anında uyarı; öğrencinin açık acil vakasında LLM kapalı; SLA yükseltmesi; rehbersiz öğrencide bütün rehberlere uyarı; döküm düzeltmesinde yeniden çalışma | M9 |
 | FR-10 | Maskeleme, öğrenci başına anahtarlı kasa, gerekçeli acil açma, hash zincirli denetim, crypto-shredding | M10 |
 | FR-11 | Akustik sapma, duraksama değişimi ve metin konusu sinyalleri; akustik modül kapatılabilir | M11 |
 | FR-12 | Üç eksenli kart; tek skor yok; iki bağımsız grup kuralı; kaynak uyumsuzluğu yalnızca rehberde | M12 |
@@ -29,7 +29,7 @@
 ## 2. İşlevsel olmayan gereksinimler
 | No | Gereksinim | Ölçüt |
 |---|---|---|
-| NFR-1 Veri yerelliği | Ses ve görüşme metni bilgisayardan çıkmaz | Ağ kaydında Claude'a giden yükte döküm yok (test) |
+| NFR-1 Veri yerelliği | Ses ve görüşme metni bilgisayardan çıkmaz | Ağ kaydında Claude'a giden yükte döküm yok (test); kütüphane telemetrisi kapalı (P0'da doğrulanır) |
 | NFR-2 Gizlilik | Öğrenci ve veli şemalarında sinyal alanı yok | Şema testleri |
 | NFR-3 Acil durum | Metin test setinde kaçırma yok; uyarı ≤ 1 sn | `eval_lab` + entegrasyon testi |
 | NFR-4 Performans | 5 dk kayıt → kart hedefi < 2 dk (GPU); API p95 < 300 ms | P0 ve kalite raporu |

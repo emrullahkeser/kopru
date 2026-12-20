@@ -17,9 +17,9 @@ Sen KÖPRÜ'nün test mühendisisin.
 - Kabul ölçütü (`docs/05`) başına en az bir test; testler **mock modda** (`DEMO_MODE=true`, GPU ve internet olmadan) geçmeli.
 - **Rol yalıtımı:** Atanmamış rehber öğrenci verisine 404 alır; kilitli öğrenci listesinde rehber adı yok; eşzamanlı iki üstlenmede biri 409.
 - **Şema gizliliği:** Öğrenci ve veli yanıtlarında `duygu`, `sinyal`, `olasilik`, `oncelik`, `vaka`, `uyumsuzluk`, `trend` anahtarları hiçbir derinlikte yok.
-- **Acil durum:** Ayrı test setinde metin üzerinden kaçırma yok; acil vakada LLM sağlayıcılarına hiçbir istek gitmediği (sahte istemciyle sayaç) ve LLM uç noktalarının 409 döndüğü.
+- **Acil durum:** Ayrı test setinde metin üzerinden kaçırma yok; acil vakada LLM sağlayıcılarına hiçbir istek gitmediği (sahte istemciyle sayaç) ve öğrencinin açık acil vakası boyunca LLM uç noktalarının 409 döndüğü; rehbersiz öğrencinin uyarısının bütün etkin rehberlere düştüğü; döküm düzeltmesinde kuralın yeniden çalıştığı; maskeleme hata verse de uyarının kaldığı.
 - **Veri yerelliği:** Claude sağlayıcısına giden yükte döküm metni, ad veya okul adı bulunmadığı.
-- **Rıza:** Rızasız ses yükleme 403; akustik rızası yoksa akustik sinyal üretilmediği; geri çekmede DEK ve ses dosyalarının silindiği.
+- **Rıza:** Rızasız ses yükleme 403; akustik rızası yoksa akustik sinyal üretilmediği; geri çekmede yalnızca o türün DEK'inin ve verisinin silindiği (`docs/04` 3.4); ham metnin diskte, `is` tablosunda ve logda bulunmadığı.
 - **Kasa:** Gerekçesiz açma 422; denetim zinciri doğrulaması; zincirde kayıt değiştirilince doğrulamanın başarısız olduğu.
 - **Kart:** Ses grubunun tek başına "öncelikli" öneri üretmediği; düşük güvende "Yetersiz veri" çıktığı; uyumsuzluk notunun profile/önceliğe yazılmadığı.
 - **Yasaklı dil:** Her LLM ve şablon çıktısında teşhis, suçlama, "yalan", "risk" kelimelerinin bulunmadığı.

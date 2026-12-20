@@ -254,3 +254,18 @@
 
 ## ADR-044: Doğrulama laboratuvarı ve dürüst ölçüm
 - **Karar:** `eval_lab/` beş ölçüm üretir: (1) acil durum kuralı yakalama oranı ve yanlış alarm oranı, kuralı yazmayan bir ekip üyesinin yazdığı ayrı test setinde, hem metin hem ses (STT dahil) üzerinden; (2) güven kapısı ve kişisel referans çizgisi öncesi ve sonrası gereksiz alarm oranı; (3) gruplar arası yanlış alarm farkı (CREMA-D'deki yaş, cinsiyet, etnik köken grupları; hız ve perde dayanıklılığı); ağız etiketli veri olmadığı açıkça yazılır; (4) maskeleme duyarlılığı ve kesinliği; (5) dakika başına işleme süresi, adım bazında p95 ve v1→v2 yeniden puanlama süresi. Ek: akustik katkı karşılaştırması (emotion2vec+'nın TurEV-DB'de gürültü/yankı ile ve olmadan doğruluğu ve kalibrasyonu; kişisel normalizasyonun gruplar arası yanlış alarm farkına etkisi). v1/v2 yeniden puanlama yalnızca sentetik ve doğrulama verisinde çalışır; gerçek kullanıcının geçmiş görüşmeleri rızası dışında yeni kriterle puanlanmaz. Veri seti lisansları kullanımdan önce doğrulanır (TurEV-DB kaydı CC BY-NC-ND [K91]); ticari olmayan lisanslı veri yalnızca iç değerlendirmede kullanılır ve türevi dağıtılmaz.
+
+## ADR-045: Geçiş denetimi düzeltmeleri
+- **Bağlam:** Kodlamaya geçiş denetimi (`docs/10` B, 20.12.2026) planda kod yazılmadan kapatılması gereken 8 açık buldu. Kullanıcı önerilen düzeltmeleri onayladı.
+- **Karar:**
+  1. **Acil uyarı her zaman birine ulaşır** (ADR-038 ve ADR-040'ı tamamlar): atanmış rehber yoksa uyarı anında, yedek rehber yoksa süre aşımında bütün etkin rehberlere düşer. Bu rehberler yalnızca uyarıyı görür.
+  2. **Kural düzeltmede de çalışır:** Döküm düzeltilince sıra acil kural → maskeleme → kart. Düzeltme var olan uyarıyı silmez.
+  3. **Ham metin yalnızca bellekte:** Yazıya çevirme, acil kural ve maskeleme tek iştir (`dokum_kural_maske`). Uyarı maskelemeden önce ayrı işlemle kaydedilir.
+  4. **LLM yasağının kapsamı öğrencidir:** Kapanmamış acil vaka varken öğrencinin bütün LLM uç noktaları 409 döner.
+  5. **Ses ve akustik veri de öğrenci anahtarıyla şifreli** (ADR-039'u tamamlar): öğrenci başına `kasa`, `ses` ve `akustik` için üç ayrı DEK.
+  6. **Rıza geri çekme türe göre siler** (`docs/04` 3.4 tablosu). Duraksama ölçümü `akustik_analiz` rızasına bağlıdır. İşçi her işin başında rızayı yeniden denetler.
+  7. **Eksik uç noktalar eklendi** (`docs/04` 5): görüşme istekleri, rehber notu, yeniden deneme, rehber ses örneği, konuşmacı seçimi, okul verisi. Her uç noktanın M-numarası tabloda yazar.
+  8. **Acil yükseltme kesilemez** (`docs/05` 4).
+  9. **Küçük düzeltmeler:** öğrenci ölçeği nötr ekran adıyla görür; plan belgelerinin sahibi orkestratör; iş paketleri tek personaya bölünür; Python 3.13; kütüphane telemetrisi kapatılır ve P0'da doğrulanır.
+- **Değerlendirilen ve reddedilen:** Öğrenci başına tek DEK (yalnızca akustik rıza çekildiğinde crypto-shredding yapılamaz). Ham metni işler arasında şifreli dosyayla taşımak (ham metnin diske hiç yazılmaması daha basit ve denetlenebilir; bedeli, yeniden denemede yazıya çevirmenin tekrarlanması).
+- **Sonuçlar:** Rehbersiz öğrencinin acil uyarısında adı bütün rehberlere görünür; bu, yedek rehbere yükseltme gibi, ADR-040 görünürlük kuralının bilinçli bir istisnasıdır. Acil uyarı ve vaka kayıtlarının rıza geri çekildikten sonraki saklama süresi gerçek alanda hukukçuya sorulacak.

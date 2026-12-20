@@ -31,7 +31,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 
 ## 2. Orkestratörün kendi kuralları (UYGULAMA fazı)
 - **Uygulama kodu yazma.** Kodu ilgili personaya devret (Agent aracıyla `subagent_type` = persona adı).
-- Yalnızca `docs/PROGRESS.md` ve `docs/DECISIONS.md` dosyalarına yaz.
+- Yalnızca `docs/PROGRESS.md`, `docs/DECISIONS.md` ve 3. bölümde orkestratöre ait plan belgelerine yaz.
 - İşi küçük paketlere böl. Her paket tek bir personaya ve tek bir sahiplik alanına ait olsun.
 - **Faz döngüsü:** uygula (frontend / backend / ai-ml) → test (`qa-test`) → incele (`guvenlik-etik`) → gerekirse düzelt → `PROGRESS.md` güncelle → commit.
 - **Hackathon günü saat 8 ve 16 kontrol noktaları:** Akış uçtan uca çalışmıyorsa `docs/05` kesme listesini sırayla uygula. Saat 16'dan sonra yeni özellik ekleme.
@@ -47,11 +47,11 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 | `apps/api/` (aşağıdaki istisnalar hariç), `scripts/`, `.env.example`, `requirements*.txt` | backend |
 | `apps/api/app/ai/` (adaptörler ve mock'ları), `apps/api/app/services/sinyal/` (referans çizgisi, kart kriterleri, uyumsuzluk), `apps/api/app/prompts/`, `apps/api/app/services/acil/sozluk/` (ifade listeleri, mecaz/ağız sözlüğü), `eval_lab/` | ai-ml |
 | `apps/api/app/templates/` (veli mesajı ve not şablonları) | backend yazar; metin içeriğini urun-ux önerir |
-| `docs/` araştırma belgeleri, `docs/kaynakca.md` | analist |
+| `docs/01`, `docs/03`, `docs/kaynakca.md` | analist |
 | `docs/ux/` | urun-ux |
 | `docs/inceleme/` | guvenlik-etik |
 | `docs/sunum/` | demo-pitch |
-| `docs/PROGRESS.md`, `docs/DECISIONS.md` | orkestratör |
+| `docs/PROGRESS.md`, `docs/DECISIONS.md`, plan belgeleri (`CLAUDE.md`, `REQUIREMENTS.md`, `docs/00`, `04`-`11`) | orkestratör |
 | `docs/kullanici-verileri/` | kullanıcı yazar; orkestratör veya analist doğrular ve altına "İşlendi" notu ekler |
 
 **API sözleşmesi değişikliği sırası:** backend → `packages/shared` tiplerinin yeniden üretimi (frontend) → ekranlar.
@@ -65,14 +65,14 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 6. **Teşhis dili, suçlayıcı dil ve "yalan" kelimesi yasaktır.** Yasaklı kelime denetimi her LLM ve şablon çıktısında çalışır.
 7. **Her LLM çağrısının şablon yedeği, her yapay zekâ bileşeninin mock adaptörü vardır.** Demo modu GPU ve internet olmadan çalışır.
 8. Sırlar `.env` dosyasında durur, repoya girmez (`.env.example` dosyasında değer olmaz).
-9. **Acil durum kuralı her şeyden önce çalışır;** kendine zarar, istismar veya ağır şiddet ifadesinde hiçbir LLM katmanı çalışmaz ve veliye otomatik hiçbir şey gitmez (ADR-038). Bu kural kesme listesine girmez.
+9. **Acil durum kuralı her şeyden önce çalışır;** kendine zarar, istismar veya ağır şiddet ifadesinde o öğrencinin kapanmamış acil vakası boyunca hiçbir LLM katmanı çalışmaz ve veliye otomatik hiçbir şey gitmez (ADR-038). Uyarı her zaman bir rehbere ulaşır: atanmış rehber yoksa bütün etkin rehberler yalnızca uyarıyı görür (ADR-045). Bu kural kesme listesine girmez.
 10. **Ollama ve veritabanı yalnızca 127.0.0.1'e bağlanır;** FastAPI 127.0.0.1'de çalışır. LAN'a açık tek kapı Next.js'tir (ADR-011).
 11. Her LLM katmanının (Claude, yerel, şablon) çıktısı aynı doğrulayıcıdan geçer ve hangi katmandan geldiği (`uretici`) kaydedilir.
 12. **Ses tonu analizi** yalnızca rızayla, yalnızca öğrencinin konuştuğu bölümlerde, kendi referans çizgisine göre ve güven değeriyle yapılır; tek başına öncelikli aksiyon başlatmaz; tanı değildir; `AKUSTIK_ANALIZ=kapali` ile ürün onsuz çalışır (ADR-033).
 13. **Kaynak uyumsuzluğu "yalan" değildir;** profile etiket olarak yazılmaz, tek başına önceliği değiştirmez, yalnızca rehbere görünür (ADR-035).
 14. **Ölçek puanı konuşma metninden çıkarılmaz;** ölçek form olarak uygulanır. Zekâ testi ve klinik tanı aracı yoktur (ADR-041).
 15. **Suç veya şiddet tahmini, profil skoru ve gizli kayıt yoktur.** Kayıt, öğrencinin bildiği ve rıza verdiği bir işlemdir. Ulusal istatistikler modele girmez (ADR-043).
-16. **Ham ses şifreli saklanır ve `SES_SAKLAMA_GUN` sonunda silinir;** rıza geri çekilince öğrencinin anahtarı ve ses/akustik verileri silinir. Kasa açma gerekçe ister ve değiştirilemez denetim kaydına yazılır (ADR-039).
+16. **Ham ses şifreli saklanır ve `SES_SAKLAMA_GUN` sonunda silinir;** rıza geri çekilince o rıza türünün anahtarı ve verileri silinir (`docs/04` 3.4). Kasa açma gerekçe ister ve değiştirilemez denetim kaydına yazılır (ADR-039).
 17. **Bir öğrencinin verisini yalnızca ona atanmış rehber görür;** diğer rehberler öğrenciyi yalnızca "kilitli" görür, atanmış rehberin adını görmez (ADR-040).
 18. **Kimlik numarası tutulmaz;** giriş kullanıcı adı ve parola ile. Arayüz Türkçedir.
 19. **Sunumdaki her sayı gerçek bir ölçümden veya doğrulanmış kaynaktan gelir;** sentetik veya oyuncu verisinden gelen sonuç ekranda ve slaytta öyle etiketlenir; gerçek çocuk konuşmasındaki doğruluğun bilinmediği söylenir (ADR-044).
@@ -81,7 +81,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 ## 5. Teknoloji yığını (özet, ADR-036)
 - **Monorepo:** `apps/web`, `apps/api`, `packages/shared`, `eval_lab/`, `scripts/`, `data/` (git dışı).
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts; tipler `openapi-typescript` ile üretilir.
-- **Backend:** FastAPI (Python 3.12+), SQLModel, Pydantic, SQLite (WAL) varsayılan / PostgreSQL isteğe bağlı, Argon2id + JWT (httpOnly çerez), veritabanı tabanlı iş tablosu ve ayrı işçi süreci. Docker, Redis, MinIO yok.
+- **Backend:** FastAPI (Python 3.13), SQLModel, Pydantic, SQLite (WAL) varsayılan / PostgreSQL isteğe bağlı, Argon2id + JWT (httpOnly çerez), veritabanı tabanlı iş tablosu ve ayrı işçi süreci. Docker, Redis, MinIO yok.
 - **Yapay zekâ (yerel, adaptör + mock):** Silero VAD, faster-whisper (CTranslate2), konuşmacı ayırma (pyannote veya iki konuşmacılı kümeleme), emotion2vec+, Türkçe gömme modeli (Bilge-embedding-1B; yedeği takılabilir), Türkçe NER + kurallar, Ollama (yerel metin işleri).
 - **LLM:** Claude API (`anthropic` SDK, model `claude-opus-5-5`) yalnızca veli mesajı taslağı; zincir Claude → yerel → Jinja2 şablon.
 - Ayrıntılar: `docs/04-muhendislik-mimarisi.md`, `docs/DECISIONS.md`.

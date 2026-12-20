@@ -21,9 +21,9 @@
 | Analiz değil anlama | Çocuk puanlanmaz; rehbere neye bakacağı ve sinyalin güveni gösterilir | `04` 3.6, ADR-034 |
 | Kendi olağanına göre | Ses tonu mutlak değil, öğrencinin referans çizgisine göre; kalibrasyon yetersizse hesaplanmaz | `04` 3.1, ADR-042 |
 | Yalan dedektörü değil | Kaynak uyumsuzluğu yalnızca rehbere, olası nedenleriyle ve etiketsiz | `04` 3.7, ADR-035 |
-| Acil durum önce | Kural tabanlı, anında; o vakada yapay zekâ metin üretmez | `04` 3.3, ADR-038 |
+| Acil durum önce | Kural tabanlı, anında; uyarı her zaman bir rehbere ulaşır; o öğrencide yapay zekâ metin üretmez | `04` 3.3, ADR-038, ADR-045 |
 | Veri bilgisayardan çıkmaz | Ses ve döküm yerelde; Claude yalnızca maskeli yapılandırılmış alanla veli taslağı | ADR-037 |
-| Şifreli kasa ve silme hakkı | Öğrenci başına anahtar, gerekçeli açma, değiştirilemez kayıt, rıza geri çekilince silme | `04` 3.4, ADR-039 |
+| Şifreli kasa ve silme hakkı | Öğrenci başına anahtar, gerekçeli açma, değiştirilemez kayıt, rıza geri çekilince o türün anahtarı ve verisi silinir | `04` 3.4, ADR-039, ADR-045 |
 | Tahmin değil destek | Suç tahmini, profil skoru, gizli kayıt yok; sürükleyen durumlar görünür kılınır | ADR-043 |
 | Dürüst sayılar | Beş ölçüm + akustik katkı; güven aralığı ve veri kaynağı etiketi | `04` 9, ADR-044 |
 | Yapay zekâ bileşenleri değiştirilebilir | Her bileşen adaptör + mock; demo modu GPU ve internet olmadan | ADR-036 |
@@ -42,7 +42,7 @@ Alt Tema 2: Okul Terkini Önleme, Duygusal ve Sosyal Destek. Alt Tema 3: Öğret
 | [08](08-juri-sorulari.md) | Jüri soruları |
 | [10](10-hazirlik-ve-gecis-kontrolu.md) | İnsan hazırlıkları ve kodlamaya geçiş denetimi |
 | [11](11-kesintisiz-calisma.md) | Yeni oturumu başlatma, kesintisiz çalışma |
-| [DECISIONS](DECISIONS.md) | Kararlar (kapsam değişikliği tablosu + ADR-032 - ADR-044) |
+| [DECISIONS](DECISIONS.md) | Kararlar (kapsam değişikliği tablosu + ADR-032 - ADR-045) |
 | [kaynakca](kaynakca.md) | Kaynaklar ve doğrulama durumları |
 | [kullanici-verileri/](kullanici-verileri/README.md) | Kullanıcının elle aktardığı bilgiler (ÇEDDÖ, OECD) |
 | [01](01-arastirma-raporu.md), [09](09-ajan-orkestrasyonu.md) | İlk araştırma ve ajan orkestrasyonu |
