@@ -26,16 +26,14 @@
 - [x] **P1a API iskeleti** (20.12.2026): config, SQLite (WAL), 26 tablo, AES-GCM alan şifreleme, hash zincirli denetim, işçi iskeleti, seed. Başlatma: `apps/api` içinde `python -m app.main`. Elle sınandı; kalıcı testler yazılıyor.
 
 ## Süren
-Kullanıcı kararı (20.12.2026): model indirmeleri sürerken geliştirme paralel ilerler. Aynı anda yürüyen paketler ayrı sahiplik alanlarında kalır; her biri bitince ayrı test, inceleme ve commit görür.
-- **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/`, `data/modeller/` (git dışı). İlk tur 6 modele (~6,4 GB) daraltıldı; yedekler yalnızca gerekirse iner. İndirme kesilirse: `.venv\Scripts\python.exe eval_lab/p0/olcum.py indir` kaldığı yerden sürer.
-- **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3). Dosyalar: `apps/api/app/` (`routers/`, `services/auth`, `services/ogrenci_atama`, `schemas/`).
-- **P1a testleri [qa-test]** `apps/api/tests/`; ardından P1a ve P1b birlikte `guvenlik-etik` incelemesine girer.
-- **P2b-1 [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol yerleşimleri, menü, `/api` yeniden yazma. API'ye bağlı ekranlar (giriş, öğrenci listesi) ve tip üretimi P1b'den sonra (P2b-2). Dosyalar: `apps/web/`.
-- **Ollama** 0.40.24 kurulu, yalnızca 127.0.0.1'i dinliyor; `gemma4:12b-it-qat` iniyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
-- **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar, sentetik senaryolar, acil ve mecaz sözlüğü. Dosyalar: `apps/api/app/ai/`, `apps/api/app/services/acil/sozluk/`, `eval_lab/senaryolar/`.
+**Devir notu (20.12.2026, 10. tur):** Önceki oturum saatlik limite takıldı; bu oturum devraldı. Bulunan durum: P2b-1 (tip denetimi, lint, build temiz), P3 (adaptörler, mock, sözlük v1, 10 senaryo) ve P1a testleri ara commit olarak kaydedildi (`5db3624`, `09111f4`, `3529fb5`). İlk tur modelleri indi (6 model; `gomme_e5_base` ertelendi, yarım dosya duruyor). Ollama'da model yoktu.
+- **P0b [ai-ml]** Ölçüm arka planda çalışıyor: `.venv\Scripts\python.exe eval_lab/p0/olcum.py tumu` → `eval_lab/p0/sonuc.json`. Kesilirse aynı komut yeniden çalıştırılır. Sonuç ai-ml'e yorumlatılıp `requirements-ai.txt` sabitlenecek.
+- **Ollama** `gemma4:12b-it-qat` indiriliyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
+- **P1b [backend]** Kod tamam ama commit edilmedi. Hata: `slowapi.Limiter` geliştiricinin `.env` dosyasını okuyor (`config_filename` verilmemiş); `tests/test_yalitim.py` bu yüzden kalıyor. Düzeltme → testler → commit.
+- **Sonra:** qa-test P1b (giriş, oturum, üstlenme/kilit/bırakma) ve P3 (mock adaptörler, sözlük örnekleri) testleri → guvenlik-etik: P0a + P1a + P1b, P2b-1, P3 incelemesi → P2b-2.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)
-1. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
+1. **P2b-2 [frontend]** Giriş ve öğrenci listesi ekranları, `packages/shared` tip üretimi (M1-M3).
 2. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
 3. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
 4. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
