@@ -24,21 +24,23 @@
 - [x] **P0a Sanal ortam ve PyTorch** (20.12.2026): Python 3.13.14, torch/torchaudio 2.11.0+cu128, torchcodec 1.0.0, ctranslate2 4.9.4, `av` 18.1.1 (19.x faster-whisper 1.2.1 ile uyumsuz). GPU hesabı CPU ile eşleşiyor, `pip check` temiz. `scripts/kurulum.ps1` (`-YapayZeka`, `-EnvAtla`) çalışıyor; `-YapayZeka` ile tek seferde sıfırdan kurulum ve gerçek web/seed dalları henüz sınanmadı. `guvenlik-etik` incelemesi P0b ile birlikte yapılacak.
 
 ## Süren
-- **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/` (ölçüm betiği), `data/modeller/` (git dışı). Sonuçlar (VRAM, süre, model ve revizyon seçimi, telemetri) bu dosyaya yazılacak.
+Kullanıcı kararı (20.12.2026): model indirmeleri sürerken geliştirme paralel ilerler. Aynı anda yürüyen paketler ayrı sahiplik alanlarında kalır; her biri bitince ayrı test, inceleme ve commit görür.
+- **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/`, `data/modeller/` (git dışı). İlk tur 6 modele (~6,4 GB) daraltıldı; yedekler yalnızca gerekirse iner. İndirme kesilirse: `.venv\Scripts\python.exe eval_lab/p0/olcum.py indir` kaldığı yerden sürer.
+- **Ollama kurulumu [orkestratör]:** winget ile iniyor; ardından `gemma4:12b-it-qat` (7,2 GB), yetersizse `qwen3.5:9b`.
+- **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1). Dosyalar: `apps/api/` (ai-ml alanları ve `tests/` hariç).
+- **P2a [urun-ux]** Menü, rıza, kalibrasyon, kart ve acil metinleri. Dosyalar: `docs/ux/`, `apps/web/lib/menu.ts`.
+- **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar, sentetik senaryolar, acil ve mecaz sözlüğü. Dosyalar: `apps/api/app/ai/`, `apps/api/app/services/acil/sozluk/`, `eval_lab/senaryolar/`.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)
-1. **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1).
-2. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
-3. **P2a [urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri, ölçeklerin öğrenci ekran adları (M4, M5, M12, M15 metinleri).
-4. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
-5. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
-6. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
-7. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
-8. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
-9. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
-10. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
-11. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
-12. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
+1. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
+2. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
+3. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
+4. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
+5. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
+6. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
+7. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
+8. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
+9. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
 
 Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışır (`CLAUDE.md` 2).
 
