@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from .mock_veri import gorusme_coz
-from .ortak import Adaptor, AdaptorAyari, MockTemeli, Ses, gercek_yok, mock_mu, ses_dogrula
+from .ortak import Adaptor, AdaptorAyari, MockTemeli, Ses, mock_mu, ses_dogrula
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,4 +52,6 @@ class MockVad(MockTemeli):
 def vad_olustur(ayar: AdaptorAyari) -> Vad:
     if mock_mu("vad", ayar):
         return MockVad()
-    raise gercek_yok("vad")
+    from .gercek import SileroVad  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return SileroVad(ayar)

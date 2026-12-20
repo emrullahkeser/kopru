@@ -10,7 +10,7 @@ from typing import Literal, Protocol
 import numpy as np
 
 from .mock_veri import gorusme_coz
-from .ortak import Adaptor, AdaptorAyari, Konusmaci, MockTemeli, Ses, gercek_yok, mock_mu, ses_dogrula
+from .ortak import Adaptor, AdaptorAyari, Konusmaci, MockTemeli, Ses, mock_mu, ses_dogrula
 from .vad import VadBolumu
 
 Yontem = Literal["pyannote", "rehber_ornegi", "iki_kume", "mock"]
@@ -86,4 +86,6 @@ class MockKonusmaciAyirici(MockTemeli):
 def konusmaci_ayirici_olustur(ayar: AdaptorAyari) -> KonusmaciAyirici:
     if mock_mu("diarization", ayar):
         return MockKonusmaciAyirici()
-    raise gercek_yok("diarization")
+    from .gercek import WeSpeakerAyirici  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return WeSpeakerAyirici(ayar)

@@ -1,5 +1,6 @@
 """API. Çalıştırma: `python -m app.main` (adres ve kapı .env'den, yalnızca 127.0.0.1)."""
 
+import logging
 import sys
 from contextlib import asynccontextmanager
 
@@ -7,10 +8,12 @@ import uvicorn
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.ai.ortak import AdaptorYuklenemedi
 from app.config import AyarHatasi, ayarlar
 from app.db import motor, tablolari_olustur
 from app.hatalar import BuyukGovdeYaniti, HataKodu, belge, hatalari_bagla
 from app.routers import auth, ogrenci, rehber_acil, rehber_gorusmeler, rehber_ogrenciler, sistem, veli_mesajlari
+from app.services.gorusme.model_seti import modeller
 from app.yetki import kapi, rotalari_denetle
 
 ROUTERLAR = (
@@ -30,6 +33,13 @@ GOVDE_SINIRI = 1024 * 1024
 @asynccontextmanager
 async def _yasam(_: FastAPI):
     tablolari_olustur()
+    ayar = ayarlar()
+    if ayar.model_sicak_tut and "gercek" in (ayar.stt_adaptor, ayar.duygu_adaptor, ayar.gomme_adaptor):
+        try:
+            modeller()  # ilk görüşme, modellerin yüklenmesini beklemesin
+        except AdaptorYuklenemedi as hata:
+            # Uygulama yine açılır; yükleme isteği "modeller hazır değil" yanıtı alır.
+            logging.getLogger("kopru").error("Model yüklenemedi: %s", hata)
     yield
     motor().dispose()
 

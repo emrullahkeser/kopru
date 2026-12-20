@@ -79,12 +79,6 @@ def mock_mu(bilesen: str, ayar: AdaptorAyari) -> bool:
     return ayar.kip == "mock"
 
 
-def gercek_yok(bilesen: str) -> AdaptorYuklenemedi:
-    return AdaptorYuklenemedi(
-        f"{bilesen}: gerçek adaptör henüz yazılmadı (P5a). Mock kullanmak için kipi açıkça 'mock' yapın."
-    )
-
-
 def ses_dogrula(ses: Ses) -> float:
     """Ses sözleşmesini denetler, süreyi saniye olarak döndürür."""
     if not isinstance(ses, np.ndarray) or ses.ndim != 1 or ses.dtype != np.float32:

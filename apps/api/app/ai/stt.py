@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 from .mock_veri import MockReplika, gorusme_coz
-from .ortak import Adaptor, AdaptorAyari, MockTemeli, Ses, gercek_yok, mock_mu, ses_dogrula
+from .ortak import Adaptor, AdaptorAyari, MockTemeli, Ses, mock_mu, ses_dogrula
 from .vad import VadBolumu
 
 
@@ -86,4 +86,6 @@ class MockStt(MockTemeli):
 def stt_olustur(ayar: AdaptorAyari) -> Stt:
     if mock_mu("stt", ayar):
         return MockStt()
-    raise gercek_yok("stt")
+    from .gercek import WhisperStt  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return WhisperStt(ayar)

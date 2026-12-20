@@ -82,17 +82,17 @@ try {
     Push-Location -LiteralPath $Web
     try { Calistir 'Arayüz derlemesi' 'node.exe' @($Next, 'build') } finally { Pop-Location }
 
-    Yaz-Adim 'API başlatılıyor'
+    Yaz-Adim $(if ($Gercek) { 'API başlatılıyor, modeller yükleniyor (1-2 dakika sürebilir)' } else { 'API başlatılıyor' })
     $apiSureci = Start-Process -FilePath $Python -ArgumentList '-m', 'app.main' -WorkingDirectory $Api -NoNewWindow -PassThru
     $hazir = $false
-    for ($i = 0; $i -lt 60 -and -not $hazir; $i++) {
+    for ($i = 0; $i -lt 480 -and -not $hazir; $i++) {
         if ($apiSureci.HasExited) { throw 'API başlayamadı; nedeni yukarıdaki satırlarda.' }
         try {
             Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8000/sistem/saglik' -TimeoutSec 2 | Out-Null
             $hazir = $true
         } catch { Start-Sleep -Milliseconds 500 }
     }
-    if (-not $hazir) { throw 'API 30 saniyede yanıt vermedi.' }
+    if (-not $hazir) { throw 'API 4 dakikada yanıt vermedi.' }
 
     Write-Host "`nKÖPRÜ hazır: http://localhost:3000" -ForegroundColor Green
     Write-Host '  Rehber: rehber1 / kopru-rehber-demo     Veli: veli1 / kopru-veli-demo     Öğrenci: ogrenci1 / kopru-ogrenci-demo'

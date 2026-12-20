@@ -1,0 +1,42 @@
+# KÖPRÜ
+
+Rehber öğretmenin, öğrenciyle rızayla kaydettiği görüşmeyi bu bilgisayarda analiz edip karar destek kartına çeviren demo.
+
+## Çalıştırma
+
+Depo klasöründe PowerShell açın:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1
+```
+
+`KÖPRÜ hazır` yazınca http://localhost:3000 adresini açın. Kapatmak için Ctrl+C. Demo verisi her açılışta sıfırlanır.
+
+Sesi gerçek modellerle işlemek için (NVIDIA GPU ve `data\modeller` gerekir):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1 -Gercek
+```
+
+| Rol | Kullanıcı adı | Parola |
+|---|---|---|
+| Rehber | `rehber1`, `rehber2` | `kopru-rehber-demo` |
+| Veli | `veli1` (Defne), `veli2` (Mert) | `kopru-veli-demo` |
+| Öğrenci | `ogrenci1` (Defne), `ogrenci2` (Mert) | `kopru-ogrenci-demo` |
+
+## Ses dosyaları (`data\demo-sesler`)
+
+- `demo_*.wav`: demo kipi içindir. Sesin kendisi boştur, içindeki imza hazır senaryoyu seçer.
+- `gercek_*.wav`: `-Gercek` kipi içindir. Yeni kayıt: `.venv\Scripts\python.exe eval_lab\senaryolar\seslendir.py kotulesen-1 3`
+
+## Yeni bilgisayarda kurulum
+
+Python 3.13 ve Node.js kurulu olmalı:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1 -EnvAtla
+```
+
+Gerçek modeller için sonuna `-YapayZeka` ekleyin ve `data\modeller` klasörünü kopyalayın.
+
+Mimari: `docs/04-muhendislik-mimarisi.md`. Kararlar: `docs/DECISIONS.md`. Güncel durum: `docs/PROGRESS.md`.

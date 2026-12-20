@@ -7,6 +7,7 @@
 **UYGULAMA** (20.12.2026'dan beri; kullanıcı geçiş denetimi raporunu onayladı).
 
 ## Son güncelleme
+20.12.2026 (10. tur): **Hızlı demo bitti.** API akışı (H1), web ekranları (H2), `scripts/baslat.ps1`, gerçek yapay zekâ adaptörleri ve Bilge (ADR-049). Orkestra kullanılmadı (kullanıcı isteği). Tarayıcıda uçtan uca denendi.
 20.12.2026 (9. tur): Geçiş denetimi çalıştı; 8 plan açığı ve küçük çelişkiler kapatıldı (ADR-045). Kullanıcı onayıyla faz UYGULAMA oldu. Node.js 26.15.1 ve betik izni hazır. Paketler tek personaya bölündü.
 20.12.2026 (8. tur, ek): Yeni oturum için kısa komut tanımlandı: "başla" / "devam" faza göre yorumlanır (`CLAUDE.md` 0.3, `docs/11` 3).
 20.12.2026 (8. tur): **Kapsam değişti (ADR-032).** KÖPRÜ artık rehber görüşmelerini rızayla ve yerelde analiz eden, üç eksenli kart üreten karar destek altyapısı (roller: rehber, öğrenci, veli). Kullanıcı iki adımlı mimari tarifini verdi; birleşik mimari onaylandı: Python/FastAPI + Next.js monorepo, SQLite, Docker/Redis yok (ADR-036); ses tonundan duygu sinyali koşullarla (ADR-033); kaynak uyumsuzluğu, yalan etiketi yok (ADR-035); kalibrasyonla kişisel referans (ADR-042); acil durum kuralı (ADR-038); şifreli kasa ve ses saklama (ADR-039); öğrenci üstlenme ve görünürlük (ADR-040); ölçekler yaşa göre (ADR-041); tahmin değil destek (ADR-043); doğrulama laboratuvarı (ADR-044). Eski kapsam `docs/arsiv/`'e taşındı. Yeni M1-M20. K84-K100 eklendi.
@@ -24,37 +25,22 @@
 - [x] **P0a Sanal ortam ve PyTorch** (20.12.2026): Python 3.13.14, torch/torchaudio 2.11.0+cu128, torchcodec 1.0.0, ctranslate2 4.9.4, `av` 18.1.1 (19.x faster-whisper 1.2.1 ile uyumsuz). GPU hesabı CPU ile eşleşiyor, `pip check` temiz. `scripts/kurulum.ps1` (`-YapayZeka`, `-EnvAtla`) çalışıyor; `-YapayZeka` ile tek seferde sıfırdan kurulum ve gerçek web/seed dalları henüz sınanmadı. `guvenlik-etik` incelemesi P0b ile birlikte yapılacak.
 - [x] **P2a Menü ve metinler** (20.12.2026): `apps/web/lib/menu.ts`, `docs/ux/` (5 dosya). İnceleme: `docs/inceleme/2026-12-20-P2a.md` (kritik 1, yüksek 9); metin bulguları düzeltildi, yeniden incelemede kritik kapandı ve paket kabul edildi. N1-N3 metinleri eklendi. P4a: ses tonu izni yalnızca kişinin kendi ses iznine bakar; ses izninin artık geçerli olmadığı, kimin çektiği belirtilmeden atanmış rehbere bildirilir. P7a: denetimi tamamlanmayan görüşme sayısının tanımı `docs/ux/metinler.md` içinde (N4). Okul kapalıyken acil uyarı metnini (`acil.ulasilamiyor`) gerçek alandan önce psikolojik danışman gözden geçirmeli.
 - [x] **P1a API iskeleti** (20.12.2026): config, SQLite (WAL), 26 tablo, AES-GCM alan şifreleme, hash zincirli denetim, işçi iskeleti, seed. Başlatma: `apps/api` içinde `python -m app.main`. Elle sınandı; kalıcı testler yazılıyor.
+- [x] **H1 API akışı** (20.12.2026): acil kural motoru, görüşme hattı, maskeleme, `rubric_v1` kartı, acil uyarı ve vaka, veli onayı, öğrenci görüşme listesi; Y1 kapandı. 771 test geçiyor.
+- [x] **H2 Web** (20.12.2026): giriş, Bugün, Öğrenciler, öğrenci detayı, Görüşme yükle, Görüşme detayı ve kart, Veli onay, veli Mesajlar, öğrenci Görüşmelerim. Verisi bağlanmayan sayfalar menüde gizli (`components/ortak/menu-hazirla.tsx` `HAZIR`). Y2 ve O4 kapandı. Tasarım: resmî kurum ekranı (MEB mavisi, keskin köşe); renkler yalnızca `app/tema.css`.
+- [x] **Başlatma** (20.12.2026): `scripts/baslat.ps1` (demo) ve `-Gercek` (GPU). Anahtarlar bellekte üretilir, demo veritabanı her açılışta sıfırlanır.
+- [x] **P5a Gerçek adaptörler** (20.12.2026, ADR-049): `apps/api/app/ai/gercek.py`. Deneme kaydı: `eval_lab/senaryolar/seslendir.py`.
 
 ## Süren
-**HIZLI DEMO PLANI (ADR-048) — yeni oturum doğrudan bunu uygular, en çok ~1 saat.** Başka paket açma; token tasarrufu için az ajan, büyük paket, kısa rapor.
+Yok.
 
-Durum (20.12.2026 sonu): P0a, P0b, P1a, P1b, P2a, P2b-1, P3 bitti; 563 test geçiyor. P3 incelemesi kapandı (K1, O10). Ollama modeli indirmesi önceki oturumda başlatıldı; `ollama list` ile bak, yoksa veli taslağı şablonla gider (demo için yeterli).
+**Demonun bilinen sınırları (sunumda söylenir):** sonuçlar sentetik veya TTS sesiyle sınandı, insan ve çocuk sesinde sınanmadı; gerçek kipte ilk konuşan rehber sayılır; kart ve maskeli döküm veritabanında ayrıca şifrelenmez (Y3); işçi süreci, ses kasası, rıza, ölçek, trend ve vaka ekranları yok; reşit öğrencinin veli izni ekranı olmadığı için velisine mesaj kapalı; H3'teki ayrı `guvenlik-etik` incelemesi yapılmadı, görünürlük kuralları testlerle denetleniyor.
 
-**H1 [backend] (~25 dk, H2 ile PARALEL)** `apps/api` içinde, `DEMO_MODE=true` varsayımıyla:
-1. Y1: giriş sınırı muafiyeti yalnızca cihaz çerezinin kendi hesabına (`sub`) tanınır.
-2. `POST /rehber/gorusmeler` (multipart: `ogrenci_id`, `ses`) → rıza denetimi → mock hat EŞZAMANLI çalışır (işçi yok): `app/ai` mock'ları → acil kural motoru (`services/acil/`, sözlük v1'i okur; LLM yok) → basit kart. Yanıt: `{gorusme_id}`.
-3. `GET /rehber/gorusmeler/{id}` → `{durum, bolumler:[{baslangic,bitis,konusmaci,metin_maskeli,stt_guven}], acil:[{kural_kodu,kategori,bolum_sira,not}], kart:{eksen1:[...],eksen2:{...},eksen3:{aksiyon,gerekce}}}`. Maskeleme: mock NER adlarını `[AKRAN_1]` gibi etiketle değiştir.
-4. `GET /rehber/acil` (açık uyarılar), `POST /rehber/acil/{id}/goruldu`.
-5. `POST /rehber/veli-talepleri` (`ogrenci_id`, `destek_turu`) → Jinja2 şablon taslağı, `onay_bekliyor`; acil vakada 409. `POST /rehber/veli-talepleri/{id}/onayla` (metin düzenlenebilir). `GET /veli/mesajlar` yalnızca `onaylandi`.
-6. Her yeni uç için en az bir test; `pytest` yeşil.
-
-**H2 [frontend] (~25 dk, H1 ile PARALEL)** `apps/web`, yukarıdaki sözleşmeye göre (tipleri elle yaz; `packages/shared` üretimi sonra):
-1. Giriş ekranı (`/giris` → `POST /api/auth/giris`), rol yönlendirmesi; rol yerleşimleri sunucuda rolü denetlesin (O4).
-2. Rehber: Öğrenciler (liste, üstlen/bırak, kilitli satır), Görüşme yükle (dosya + öğrenci seç), Görüşme detayı (bölümler, acil kırmızı şerit + 112 / ALO 183 + "bu vakada yapay zekâ metin üretmez", üç eksenli kart), Bugün (açık acil uyarılar), Veli onay (taslak düzenle + onayla).
-3. Veli: Mesajlar (yalnızca onaylı).
-4. Y2: rehber yerleşiminde kalıcı "Demo modu: sonuçlar sentetik" şeridi.
-5. `npm run tip-denetimi`, `lint`, `build` temiz.
-
-**H3 [qa-test] (~10 dk, H1+H2 bitince)** `apps/api/tests` + elle duman: seed → rehber girişi → `eval_lab/senaryolar` acil ve olağan senaryosunun mock sesiyle yükle → kart ve acil uyarı → veli talebi → onay → veli girişi → mesaj. Acil vakada LLM/şablon taslağının 409 verdiğini doğrula. Sonra guvenlik-etik yalnızca `CLAUDE.md` 4. bölüm 3, 4, 5, 6, 9, 17. kuralları kontrol eder (kod okuma, 5 dk).
-
-**Bitince:** `PROGRESS.md` güncelle, commit (push yok). Demo komutu: `apps/api` içinde `python -m app.seed` sonra `python -m app.main`; `apps/web` içinde `npm run dev`.
-
-**Bekleyen kullanıcı kararları (hackathon sonrası):** Y3/O2 şifreleme kapsamı, O1 HMAC denetim zinciri, O5 birden çok veli, N1/N2 sözlük (P5b öncesi). Ayrıntı: `docs/inceleme/2026-12-20-P0a-P1-P2b1-P3.md`. Backend'e bekleyen küçük işler: `requirements-ai.txt` sabitleme (`eval_lab/p0/RAPOR.md` 7), `.env.example` model adları (ADR-047), `VERI_SAKLAMA_SONU`.
+**Bekleyen kullanıcı kararları (hackathon sonrası):** Y3/O2 şifreleme kapsamı, O1 HMAC denetim zinciri, O5 birden çok veli, N1/N2 sözlük (P5b öncesi). Ayrıntı: `docs/inceleme/2026-12-20-P0a-P1-P2b1-P3.md`. Bekleyen küçük işler: `VERI_SAKLAMA_SONU`, `packages/shared` tip üretimi (şimdilik `apps/web/lib/api-tipleri.ts` elle).
 
 ## Sıradaki (hackathon sonrası; ADR-048 ile ertelendi)
 1. **P2b-2 [frontend]** Giriş ve öğrenci listesi ekranları, `packages/shared` tip üretimi (M1-M3).
 2. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
-3. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
+3. **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
 4. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
 5. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
 6. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
@@ -65,8 +51,6 @@ Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışı
 
 ## Engeller ve açık sorular
 Ayrıntılı liste: `docs/10` A bölümü. Özet:
-- **GPU uyumu doğrulanmadı** (RTX 5070 Ti, CUDA 12.8; P0).
-- **Hugging Face erişim onayları:** pyannote ve Bilge-embedding-1B (A2.1).
 - **Veri seti ve model lisansları** (A2.3, A2.4; `docs/kullanici-verileri/veri-lisanslari.md`).
 - **ÇEDDÖ** açık adı (A2.6; `docs/kullanici-verileri/olcekler.md`); ortaokul ölçeği (analist).
 - **Sentetik görüşme kayıtları ve acil durum test seti** ekip tarafından hazırlanacak (A3).

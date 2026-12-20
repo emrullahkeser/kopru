@@ -218,7 +218,7 @@ Konu adları: Aile · Akranlar ve dışlanma · Zorbalık · Okul uyumu · Okul 
 | `guven.kalibrasyon.yetersiz` | Kalibrasyon yetersiz |
 | `guven.kalibrasyon.yetersiz.aciklama` | Öğrencinin nötr konuşması {KALIBRASYON_MIN_SANIYE} saniyeden kısa. Bu yüzden ses tonu karşılaştırması yapılmadı. Sonraki görüşmenin başında birkaç nötr soru sorabilirsiniz. |
 | `guven.mecaz` | Deyim veya mecaz sayılıp uyarı dışında bırakılan ifadeler: {sayi}. Bağlamını dökümden kontrol edin. |
-| `guven.sinir` | Modeller yetişkin ve oyuncu sesleriyle sınandı. Gerçek çocuk konuşmasındaki doğruluk bilinmiyor. |
+| `guven.sinir` | Modeller şimdilik yalnızca sentetik seslerle denendi. Gerçek çocuk konuşmasındaki doğruluk bilinmiyor. |
 
 ### 7.4 Eksen 3: Önerilen adım
 | Anahtar | Metin |

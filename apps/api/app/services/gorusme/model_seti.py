@@ -36,7 +36,7 @@ def _kur(anahtar: tuple[str, ...]) -> Modeller:
         stt=stt_olustur(ayar(a.stt_adaptor, a.whisper_model, hesap_turu=a.whisper_compute_type)),
         vad=vad_olustur(ayar(a.vad_adaptor)),
         ayirici=konusmaci_ayirici_olustur(ayar(a.diarization_adaptor)),
-        ner=ner_olustur(ayar(a.ner_adaptor, a.ner_model or "")),
+        ner=ner_olustur(ayar(a.ner_adaptor, a.ner_model)),
         duygu=duygu_olustur(ayar(a.duygu_adaptor, a.duygu_model)),
         gomme=gomme_olustur(ayar(a.gomme_adaptor, a.gomme_model, revizyon=a.gomme_revizyon or "")),
         mock="mock" in kipler,

@@ -236,7 +236,7 @@ def test_ornek_env_sir_icermez_ve_varsayilanlarla_ayni(ayar_degistir):
     for ad in (*SIRLAR, "HF_TOKEN", "ANTHROPIC_API_KEY"):
         assert ornek.pop(ad) == "", ad
     anahtara_benzeyen = {ad for ad, deger in ornek.items() if re.fullmatch(r"[A-Za-z0-9+/_=-]{32,}", deger)}
-    assert anahtara_benzeyen <= {"DUYGU_MODEL"}  # uzun model adı
+    assert anahtara_benzeyen <= {"DUYGU_MODEL", "NER_MODEL"}  # uzun model adları
     # Bilinçli fark: kodun varsayılanı güvenli, örnek dosya HTTP üzerinden LAN demosu içindir.
     assert ornek.pop("CEREZ_GUVENLI") == "false"
     assert ayarlar().cerez_guvenli is True

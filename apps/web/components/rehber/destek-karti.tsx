@@ -6,6 +6,10 @@ import { KONU_ADI, sureYaz, yuzdeYaz } from "@/lib/bicim";
 import { METIN } from "@/lib/metinler";
 
 const ONERI = {
+  acil: {
+    baslik: "Önce acil uyarıyı değerlendirin",
+    metin: "Bu görüşmede acil uyarı var. Karttaki sinyaller bu uyarının yerine geçmez ve onu hafifletmez.",
+  },
   oncelikli: {
     baslik: "Öncelikli destek görüşmesi önerilir",
     metin: "En az iki bağımsız kaynak belirgin ve güven değerleri yeterli.",
@@ -80,7 +84,7 @@ function Guven({ ad, children }: { ad: string; children: ReactNode }) {
   );
 }
 
-export function DestekKarti({ kart }: { kart: KartVerisi | null }) {
+export function DestekKarti({ kart, acil }: { kart: KartVerisi | null; acil: boolean }) {
   if (!kart) {
     return (
       <Panel baslik="Karar destek kartı">
@@ -89,7 +93,7 @@ export function DestekKarti({ kart }: { kart: KartVerisi | null }) {
     );
   }
   const { eksen1, eksen2, eksen3 } = kart;
-  const oneri = ONERI[eksen3.aksiyon];
+  const oneri = ONERI[acil ? "acil" : eksen3.aksiyon];
   const sessiz = eksen1.sinyaller.every((s) => !s.belirgin && s.konular.length === 0);
   return (
     <Panel baslik="Karar destek kartı" yan={<span className="text-sm text-muted-foreground">Kriter seti: {kart.rubric_surumu}</span>}>

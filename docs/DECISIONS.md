@@ -305,3 +305,16 @@
 - Paket başına tam `qa-test` + `guvenlik-etik` döngüsü yerine: uygulama sonunda tek duman testi ve tek kısa güvenlik kontrol listesi (H3).
 - MVP dışı (hackathon sonrası): gerçek adaptörler (P5a), şifreli kasa ekranı, ölçek modülü, trend, eval_lab raporu ekranı, SLA yükseltme, öğrenci portalının özet dışı kısmı.
 - İnceleme bulgularından yalnızca Y1 (giriş sınırı) ve Y2'nin demo şeridi bu turda; Y3, O1, O2, O5, N1, N2 bilinen risk olarak `PROGRESS.md`'de bekler ve sunumda "bilinen sınırlar"da söylenir.
+
+## ADR-049: Bilge-embedding-1B varsayılan gömme modeli; gerçek adaptörler bağlandı
+**Tarih:** 20.12.2026 · **Durum:** Kabul (kullanıcı modeli indirip demo için bağlanmasını istedi)
+
+**Bağlam:** ADR-047, Bilge'yi erişim onayı, uzak kodun okunması ve ölçüm koşuluna bağlamıştı. Kullanıcı modeli `data/modeller/Bilge-embedding-1B.tar` olarak verdi.
+
+**Karar:**
+1. `modeling_llama_bidirect.py` baştan sona okundu: standart Llama katmanları ve çift yönlü maske; ağ, dosya, süreç veya `eval` çağrısı yok. Kod yalnızca SHA-256 özeti `483ac5fc…1220` ise çalışır (`apps/api/app/ai/gercek.py`); bu denetim `GOMME_REVIZYON` yerine geçer. Ağırlık dosyası safetensors, özeti `897be564…f27f`.
+2. Ölçüm (uydurma 24 konu cümlesi, 6 nötr cümle): Bilge 21/24, MiniLM 16/24 doğru konu. Konu eşiği Bilge için 0,70, MiniLM için 0,50; eşik aynı küçük küme üzerinde seçildi, doğruluk kanıtı değildir. MiniLM yedek: `GOMME_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
+3. VAD, konuşmacı ayırma, STT, duygu ve NER adaptörleri ADR-047 modelleriyle bağlandı. Rehber ses örneği ekranı gelene kadar kayıtta ilk konuşan rehber sayılır.
+4. Görüşme istek içinde, birer birer işlenir (ADR-048); ses ve ham döküm diske yazılmaz.
+
+**Sonuç:** Yerel TTS ile üretilen iki sesli 161 saniyelik kayıt 15-16 saniyede işlendi, en çok 3,8 GB GPU belleği kullanıldı. Bu ölçüm yalnızca hattın çalıştığını gösterir; insan sesi ve gerçek çocuk konuşmasında sınanmadı (ADR-044).

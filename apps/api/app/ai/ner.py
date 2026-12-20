@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
 from .mock_veri import varlik_sozlugu
-from .ortak import Adaptor, AdaptorAyari, MockTemeli, gercek_yok, mock_mu
+from .ortak import Adaptor, AdaptorAyari, MockTemeli, mock_mu
 
 VarlikTuru = Literal["KISI", "MEKAN", "KURUM", "TARIH"]
 
@@ -79,4 +79,6 @@ class MockNer(MockTemeli):
 def ner_olustur(ayar: AdaptorAyari) -> Ner:
     if mock_mu("ner", ayar):
         return MockNer()
-    raise gercek_yok("ner")
+    from .gercek import BertNer  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return BertNer(ayar)

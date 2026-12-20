@@ -17,7 +17,7 @@ export const METIN = {
   sinyalYok: "Bu görüşmede öne çıkan bir sinyal yok. Bu, her şeyin yolunda olduğu anlamına gelmez.", // sinyal.yok
   uyumsuzluk:
     "Söyledikleri ile ses örüntüsü farklı yönde. Bunun birçok nedeni olabilir (yorgunluk, utangaçlık, ikinci dil). Görüşmede açık uçlu sormak isteyebilirsiniz.", // uyumsuzluk.metin
-  guvenSinir: "Modeller yetişkin ve oyuncu sesleriyle sınandı. Gerçek çocuk konuşmasındaki doğruluk bilinmiyor.", // guven.sinir
+  guvenSinir: "Modeller şimdilik yalnızca sentetik seslerle denendi. Gerçek çocuk konuşmasındaki doğruluk bilinmiyor.", // guven.sinir
   acilNeden:
     "Bu uyarı ifade listesine göre çalışan bir kuraldan geldi. Emin olunamayan ifadeler de uyarı olarak düşer; değerlendirme sizindir.", // acil.neden
   acilYz: "Bu vakada yapay zekâ metin üretmez. Veliye otomatik bir şey gönderilmedi.", // acil.yz, acil.veli

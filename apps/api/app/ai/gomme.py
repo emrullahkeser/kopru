@@ -10,7 +10,7 @@ from typing import Literal, Protocol
 
 import numpy as np
 
-from .ortak import Adaptor, AdaptorAyari, MockTemeli, gercek_yok, mock_mu
+from .ortak import Adaptor, AdaptorAyari, MockTemeli, mock_mu
 
 # Mock'un anahtar kelime sözlüğü: konu -> küçük harfli kelime başları
 KONU_SOZLUGU: dict[str, tuple[str, ...]] = {
@@ -67,4 +67,6 @@ class MockGomme(MockTemeli):
 def gomme_olustur(ayar: AdaptorAyari) -> Gomme:
     if mock_mu("gomme", ayar):
         return MockGomme()
-    raise gercek_yok("gomme")
+    from .gercek import CumleGomme  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return CumleGomme(ayar)

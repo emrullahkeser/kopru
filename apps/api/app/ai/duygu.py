@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 
 from .mock_veri import gorusme_coz
-from .ortak import Adaptor, AdaptorAyari, Konusmaci, MockTemeli, Ses, gercek_yok, mock_mu, ortusme, ses_dogrula
+from .ortak import Adaptor, AdaptorAyari, Konusmaci, MockTemeli, Ses, mock_mu, ortusme, ses_dogrula
 
 # emotion2vec+ sınıflarının sırası
 DUYGU_SINIFLARI = ("kizgin", "igrenmis", "korkmus", "mutlu", "notr", "diger", "uzgun", "saskin", "bilinmiyor")
@@ -97,4 +97,6 @@ class MockDuygu(MockTemeli):
 def duygu_olustur(ayar: AdaptorAyari) -> DuyguAnalizi:
     if mock_mu("duygu", ayar):
         return MockDuygu()
-    raise gercek_yok("duygu")
+    from .gercek import Emotion2Vec  # ağır kitaplıklar yalnızca gerçek kipte
+
+    return Emotion2Vec(ayar)

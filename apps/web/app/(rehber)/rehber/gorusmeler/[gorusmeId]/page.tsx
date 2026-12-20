@@ -69,7 +69,7 @@ export default async function Sayfa({ params }: { params: Promise<{ gorusmeId: s
       />
       {g.durum === "hata" && <HataKutusu metin={METIN.acilHataAdimi} />}
       {g.acil.length > 0 && <AcilSerit g={g} />}
-      <DestekKarti kart={g.kart} />
+      <DestekKarti kart={g.kart} acil={g.acil.length > 0} />
       <Panel baslik="Görüşme dökümü">
         <p className="border-b px-4 py-3 text-muted-foreground">
           Adlar ve yerler [AKRAN_1], [YER_1] gibi etiketlerle gizlenir. Otomatik gizleme bazı adları kaçırabilir.

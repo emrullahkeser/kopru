@@ -88,7 +88,7 @@ class Ayarlar(BaseSettings):
     duygu_model: str = "emotion2vec/emotion2vec_plus_large"
     gomme_model: str = "BILGEM-AI/Bilge-embedding-1B"
     gomme_revizyon: str | None = None
-    ner_model: str | None = None
+    ner_model: str = "saribasmetehan/bert-base-turkish-uncased-ner"
     hf_token: SecretStr | None = None
     model_dizini: Path = Path("data/modeller")
     model_sicak_tut: bool = True
