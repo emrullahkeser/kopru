@@ -29,6 +29,8 @@ powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1 -Gercek
 - `demo_*.wav`: demo kipi içindir. Sesin kendisi boştur, içindeki imza hazır senaryoyu seçer.
 - `gercek_*.wav`: `-Gercek` kipi içindir. Yeni kayıt: `.venv\Scripts\python.exe eval_lab\senaryolar\seslendir.py kotulesen-1 3`
 
+Ses tonu uyarısını gerçek modellerle görmek için aynı öğrenciye sırayla `gercek_kotulesen-1_1`, `_2` ve `_3` dosyalarını yükleyin; ilk ikisi öğrencinin olağan konuşmasını öğretir (en az 30 saniye). Üçüncü kayıtta öğrencinin sesi yapay olarak yavaşlatılıp kısıldı (`--yavas-kisik`). Uyarı **Bugün** ekranına düşer.
+
 ## Yeni bilgisayarda kurulum
 
 Python 3.13 ve Node.js kurulu olmalı:

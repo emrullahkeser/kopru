@@ -155,6 +155,7 @@ def kart_hesapla(
         ses |= {
             "durum": "hazir",
             "belirgin": olumsuz_ses,
+            "guvenilir": guvenli_ses,
             "guven": round(guven, 2),
             "ayrintilar": [
                 {"ad": "hiz_hece_sn", "olagan": round(float(hiz0), 1), "simdi": round(float(hiz), 1)},

@@ -88,6 +88,18 @@ export interface GorusmeDetayi {
     goruldu: boolean;
   }[];
   kart: KartVerisi | null;
+  ses_uyarisi: "yok" | "yeni" | "goruldu";
+}
+
+export interface SesUyarisi {
+  gorusme_id: number;
+  ogrenci_ad: string;
+  sinif: string;
+  tarih: string;
+  guven: number;
+  ayrintilar: Sinyal["ayrintilar"];
+  kanit: Kanit[];
+  metin_belirgin: boolean;
 }
 
 export interface AcilSatiri {

@@ -11,6 +11,7 @@ from app.models import AcilUyari, DenetimEylemi, Kart, Kullanici, Ogrenci, Segme
 from app.schemas.gorusme import BolumYaniti, GorusmeDetayi, GorusmeNo, GorusmeUyarisi, KartYaniti
 from app.services import acil, denetim, gorusme
 from app.services.acil import vaka
+from app.services.sinyal.ses_uyarisi import uyaran_sinyal
 from app.yetki import AtanmisGorusme, Girisli, Vt, atanmis_ogrenciyi_bul
 
 router = APIRouter(
@@ -80,4 +81,5 @@ def gorusme_detayi(kayit: AtanmisGorusme, kullanici: Girisli, vt: Vt) -> Gorusme
         )
         if kart
         else None,
+        ses_uyarisi="yok" if not uyaran_sinyal(kart) else "goruldu" if kart.ses_uyari_gorulme else "yeni",
     )

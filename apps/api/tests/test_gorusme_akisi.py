@@ -9,8 +9,9 @@ import pytest
 import soundfile as sf
 
 from app.ai.mock_veri import demo_sesi, gorusme_al, gorusmeler, varlik_sozlugu
-from app.models import AcilUyari
+from app.models import AcilUyari, Kart
 from app.services.gorusme import model_seti
+from app.services.sinyal.ses_uyarisi import uyaran_sinyal
 from test_auth_rbac import KOKEN, giris, oturumlu, uygulama_demo, yeni_istemci  # noqa: F401
 
 
@@ -88,6 +89,43 @@ def test_acil_uyari_veli_mesajini_kapatir_ve_vaka_kapaninca_acar(oturumlu):
     assert rehber.post(kapat, json={"gerekce": "Koruma süreci tamamlandı."}, headers=KOKEN).status_code == 204
     assert rehber.get("/rehber/acil").json() == []
     assert talep_ac(rehber).status_code == 201
+
+
+def test_ses_tonu_uyarisi_rehbere_duser_ve_gorulunce_kapanir(oturumlu):
+    rehber = oturumlu("rehber1")
+    for no in (1, 2):
+        assert detay(rehber, 2, "kotulesen-1", no)["ses_uyarisi"] == "yok"
+    assert rehber.get("/rehber/ses-uyarilari").json() == []
+    d = detay(rehber, 2, "kotulesen-1", 3)
+    assert d["ses_uyarisi"] == "yeni"
+    (u,) = rehber.get("/rehber/ses-uyarilari").json()
+    assert u["gorusme_id"] == d["id"] and u["kanit"] and u["metin_belirgin"] is True
+    uc = f"/rehber/gorusmeler/{d['id']}/ses-uyarisi/goruldu"
+    diger = oturumlu("rehber2")
+    assert diger.get("/rehber/ses-uyarilari").json() == []
+    assert diger.post(uc, headers=KOKEN).status_code == 404
+    for ad in ("veli2", "ogrenci2"):
+        istemci = oturumlu(ad)
+        assert istemci.get("/rehber/ses-uyarilari").status_code == 403
+        assert istemci.post(uc, headers=KOKEN).status_code == 403
+    assert rehber.post(uc, headers=KOKEN).status_code == 204
+    assert rehber.get("/rehber/ses-uyarilari").json() == []
+    assert rehber.get(f"/rehber/gorusmeler/{d['id']}").json()["ses_uyarisi"] == "goruldu"
+
+
+def test_ses_tonu_tek_basina_uyarir_ama_oncelik_baslatmaz(oturumlu):
+    rehber = oturumlu("rehber1")
+    d = detay(rehber, 1, "uyumsuzluk-1")
+    (u,) = rehber.get("/rehber/ses-uyarilari").json()
+    assert u["metin_belirgin"] is False and d["kart"]["eksen3"]["aksiyon"] == "olagan"
+
+
+@pytest.mark.parametrize("degisen", [{"belirgin": False}, {"guvenilir": False}, {"durum": "kapali", "belirgin": False}])
+def test_guveni_dusuk_veya_belirsiz_sapma_uyarmaz(degisen):
+    ses = {"ad": "akustik", "durum": "hazir", "belirgin": True, "guvenilir": True}
+    kart = lambda s: Kart(gorusme_id=1, rubric_surumu="x", eksen1_json={"sinyaller": [s]}, eksen2_json={}, eksen3_json={})  # noqa: E731
+    assert uyaran_sinyal(kart(ses)) and uyaran_sinyal(kart(ses | degisen)) is None
+    assert uyaran_sinyal(None) is None
 
 
 def test_veli_yalniz_onaylanan_mesaji_gorur(oturumlu):

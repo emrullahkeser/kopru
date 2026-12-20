@@ -69,6 +69,20 @@ export default async function Sayfa({ params }: { params: Promise<{ gorusmeId: s
       />
       {g.durum === "hata" && <HataKutusu metin={METIN.acilHataAdimi} />}
       {g.acil.length > 0 && <AcilSerit g={g} />}
+      {g.ses_uyarisi !== "yok" && (
+        <section className="flex flex-wrap items-center justify-between gap-4 border border-l-4 border-l-primary bg-card p-4">
+          <div className="flex max-w-prose flex-col gap-1">
+            <h2 className="font-semibold text-primary-koyu">Ses tonu uyarısı: {METIN.sesUyarisi.toLocaleLowerCase("tr")}</h2>
+            {g.acil.length === 0 && <p>{METIN.sesUyarisiAdim}</p>}
+            <p className="text-sm text-muted-foreground">{METIN.sesUyarisiAciklama}</p>
+          </div>
+          {g.ses_uyarisi === "yeni" ? (
+            <EylemDugmesi yol={`/rehber/gorusmeler/${g.id}/ses-uyarisi/goruldu`}>Gördüm</EylemDugmesi>
+          ) : (
+            <Etiket>Görüldü</Etiket>
+          )}
+        </section>
+      )}
       <DestekKarti kart={g.kart} acil={g.acil.length > 0} />
       <Panel baslik="Görüşme dökümü">
         <p className="border-b px-4 py-3 text-muted-foreground">

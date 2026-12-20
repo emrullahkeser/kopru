@@ -318,3 +318,13 @@
 4. Görüşme istek içinde, birer birer işlenir (ADR-048); ses ve ham döküm diske yazılmaz.
 
 **Sonuç:** Yerel TTS ile üretilen iki sesli 161 saniyelik kayıt 15-16 saniyede işlendi, en çok 3,8 GB GPU belleği kullanıldı. Bu ölçüm yalnızca hattın çalıştığını gösterir; insan sesi ve gerçek çocuk konuşmasında sınanmadı (ADR-044).
+
+## ADR-050: Ses tonu uyarısı rehberin ana ekranına düşer
+**Tarih:** 20.12.2026 · **Durum:** Kabul (kullanıcı duygu analizinin öğretmeni uyarmasını istedi)
+
+**Karar:**
+1. Ses tonu sinyali belirgin ve güveni yeterliyse (`rubric_v1` eşikleri) Bugün ekranında ve görüşme sayfasının başında uyarı çıkar; rehber "Gördüm" diyene kadar listede kalır. Güven düşükse uyarı oluşmaz (ADR-033, 4. koşul).
+2. Uyarı acil uyarıdan ayrı listelenir, öneriyi ve önceliği değiştirmez, veliye hiçbir şey göndermez. Duygu adı yazılmaz; "kendi olağan örüntüsünden belirgin sapma" denir.
+3. Yalnızca atanmış rehber görür; öğrenci ve veli uçlara erişemez.
+
+**Sonuç:** `kart.ses_uyari_gorulme` sütunu eklendi. Eski bir veritabanı yeniden kurulmalıdır; `scripts/baslat.ps1` bunu her açılışta yapar.

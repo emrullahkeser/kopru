@@ -156,6 +156,7 @@ class Kart(SQLModel, table=True):
     eksen1_json: dict = Field(sa_type=Json)
     eksen2_json: dict = Field(sa_type=Json)
     eksen3_json: dict = Field(sa_type=Json)
+    ses_uyari_gorulme: datetime | None = Field(default=None, sa_type=UtcZaman)
     olusturma: datetime = Field(default_factory=simdi, sa_type=UtcZaman)
 
 

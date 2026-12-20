@@ -7,6 +7,7 @@
 **UYGULAMA** (20.12.2026'dan beri; kullanıcı geçiş denetimi raporunu onayladı).
 
 ## Son güncelleme
+20.12.2026 (11. tur): **Ses tonu uyarısı eklendi (ADR-050).** Belirgin ve güveni yeterli sapma Bugün ekranına ve görüşme sayfasının başına düşer, "Gördüm" ile kapanır. Gerçek modellerle ve tarayıcıda sınandı; kayıtlar TTS, üçüncüsü yapay yavaşlatılıp kısıldı. 776 test geçiyor.
 20.12.2026 (10. tur): **Hızlı demo bitti.** API akışı (H1), web ekranları (H2), `scripts/baslat.ps1`, gerçek yapay zekâ adaptörleri ve Bilge (ADR-049). Orkestra kullanılmadı (kullanıcı isteği). Tarayıcıda uçtan uca denendi.
 20.12.2026 (9. tur): Geçiş denetimi çalıştı; 8 plan açığı ve küçük çelişkiler kapatıldı (ADR-045). Kullanıcı onayıyla faz UYGULAMA oldu. Node.js 26.15.1 ve betik izni hazır. Paketler tek personaya bölündü.
 20.12.2026 (8. tur, ek): Yeni oturum için kısa komut tanımlandı: "başla" / "devam" faza göre yorumlanır (`CLAUDE.md` 0.3, `docs/11` 3).

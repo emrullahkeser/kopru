@@ -29,6 +29,11 @@ export const METIN = {
   acilSinir: "Yalnızca bu uyarıyı görüyorsunuz. Öğrencinin görüşmeleri ve diğer bilgileri size kapalı.", // acil.yedek.sinir
   acilHataAdimi:
     "Bu kaydın işlenmesi tamamlanmadı. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. Sizi endişelendiren bir şey varsa beklemeden harekete geçin.", // adim.hata.dokum_kural_maske
+  sesUyarisi: "Kendi olağan örüntüsünden belirgin sapma", // sinyal.akustik.belirgin
+  sesUyarisiAciklama:
+    "Ses tonu öğrencinin kendi olağan konuşmasıyla karşılaştırılır. Nedenini söylemez, tanı değildir ve tek başına öncelikli görüşme önermez.", // bugun.ses.aciklama
+  sesUyarisiAdim: "İşaretli bölümleri okuyun, sonra öğrenciyle kısa bir görüşme yapmayı düşünün.", // ses_uyarisi.adim
+  sesUyarisiBos: "Görülmeyi bekleyen ses tonu uyarısı yok. Bu, her şeyin yolunda olduğu anlamına gelmez.", // bugun.ses.bos
 
   // metinler.md'de henüz karşılığı yok; urun-ux onayı bekliyor.
   menu: "Menü",

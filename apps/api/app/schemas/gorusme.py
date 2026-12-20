@@ -100,6 +100,18 @@ class GorusmeDetayi(BaseModel):
     bolumler: list[BolumYaniti]
     acil: list[GorusmeUyarisi]
     kart: KartYaniti | None
+    ses_uyarisi: Literal["yok", "yeni", "goruldu"]
+
+
+class SesUyarisi(BaseModel):
+    gorusme_id: int
+    ogrenci_ad: str
+    sinif: str
+    tarih: datetime
+    guven: float
+    ayrintilar: list[SinyalAyrintisi]
+    kanit: list[Kanit]
+    metin_belirgin: bool
 
 
 class AcilSatiri(BaseModel):

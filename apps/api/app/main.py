@@ -12,7 +12,8 @@ from app.ai.ortak import AdaptorYuklenemedi
 from app.config import AyarHatasi, ayarlar
 from app.db import motor, tablolari_olustur
 from app.hatalar import BuyukGovdeYaniti, HataKodu, belge, hatalari_bagla
-from app.routers import auth, ogrenci, rehber_acil, rehber_gorusmeler, rehber_ogrenciler, sistem, veli_mesajlari
+from app.routers import auth, ogrenci, rehber_acil, rehber_gorusmeler, rehber_ogrenciler
+from app.routers import rehber_ses_uyarilari, sistem, veli_mesajlari
 from app.services.gorusme.model_seti import modeller
 from app.yetki import kapi, rotalari_denetle
 
@@ -20,6 +21,7 @@ ROUTERLAR = (
     auth.router,
     rehber_ogrenciler.router,
     rehber_acil.router,
+    rehber_ses_uyarilari.router,
     rehber_gorusmeler.router,
     veli_mesajlari.rehber_router,
     veli_mesajlari.veli_router,

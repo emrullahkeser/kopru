@@ -50,6 +50,10 @@
 | `bugun.acil.baslik` | Acil uyarılar |
 | `bugun.acil.bos` | Şu anda bekleyen acil uyarı yok. Kural bazı ifadeleri kaçırabilir. |
 | `bugun.acil.denetim_eksik` | Acil durum denetimi tamamlanmayan {sayi} görüşme var. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. (Koşul: sayı 0'dan büyük; uyarı listesi boş olsa da olmasa da gösterilir. Sayıyı API döndürür: P7a; tanımı tablonun altında) |
+| `bugun.ses.baslik` | Ses tonu uyarıları |
+| `bugun.ses.bos` | Görülmeyi bekleyen ses tonu uyarısı yok. Bu, her şeyin yolunda olduğu anlamına gelmez. |
+| `bugun.ses.aciklama` | Ses tonu öğrencinin kendi olağan konuşmasıyla karşılaştırılır. Nedenini söylemez, tanı değildir ve tek başına öncelikli görüşme önermez. |
+| `ses_uyarisi.adim` | İşaretli bölümleri okuyun, sonra öğrenciyle kısa bir görüşme yapmayı düşünün. |
 | `bugun.sure.baslik` | Süresi dolan vakalar |
 | `bugun.sure.bos` | Süresi dolan vaka yok. |
 | `bugun.istek.baslik` | Görüşme istekleri |

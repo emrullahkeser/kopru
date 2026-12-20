@@ -211,6 +211,7 @@ denetim_log(id, kisi_id, eylem, hedef, zaman, onceki_ozet, ozet)            -- g
 | `GET /rehber/gorusmeler/{id}/ses?bolum=` | atanmış rehber | M6, M12 | Süre dolmadıysa bölüm sesi akışı; denetim kaydı |
 | `PUT /rehber/gorusmeler/{id}/ozet` | atanmış rehber | M18 | Onaylı özet öğrenciye görünür; acil vakada LLM taslağı yok |
 | `POST /rehber/ogrenciler/{id}/hedefler` · `PUT /rehber/hedefler/{id}` | atanmış rehber | M17 |  |
+| `GET /rehber/ses-uyarilari` · `POST /rehber/gorusmeler/{id}/ses-uyarisi/goruldu` | rehber (yalnızca atanmış; ADR-050) | M11 |  |
 | `GET /rehber/acil` · `POST /rehber/acil/{id}/goruldu` | rehber (atanmış; yükseltilmiş yedek; öğrenci rehbersizse hepsi) | M9 |  |
 | `GET /rehber/vakalar` · `PUT /rehber/vakalar/{id}/durum` | atanmış rehber | M13 | Gerekçe zorunlu |
 | `POST /rehber/kasa/ac` · `GET /rehber/kasa/kayitlarim` | atanmış rehber | M10 | Gerekçe ≥ 20 karakter |
