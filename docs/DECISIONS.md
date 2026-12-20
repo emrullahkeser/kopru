@@ -297,3 +297,11 @@
 4. **Çevrimdışı zorunluluğu:** FunASR `disable_update=True`, `PYANNOTE_METRICS_ENABLED=false`, `HF_HUB_OFFLINE=1`; adaptörler modelleri yalnızca `MODEL_DIZINI`'nden yükler.
 
 **Sonuç:** `HF_TOKEN` MVP için gerekmez. `.env.example` model adları ve `requirements-ai.txt` sürümleri backend tarafından buna göre güncellenir.
+
+## ADR-048: Zaman ve token sınırı nedeniyle hızlı demo planı
+**Tarih:** 20.12.2026 · **Durum:** Kabul (kullanıcı: "zamanımız kalmadı, maks 1 saat çalıştırabiliriz")
+
+**Karar:** Kalan iş tek bir uçtan uca demo akışına indirildi, mock/demo modunda: giriş → öğrenci listesi → görüşme yükle (mock hat, işçisiz eşzamanlı) → acil kural motoru (sözlük v1) → basit kart (`rubric_v1`) → veli talebi (şablon) → rehber onayı → veli mesajı. `docs/05` kesme listesinin 1-12. adımları uygulanmış sayılır; "asla kesilmez" listesi geçerli.
+- Paket başına tam `qa-test` + `guvenlik-etik` döngüsü yerine: uygulama sonunda tek duman testi ve tek kısa güvenlik kontrol listesi (H3).
+- MVP dışı (hackathon sonrası): gerçek adaptörler (P5a), şifreli kasa ekranı, ölçek modülü, trend, eval_lab raporu ekranı, SLA yükseltme, öğrenci portalının özet dışı kısmı.
+- İnceleme bulgularından yalnızca Y1 (giriş sınırı) ve Y2'nin demo şeridi bu turda; Y3, O1, O2, O5, N1, N2 bilinen risk olarak `PROGRESS.md`'de bekler ve sunumda "bilinen sınırlar"da söylenir.

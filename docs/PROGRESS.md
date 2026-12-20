@@ -26,13 +26,32 @@
 - [x] **P1a API iskeleti** (20.12.2026): config, SQLite (WAL), 26 tablo, AES-GCM alan şifreleme, hash zincirli denetim, işçi iskeleti, seed. Başlatma: `apps/api` içinde `python -m app.main`. Elle sınandı; kalıcı testler yazılıyor.
 
 ## Süren
-**Devir notu (20.12.2026, 10. tur):** Önceki oturum saatlik limite takıldı; bu oturum devraldı. Bulunan durum: P2b-1 (tip denetimi, lint, build temiz), P3 (adaptörler, mock, sözlük v1, 10 senaryo) ve P1a testleri ara commit olarak kaydedildi (`5db3624`, `09111f4`, `3529fb5`). İlk tur modelleri indi (6 model; `gomme_e5_base` ertelendi, yarım dosya duruyor). Ollama'da model yoktu.
-- **P0b [ai-ml]** Bitti (`9df3051`, `eval_lab/p0/RAPOR.md`). GPU çalışıyor; seçilen modeller birlikte tepe 3,8 GB VRAM; 5 dk kayıt 22 sn (sıcak) - 60 sn (soğuk). Modeller ADR-047. **Backend'e bekleyen iş:** `requirements-ai.txt` sabitleme (RAPOR 7. bölüm: av 18.1.1, soundfile, ctranslate2, huggingface_hub, modelscope, tokenizers), `.env.example` model adlarını ADR-047'ye göre güncelleme, `.venv`'den slowapi kaldırma. **ai-ml'e (P5a):** FunASR `disable_update=True`, `PYANNOTE_METRICS_ENABLED=false`, WeSpeaker `weights_only=True`; Ollama aynı GPU'dayken ölçüm, librosa.pyin süresi, VAD bölümleri üzerinden STT.
-- **Ollama** `gemma4:12b-it-qat` indiriliyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
-- **P1b [backend]** Commit edildi; 245 test geçiyor. slowapi kaldırıldı (çalışma klasöründeki `.env`'i ve `RATELIMIT_*` değişkenlerini okuyordu), yerine `limits` (yeni cihazlar için ortak 60/dk, tanıdık cihaz muaf). qa-test'e: giriş oran sınırı ve geçici kilit testleri, açık acil vakada bırakma 409 testi (ADR-046 c), `conftest.py:121` yorumundaki "slowapi". guvenlik-etik'e: ortak sayacın doldurulmasıyla yeni kullanıcıların bir dakika girememesi (bilinçli seçim, istemci adresine güvenilmiyor).
-- **Sonra:** qa-test P1b (giriş, oturum, üstlenme/kilit/bırakma) ve P3 (mock adaptörler, sözlük örnekleri) testleri → guvenlik-etik: P0a + P1a + P1b, P2b-1, P3 incelemesi → P2b-2.
+**HIZLI DEMO PLANI (ADR-048) — yeni oturum doğrudan bunu uygular, en çok ~1 saat.** Başka paket açma; token tasarrufu için az ajan, büyük paket, kısa rapor.
 
-## Sıradaki (sırayla; her satır tek persona, tek paket)
+Durum (20.12.2026 sonu): P0a, P0b, P1a, P1b, P2a, P2b-1, P3 bitti; 563 test geçiyor. P3 incelemesi kapandı (K1, O10). Ollama modeli indirmesi önceki oturumda başlatıldı; `ollama list` ile bak, yoksa veli taslağı şablonla gider (demo için yeterli).
+
+**H1 [backend] (~25 dk, H2 ile PARALEL)** `apps/api` içinde, `DEMO_MODE=true` varsayımıyla:
+1. Y1: giriş sınırı muafiyeti yalnızca cihaz çerezinin kendi hesabına (`sub`) tanınır.
+2. `POST /rehber/gorusmeler` (multipart: `ogrenci_id`, `ses`) → rıza denetimi → mock hat EŞZAMANLI çalışır (işçi yok): `app/ai` mock'ları → acil kural motoru (`services/acil/`, sözlük v1'i okur; LLM yok) → basit kart. Yanıt: `{gorusme_id}`.
+3. `GET /rehber/gorusmeler/{id}` → `{durum, bolumler:[{baslangic,bitis,konusmaci,metin_maskeli,stt_guven}], acil:[{kural_kodu,kategori,bolum_sira,not}], kart:{eksen1:[...],eksen2:{...},eksen3:{aksiyon,gerekce}}}`. Maskeleme: mock NER adlarını `[AKRAN_1]` gibi etiketle değiştir.
+4. `GET /rehber/acil` (açık uyarılar), `POST /rehber/acil/{id}/goruldu`.
+5. `POST /rehber/veli-talepleri` (`ogrenci_id`, `destek_turu`) → Jinja2 şablon taslağı, `onay_bekliyor`; acil vakada 409. `POST /rehber/veli-talepleri/{id}/onayla` (metin düzenlenebilir). `GET /veli/mesajlar` yalnızca `onaylandi`.
+6. Her yeni uç için en az bir test; `pytest` yeşil.
+
+**H2 [frontend] (~25 dk, H1 ile PARALEL)** `apps/web`, yukarıdaki sözleşmeye göre (tipleri elle yaz; `packages/shared` üretimi sonra):
+1. Giriş ekranı (`/giris` → `POST /api/auth/giris`), rol yönlendirmesi; rol yerleşimleri sunucuda rolü denetlesin (O4).
+2. Rehber: Öğrenciler (liste, üstlen/bırak, kilitli satır), Görüşme yükle (dosya + öğrenci seç), Görüşme detayı (bölümler, acil kırmızı şerit + 112 / ALO 183 + "bu vakada yapay zekâ metin üretmez", üç eksenli kart), Bugün (açık acil uyarılar), Veli onay (taslak düzenle + onayla).
+3. Veli: Mesajlar (yalnızca onaylı).
+4. Y2: rehber yerleşiminde kalıcı "Demo modu: sonuçlar sentetik" şeridi.
+5. `npm run tip-denetimi`, `lint`, `build` temiz.
+
+**H3 [qa-test] (~10 dk, H1+H2 bitince)** `apps/api/tests` + elle duman: seed → rehber girişi → `eval_lab/senaryolar` acil ve olağan senaryosunun mock sesiyle yükle → kart ve acil uyarı → veli talebi → onay → veli girişi → mesaj. Acil vakada LLM/şablon taslağının 409 verdiğini doğrula. Sonra guvenlik-etik yalnızca `CLAUDE.md` 4. bölüm 3, 4, 5, 6, 9, 17. kuralları kontrol eder (kod okuma, 5 dk).
+
+**Bitince:** `PROGRESS.md` güncelle, commit (push yok). Demo komutu: `apps/api` içinde `python -m app.seed` sonra `python -m app.main`; `apps/web` içinde `npm run dev`.
+
+**Bekleyen kullanıcı kararları (hackathon sonrası):** Y3/O2 şifreleme kapsamı, O1 HMAC denetim zinciri, O5 birden çok veli, N1/N2 sözlük (P5b öncesi). Ayrıntı: `docs/inceleme/2026-12-20-P0a-P1-P2b1-P3.md`. Backend'e bekleyen küçük işler: `requirements-ai.txt` sabitleme (`eval_lab/p0/RAPOR.md` 7), `.env.example` model adları (ADR-047), `VERI_SAKLAMA_SONU`.
+
+## Sıradaki (hackathon sonrası; ADR-048 ile ertelendi)
 1. **P2b-2 [frontend]** Giriş ve öğrenci listesi ekranları, `packages/shared` tip üretimi (M1-M3).
 2. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
 3. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
