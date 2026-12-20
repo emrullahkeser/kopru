@@ -30,7 +30,7 @@ KONULAR: dict[str, tuple[str, ...]] = {
         "Arkadaşlarım beni gruba almıyor, dışlandım.",
         "Teneffüste tek başıma oturuyorum, arkadaşım yok.",
     ),
-    "zorbalik": ("Benimle dalga geçiyorlar, lakap takıyorlar.", "Sınıfta alay ediyorlar.", "Beni itip sataşıyorlar."),
+    "zorbalik": ("Benimle dalga geçiyorlar, lakap takıyorlar.", "Benimle alay ediyorlar.", "Beni itip sataşıyorlar."),
     "okul_uyumu": (
         "Okula gelmek istemiyorum.",
         "Dersleri kaçırdım, devamsızlığım arttı.",
@@ -41,7 +41,7 @@ KONULAR: dict[str, tuple[str, ...]] = {
         "Okuldan kaçıp sokakta geziyoruz.",
         "Mahalledeki büyük çocuklarla oturuyoruz.",
     ),
-    "madde": ("Sigara içiyorlar.", "Arkadaşlarım alkol içiyor.", "Bana uyuşturucu teklif ettiler."),
+    "madde": ("Sigara içiyorlar.", "Alkol içiyorlar.", "Bana uyuşturucu teklif ettiler."),
     "guvenlik": ("Beni tehdit ettiler, korkuyorum.", "Bana vuruyorlar, kendimi güvende hissetmiyorum.", "Kavga çıktı, çok korktum."),
     "gelecek_kaygisi": (
         "Gelecekten kaygılanıyorum.",

@@ -40,6 +40,9 @@ const IKONLAR: Readonly<Record<string, LucideIcon>> = {
   users: Users,
 };
 
+/** Verisi bağlı sayfalar. Diğerleri hazır olana kadar menüde gösterilmez. */
+const HAZIR = new Set(["bugun", "ogrenciler", "gorusme-yukle", "veli-onay", "gorusmelerim", "mesajlar"]);
+
 export interface HazirMenuOgesi {
   id: string;
   baslik: string;
@@ -55,7 +58,7 @@ export interface HazirMenuOgesi {
  */
 export function menuHazirla(rol: Rol, saglanan: readonly MenuKosulu[] = []): HazirMenuOgesi[] {
   return MENULER[rol]
-    .filter((oge) => !oge.kosul || saglanan.includes(oge.kosul))
+    .filter((oge) => HAZIR.has(oge.id) && (!oge.kosul || saglanan.includes(oge.kosul)))
     .map((oge) => {
       const Ikon = IKONLAR[oge.ikon];
       if (!Ikon) throw new Error(`Menü ikonu tanımlı değil: ${oge.ikon}`);

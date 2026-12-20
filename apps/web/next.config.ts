@@ -12,7 +12,8 @@ const ayar: NextConfig = {
   images: { unoptimized: true },
   // Sürüm uyarısı için npm kayıt sunucusuna gitmesin ve depoya AGENTS.md yazmasın.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  // Ses kaydı istek içinde işlenir; varsayılan 30 saniye uzun kayıtta yetmez.
+  experimental: { agentUpgrade: false, proxyTimeout: 900_000 },
   async headers() {
     return [
       { source: "/:path*", headers: SABIT_BASLIKLAR },

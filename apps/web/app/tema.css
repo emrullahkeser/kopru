@@ -2,37 +2,38 @@
  * KÖPRÜ tasarım değişkenleri: renk, köşe ve yazı tipi yalnızca burada tanımlanır.
  * Adlar shadcn/ui ile uyumludur. Metin çiftleri en az 4.5:1, arayüz sınırları (input,
  * ring, menu-isaret) en az 3:1 kontrast sağlar.
+ * Görünüm resmî kurum ekranlarını izler: keskin köşe, ince kenarlık, gölge yok, tek vurgu rengi.
  * destructive (kırmızı) yalnızca acil uyarı ve hata içindir; kişi veya öneri göstermez.
  */
 :root {
   color-scheme: light;
 
-  --background: #f3f6f5;
-  --foreground: #1b2a2f;
+  --background: #f3f5f7;
+  --foreground: #1c2833;
   --card: #ffffff;
-  --card-foreground: #1b2a2f;
+  --card-foreground: #1c2833;
   --popover: #ffffff;
-  --popover-foreground: #1b2a2f;
-  --primary: #1b5560;
-  --primary-koyu: #123f48;
+  --popover-foreground: #1c2833;
+  --primary: #1b5c9e;
+  --primary-koyu: #134577;
   --primary-foreground: #ffffff;
-  --secondary: #e3ebea;
-  --secondary-foreground: #1b2a2f;
-  --muted: #e3ebea;
-  --muted-foreground: #47585d;
-  --accent: #e3ebea;
-  --accent-foreground: #1b2a2f;
+  --secondary: #e7eef5;
+  --secondary-foreground: #1c2833;
+  --muted: #e7eef5;
+  --muted-foreground: #4a5865;
+  --accent: #e7eef5;
+  --accent-foreground: #1c2833;
   --destructive: #a3161c;
   --destructive-foreground: #ffffff;
-  --border: #c9d5d3;
-  --input: #6b7d82;
-  --ring: #1b5560;
+  --border: #c6d3e0;
+  --input: #6a7b8c;
+  --ring: #1b5c9e;
 
-  --menu-ustune: #e3ebea;
-  --menu-etkin: #d6e4e3;
-  --menu-isaret: #1b5560;
+  --menu-ustune: #e7eef5;
+  --menu-etkin: #d5e3f0;
+  --menu-isaret: #1b5c9e;
 
-  --radius: 0.5rem;
+  --radius: 0rem;
   /* Ağdan yazı tipi çekilmez; hepsi Türkçe harfleri içeren sistem yazı tipleridir. */
   --yazi-tipi: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
 }
@@ -40,11 +41,11 @@
 /* Rehberin sol menüsü. */
 .koyu-yuzey {
   --ring: #f2cf85;
-  --menu-ustune: #1d4852;
-  --menu-etkin: #265763;
+  --menu-ustune: #1b4468;
+  --menu-etkin: #225480;
   --menu-isaret: #f2cf85;
 
-  background: #12343c;
+  background: #12334f;
   color: #f1f6f5;
 }
 
@@ -72,8 +73,8 @@
   --color-menu-ustune: var(--menu-ustune);
   --color-menu-etkin: var(--menu-etkin);
   --color-menu-isaret: var(--menu-isaret);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
   --font-sans: var(--yazi-tipi);
 }
