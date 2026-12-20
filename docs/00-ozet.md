@@ -52,7 +52,7 @@ Alt Tema 2: Okul Terkini Önleme, Duygusal ve Sosyal Destek. Alt Tema 3: Öğret
 1. ÇEDDÖ'nün açık adı ve kaynağı (kullanıcıdan bekleniyor).
 2. Ortaokul için uygun, izinli bir ölçek (analist araştıracak).
 3. Veri seti lisanslarının doğrulanması (TurEV-DB, CREMA-D, RAVDESS) ve emotion2vec+ lisansı.
-4. pyannote ve Bilge-embedding erişim onayları; NER ve konuşmacı gömme modeli seçimi (P0).
+4. ~~Model seçimi~~ P0b ile yapıldı (ADR-047); Bilge-embedding ve pyannote hazır hattı MVP sonrası karşılaştırma.
 5. Ollama metin modeli seçimi (P0 ölçümü).
 
 ## Gerçek alana bırakılanlar

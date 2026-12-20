@@ -284,3 +284,16 @@
 | g | Veli talebi kendiliğinden açılmaz; talebi her zaman rehber açar. Kart yalnızca "aile desteği düşünülebilir" önerisi gösterir. | P8a |
 
 **Gerekçe:** Kaçırmak yanlış alarmdan pahalıdır (b, e); acil süreçte veri ve sorumluluk kopmamalıdır (c, f); reşit öğrencinin özerkliği (d); veliye giden her şeyin bir insan kararıyla başlaması (g, kural 3).
+
+## ADR-047: P0b ölçümüne göre MVP modelleri; ek indirme yok
+**Tarih:** 20.12.2026 · **Durum:** Kabul (kullanıcı: "şimdilik bu şekilde dene, ekstra indirme yapmayalım")
+
+**Bağlam:** P0b (`eval_lab/p0/RAPOR.md`) seçilen modellerin birlikte en çok 3,8 GB VRAM kullandığını ve 5 dk kaydın 22-60 sn'de işlendiğini ölçtü. pyannote'un hazır konuşmacı ayırma hattı (HF anahtarı ister) ve Bilge-embedding-1B (erişim onayı ve `trust_remote_code` ister) ölçülmedi.
+
+**Karar:**
+1. **Konuşmacı ayırma:** MVP'de WeSpeaker resnet34 konuşmacı gömmesiyle `docs/04` 3.2'deki 2. yöntem (rehber ses örneğiyle eşleme) birincil, 3. yöntem (iki küme + rehberin "bu benim" seçimi) yedek. pyannote hazır hattı MVP dışı; WeSpeaker ağırlığı `weights_only=True` + `safe_globals` ile okunur.
+2. **Konu sınıflandırma gömmesi:** Ek indirme yapılmadığı için MVP'de ölçülen `paraphrase-multilingual-MiniLM-L12-v2` birincil. Bilge-embedding-1B yalnızca erişim onayı, uzak kodun okunması ve ölçümden sonra karşılaştırılır (gerekirse yeni ADR).
+3. **Diğer seçimler:** STT faster-whisper large-v3 (`int8_float16`), duygu emotion2vec+ large, NER `saribasmetehan/bert-base-turkish-uncased-ner` (hitap sözcükleri listesiyle yanlış alarmlar elenir). Ertelenen modeller indirilmez.
+4. **Çevrimdışı zorunluluğu:** FunASR `disable_update=True`, `PYANNOTE_METRICS_ENABLED=false`, `HF_HUB_OFFLINE=1`; adaptörler modelleri yalnızca `MODEL_DIZINI`'nden yükler.
+
+**Sonuç:** `HF_TOKEN` MVP için gerekmez. `.env.example` model adları ve `requirements-ai.txt` sürümleri backend tarafından buna göre güncellenir.

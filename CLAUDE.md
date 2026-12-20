@@ -82,7 +82,7 @@ Bu dosya Claude Code ana oturumunun (orkestratörün) kurallarını tanımlar. O
 - **Monorepo:** `apps/web`, `apps/api`, `packages/shared`, `eval_lab/`, `scripts/`, `data/` (git dışı).
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts; tipler `openapi-typescript` ile üretilir.
 - **Backend:** FastAPI (Python 3.13), SQLModel, Pydantic, SQLite (WAL) varsayılan / PostgreSQL isteğe bağlı, Argon2id + JWT (httpOnly çerez), veritabanı tabanlı iş tablosu ve ayrı işçi süreci. Docker, Redis, MinIO yok.
-- **Yapay zekâ (yerel, adaptör + mock):** Silero VAD, faster-whisper (CTranslate2), konuşmacı ayırma (pyannote veya iki konuşmacılı kümeleme), emotion2vec+, Türkçe gömme modeli (Bilge-embedding-1B; yedeği takılabilir), Türkçe NER + kurallar, Ollama (yerel metin işleri).
+- **Yapay zekâ (yerel, adaptör + mock):** Silero VAD, faster-whisper (CTranslate2), konuşmacı ayırma (WeSpeaker gömmesi + rehber örneği / iki küme; ADR-047), emotion2vec+, çok dilli gömme modeli (MVP: MiniLM-L12; Bilge-embedding-1B sonra karşılaştırılır), Türkçe NER + kurallar, Ollama (yerel metin işleri).
 - **LLM:** Claude API (`anthropic` SDK, model `claude-opus-5-5`) yalnızca veli mesajı taslağı; zincir Claude → yerel → Jinja2 şablon.
 - Ayrıntılar: `docs/04-muhendislik-mimarisi.md`, `docs/DECISIONS.md`.
 

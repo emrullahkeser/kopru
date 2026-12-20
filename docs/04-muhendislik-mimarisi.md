@@ -74,8 +74,8 @@ Her adım `is` tablosunda bir kayıttır: `(gorusme_id, adim)` benzersiz anahtar
 - Toplam kalibrasyon süresi `KALIBRASYON_MIN_SANIYE` (30) altındaysa durum `yetersiz`: akustik sapma hesaplanmaz, kartta "kalibrasyon yetersiz" yazar.
 
 ### 3.2 Konuşmacı ayırma
-Sırayla denenir (yapılandırma `DIARIZATION_ADAPTOR`; 2. ve 3. yöntemin uç noktaları 5. bölümde):
-1. **pyannote.audio** (4.x) hazır konuşmacı ayırma hattı. Hugging Face erişim onayı ve `HF_TOKEN` gerekir; hattın adı ve lisansı ilk pakette (P0) doğrulanır.
+MVP'de (ADR-047) konuşmacı gömmesi WeSpeaker resnet34; 2. yöntem birincil, 3. yöntem yedek (yapılandırma `DIARIZATION_ADAPTOR`; uç noktalar 5. bölümde):
+1. **pyannote.audio** hazır hattı: MVP dışı (HF anahtarı ister, ölçülmedi).
 2. **Rehber ses kaydı ile eşleme:** Rehber bir kez 10 saniyelik ses örneği kaydeder (yalnızca şifreli konuşmacı gömmesi saklanır, örnek ses hemen silinir; rehber örneğini silebilir); bölümlerin konuşmacı gömmesi bu örneğe yakınsa "rehber", değilse "öğrenci". (Konuşmacı gömme modeli adayı ilk pakette seçilir.)
 3. **İki kümeli ayrım + rehber seçimi:** Bölümler iki kümeye ayrılır, rehber ilk görüşmede "bu benim" diye seçer.
 4. **Mock:** Sırayla değişen konuşmacı (demo ve testler).
@@ -260,11 +260,11 @@ Her bileşen bir Python `Protocol` arayüzü uygular; `*_ADAPTOR=gercek|mock` il
 | Bileşen | Gerçek | Yedek | Mock | Not |
 |---|---|---|---|---|
 | VAD | Silero VAD | enerji eşiği | sabit bölümler | CPU yeterli |
-| Konuşmacı ayırma | pyannote.audio 4.x | rehber örneği ile eşleme / iki küme + seçim | sırayla değişen | 3.2 |
+| Konuşmacı ayırma | WeSpeaker gömmesi + rehber örneğiyle eşleme (ADR-047) | iki küme + rehber seçimi | sırayla değişen | 3.2 |
 | STT | faster-whisper (`WHISPER_MODEL`, `WHISPER_COMPUTE_TYPE`) | daha küçük Whisper modeli | senaryo dökümü | Türkçe çocuk konuşmasında hata oranı bilinmiyor [K97][K98] |
 | Akustik duygu | emotion2vec+ (`DUYGU_MODEL`) | daha küçük sürüm / CPU | sentetik olasılıklar | Oyuncu verisiyle doğrulanmış [K92]; gerçek konuşmada düşüş beklenir [K99] |
-| Gömme | Bilge-embedding-1B (`GOMME_MODEL`, `GOMME_REVIZYON` sabit) [K96] | başka bir Türkçe/çok dilli gömme modeli | anahtar kelime sözlüğü | Erişim onayı ve `trust_remote_code`; revizyon sabitlenmeden çalıştırılmaz |
-| NER | Türkçe NER modeli (P0'da seçilir) | düzenli ifade + ad listesi | düzenli ifade | |
+| Gömme | paraphrase-multilingual-MiniLM-L12-v2 (ADR-047; P0b: 24 cümlede 20 doğru, sentetik) | anahtar kelime sözlüğü | anahtar kelime sözlüğü | Bilge-embedding-1B [K96] onay ve ölçümden sonra karşılaştırılır |
+| NER | saribasmetehan/bert-base-turkish-uncased-ner (ADR-047) | düzenli ifade + ad listesi | düzenli ifade | |
 | Yerel LLM | Ollama (`OLLAMA_MODEL`) | şablon | şablon | 127.0.0.1 |
 
 **GPU belleği:** İşçi işleri sırayla işler; modeller ilk kullanımda yüklenir ve `MODEL_SICAK_TUT=true` ise bellekte kalır. 12 GB'a sığmazsa sırayla yükle-boşalt moduna geçilir. Ollama `keep_alive` kısa tutulur. İlk paket (P0) her modelin gerçek bellek kullanımını ve dakika başına işleme süresini ölçer ve `PROGRESS.md`'ye yazar.
