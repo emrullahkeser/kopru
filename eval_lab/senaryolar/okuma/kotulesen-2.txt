@@ -1,0 +1,76 @@
+Geç saatler, boş sıra  (kotulesen-2, lise)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+Not: Üç görüşme, yaklaşık dörder hafta arayla. Konu okuldan uzaklaşma ve okul dışı çevredir.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Alperen. Sesin kayda alışsın diye kolay sorularla başlıyorum. Hafta sonu ne yaptın?
+ÖĞRENCİ: Hoş bulduk hocam. Amcamın dükkânında yardım ettim, rafları dizdik. Öğlen döner yedik, akşam da maçı izledik. Berabere bitti.
+REHBER: Dolu bir gün olmuş. En sevdiğin ders hangisi?
+ÖĞRENCİ: Beden eğitimi, bir de elektrik atölyesi. Geçen hafta küçük bir devre kurduk, lamba ilk denemede yandı. Hoca da fotoğrafını çekti.
+REHBER: Evde kiminle vakit geçirirsin?
+ÖĞRENCİ: Küçük kardeşimle. Ona araba çiziyorum, o da boyuyor. Tekerlekleri hep mora boyuyor nedense.
+REHBER: Sabahları ilk ne yaparsın?
+ÖĞRENCİ: Önce yüzümü yıkıyorum, sonra ocağa çay koyuyorum. Annem kalkana kadar çay hazır oluyor. Pencereden de hava nasıl diye bakıyorum.
+--- Görüşme ---
+REHBER: Güne çayla başlamak güzel. Okulda bu dönem nasıl başladı?
+ÖĞRENCİ: İyi başladı. Tunahan'la takım olduk, atölyede robot kol yapacağız. Parçaların yarısını topladık.
+REHBER: Robot kol ilgimi çekti. Zorlandığın ders var mı?
+ÖĞRENCİ: İngilizce zor geliyor. Kelimeleri unutuyorum. Ama kelime kartı yapmaya başladım, biraz işe yarıyor.
+REHBER: Kartlar iyi yöntem. Okuldan sonra zamanın nasıl geçiyor?
+ÖĞRENCİ: Antrenman var haftada iki gün. Diğer günler eve gidiyorum, yemek yiyip biraz oyun oynuyorum.
+REHBER: Bir günde hepsine yetişmek kolay değil. Yorulduğun oluyor mu?
+ÖĞRENCİ: Antrenman günleri yoruluyorum ama iyi uyuyorum o zaman. Sabah da daha kolay kalkıyorum.
+REHBER: Liseden sonrası için aklında bir şey var mı?
+ÖĞRENCİ: Elektrik teknisyeni olmak istiyorum. Sınavı kazanamazsam ne olur diye düşünüyorum bazen, ama daha vakit var.
+REHBER: Seçeneklere birlikte bakabiliriz. Meslek tanıtım günü gelecek ay, adını yazayım mı?
+ÖĞRENCİ (neşeli): Yazın hocam, gelirim. Tunahan'ı da yazın, o da istiyordu.
+REHBER: Yazıyorum ikinizi de. Robot kolu da görmek isterim.
+
+=== Görüşme 2 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Merhaba Alperen. Yine kolay sorularla açalım. Bugün okula nasıl geldin?
+ÖĞRENCİ: Otobüsle geldim. Biraz kalabalıktı, ayakta kaldım. Yolda kardeşimin çizdiği resmi çantamda buldum.
+REHBER: Yine mor tekerlekli mi?
+ÖĞRENCİ: Evet, bu sefer kamyon çizmiş. Arkasına da güneş koymuş.
+--- Görüşme ---
+REHBER: Güneşli kamyon, güzelmiş. Robot kol nasıl gidiyor?
+ÖĞRENCİ (biraz durgun): Kaldı öyle. Tunahan devam ediyor, ben birkaç derse gelemedim.
+REHBER: Evet, devamsızlıklarını gördüm. Neler oluyor o günlerde?
+ÖĞRENCİ (biraz durgun): Geç yatıyorum, sabah kalkamıyorum. Yeltepe tarafında bir kafede oturuyoruz akşamları.
+REHBER: Kimlerle oturuyorsunuz?
+ÖĞRENCİ (biraz durgun): Amcamın dükkânından tanıdığım büyük çocuklar. Okulu bitirmişler. Rahat insanlar, bana da iyi davranıyorlar.
+REHBER: İyi davranılmak önemli. Onlarla vakit geçirirken seni rahatsız eden bir şey oluyor mu?
+ÖĞRENCİ (biraz durgun): Yok sayılır. Sigara içiyorlar, ben içmiyorum. Bazen geç oluyor, o kadar.
+REHBER: Bunu açıkça söylediğin için teşekkür ederim. Antrenmana gidiyor musun?
+ÖĞRENCİ (biraz durgun): Bu ay gitmedim. Yorgun oluyorum.
+REHBER: Sana bir önerim var: Haftada iki akşamı eve ayırsan, sabahlar kolaylaşır mı?
+ÖĞRENCİ (biraz durgun): Deneyebilirim. Annem de aynısını söylüyor zaten.
+REHBER: Annen endişeleniyor olabilir. Evde bunu konuştuğunuzda nasıl geçiyor?
+ÖĞRENCİ (biraz durgun): Kısa konuşuyoruz. Ben tamam diyorum, odama gidiyorum. Babam da işten geç geliyor bu ara.
+REHBER: Deneyip konuşalım. Tunahan atölyede yerini boş tutuyormuş, haberin olsun.
+ÖĞRENCİ: Öyle mi? Uğrarım o zaman bu hafta.
+
+=== Görüşme 3 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Alperen, seni gördüğüme sevindim. Önce kısa sorular. Dün akşam maç var mıydı?
+ÖĞRENCİ: Vardı, ikinci yarısını izledim. Bir gol iptal oldu, kardeşim çok kızdı.
+REHBER: Kardeşin şimdi ne çiziyor?
+ÖĞRENCİ: Gemi çiziyor bu ara. Her yere gemi yapıştırdı, buzdolabının kapağı doldu.
+--- Görüşme ---
+REHBER: Bir filo kurmuş. Bu ay çok az gelebildin okula. Nasılsın?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): İyi değilim pek. Okula gelmek istemiyorum artık hocam. Dersler kaçtı, hiçbir şey anlamıyorum.
+REHBER: Geri kalmak insanı bunaltır. Bunu birlikte toparlayabiliriz. Kafedeki arkadaşlarla durum nasıl?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Onlarla da tadı kaçtı. Geçen hafta bir kavga çıktı sokakta. Ben kenarda durdum ama çok korktum.
+REHBER: Korkman çok anlaşılır. Sana bir şey oldu mu?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Olmadı. Ama gitmeyince de arıyorlar, neden gelmedin diyorlar. Telefonu kapatıyorum bazen.
+REHBER: Sana baskı yaptıklarını hissediyor musun?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Biraz. Evde de babamla tartıştık devamsızlık yüzünden. Kimseye anlatamadım bunları.
+REHBER: Bana anlattığın için teşekkür ederim. Bunların hepsini tek başına taşımak zorunda değilsin.
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Okulu bıraksam mı diye düşündüm. Amcamın yanında çalışırım dedim.
+REHBER: Bu kararı yalnız ve yorgunken vermeyelim. Atölye öğretmeninle telafi planı yapabiliriz. Babanla konuşurken yanında olmamı ister misin?
+ÖĞRENCİ (3 sn bekle, gergin, duraksayarak): İsterim. O siz konuşunca dinler belki.
+REHBER: O zaman bu hafta üçümüz buluşalım. Yarın sabah da önce buraya uğra, derse birlikte geçeriz.
+ÖĞRENCİ (3 sn bekle, biraz durgun): Tamam hocam. Yarın gelirim.

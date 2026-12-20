@@ -1,0 +1,31 @@
+Yeni şehirde ilk dönem  (uyumsuzluk-2, universite)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Merhaba Zeynel, hoş geldiniz. Sesiniz kayda alışsın diye birkaç kolay soru soracağım. Dün neler yaptınız?
+ÖĞRENCİ: Merhaba hocam. Dün sabah laboratuvar vardı, öğleden sonra kütüphaneye geçtim. Akşam da yurtta çamaşır yıkadım, makine sırası biraz uzundu.
+REHBER: Yurtta sıra beklemek bildik bir iş. Yemekhanede en sevdiğiniz gün hangisi?
+ÖĞRENCİ: Perşembe, çünkü mercimek köftesi çıkıyor. Arkadaşlarla erkenden sıraya giriyoruz, yoksa bitiyor. Yanında da ayran alıyorum.
+REHBER: Memleketiniz neresiydi?
+ÖĞRENCİ: Yeltepe. Küçük bir yer, herkes birbirini tanır. Evimizin önünde büyük bir dut ağacı var, yazın altında otururuz.
+REHBER: Boş bir gününüz olsa ne yapardınız?
+ÖĞRENCİ: Sahile yürürdüm herhâlde. Geçen ay bir kere gittik, hava açıktı, karşı kıyı görünüyordu. Dönüşte tost yedik, otobüsü de son anda yakaladık.
+--- Görüşme ---
+REHBER: Keyifli bir günmüş. Yeni şehre alışmanız nasıl gidiyor?
+ÖĞRENCİ (3 sn bekle, gergin, duraksayarak): Gayet iyi hocam. Alıştım sayılır, bir sıkıntım yok.
+REHBER: İlk dönem çoğu öğrenci için inişli çıkışlı olur. Dersler nasıl?
+ÖĞRENCİ (3 sn bekle, gergin, duraksayarak): Dersler de iyi. Birkaç teslim birikti ama hallederim, sorun olmaz.
+REHBER: Birikenleri konuşmak ister misiniz, yoksa şimdilik kalsın mı?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Kalsın hocam. Her şey yolunda gerçekten, sadece biraz yoğunum.
+REHBER: Tamam. Evdekilerle konuşabiliyor musunuz?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Konuşuyoruz. Onlara da iyi olduğumu söylüyorum, merak etmesinler.
+REHBER: Onları düşünmeniz güzel. Peki siz birine içinizi dökmek istediğinizde kimi arıyorsunuz?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Pek gerek olmuyor. Yani iyiyim, o yüzden aramıyorum.
+REHBER: Anlıyorum. Gün içinde kendinizi en rahat hissettiğiniz yer neresi?
+ÖĞRENCİ (3 sn bekle, gergin, duraksayarak): Kütüphane. Orası sessiz, kimse bir şey sormuyor. Güzel oluyor.
+REHBER: Sessizlik bazen iyi gelir. Teslimler için danışmanınızla birlikte bir takvim yapmamızı ister misiniz?
+ÖĞRENCİ (3 sn bekle, gergin, duraksayarak): Olabilir hocam, iyi olur aslında.
+REHBER: O hâlde bu hafta bir randevu ayarlayayım. Bana da istediğiniz zaman yazabilirsiniz.

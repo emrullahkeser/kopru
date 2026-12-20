@@ -1,0 +1,204 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "olagan-1",
+  "profil": "olagan",
+  "baslik": "Yapboz, mantı ve voleybol seçmeleri",
+  "yas_grubu": "ortaokul",
+  "takma_ad": "Elvin",
+  "perde_hz": 245,
+  "varliklar": {
+    "Elvin": "KISI",
+    "Buğlem": "KISI",
+    "Çamlıgeçit": "MEKAN"
+  },
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 1,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Hoş geldin Elvin. Başlamadan önce birkaç kolay soru soracağım, böylece sesin kayda alışır. Dün okuldan sonra ne yaptın?",
+          "sure_sn": 7.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Hoş bulduk hocam. Dün eve gittim, önce yemek yedik, sonra ödevimi yaptım. Akşam kardeşimle yapboz yaptık, bin parçalık. Gökyüzü kısmı çok zor, hepsi aynı mavi.",
+          "sure_sn": 11.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bin parça az değil. En sevdiğin yemek ne peki?",
+          "sure_sn": 2.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Mantı. Anneannem pazar günleri yapıyor, ben de hamurları küçük küçük kapatıyorum. Biraz yamuk oluyor ama tadı aynı.",
+          "sure_sn": 9.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Okula nasıl geliyorsun?",
+          "sure_sn": 1.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yürüyerek geliyorum, on dakika sürüyor. Yolda fırının önünden geçiyoruz, sabahları çok güzel kokuyor.",
+          "sure_sn": 8.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Odanda en sevdiğin eşya hangisi?",
+          "sure_sn": 2.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Küçük bir gece lambam var, baykuş şeklinde. Işığı sarı yanıyor. Uyumadan önce onun yanında kitap okuyorum, bazen iki sayfa, bazen on sayfa.",
+          "sure_sn": 10.9,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Güzelmiş. Bu dönem derslerin nasıl gidiyor?",
+          "sure_sn": 2.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "İyi gidiyor. Fen dersini çok seviyorum, geçen hafta mıknatıslarla deney yaptık. Kesirler biraz karışık geldi ama öğretmenime sordum, bir daha anlattı.",
+          "sure_sn": 11.6,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Takılınca sorabilmen çok iyi. Teneffüslerde kimlerle vakit geçiriyorsun?",
+          "sure_sn": 5.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "En çok Buğlem'le. İp atlıyoruz, bazen de kütüphaneye gidiyoruz. Çamlıgeçit'teki parkta da buluşuyoruz hafta sonları.",
+          "sure_sn": 8.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Anlaşamadığınız olduğunda ne yapıyorsunuz?",
+          "sure_sn": 3.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir kere oyun yüzünden küstük, ertesi gün barıştık. Önce ben özür diledim, sonra o da diledi.",
+          "sure_sn": 7.1,
+          "duraksama_sn": 0.9,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Güzel çözmüşsünüz. Bu ara seni zorlayan bir şey var mı?",
+          "sure_sn": 3.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Voleybol seçmeleri var, biraz heyecanlıyım. Servisim bazen fileyi geçmiyor. Her gün bahçede çalışıyorum.",
+          "sure_sn": 8.0,
+          "duraksama_sn": 1.0,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Heyecanlanman çok doğal. Seçmelerden önce sana iyi gelen bir şey var mı?",
+          "sure_sn": 4.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Derin nefes alıyorum, bir de babam kenardan el sallıyor, o zaman gülüyorum.",
+          "sure_sn": 5.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ne güzel. O zaman önümüzdeki ay tekrar konuşalım, seçmelerin nasıl geçtiğini bana anlatırsın.",
+          "sure_sn": 6.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam hocam, anlatırım. Teşekkür ederim.",
+          "sure_sn": 2.9,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        }
+      ]
+    }
+  ]
+}

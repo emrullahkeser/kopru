@@ -1,0 +1,197 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "olagan-2",
+  "profil": "olagan",
+  "baslik": "Tiyatro provası ve sınav haftası",
+  "yas_grubu": "lise",
+  "takma_ad": "Tunahan",
+  "perde_hz": 135,
+  "varliklar": {
+    "Tunahan": "KISI",
+    "Alperen": "KISI",
+    "Yeltepe": "MEKAN"
+  },
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 2,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "gelecek_kaygisi"
+        ],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Merhaba Tunahan, hoş geldin. Önce kısa bir ısınma yapalım. Hafta sonu neler yaptın?",
+          "sure_sn": 5.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Merhaba hocam. Cumartesi halı sahadaydık, pazar günü de dedemlerle Yeltepe'ye gittik. Orada ceviz topladık, ellerim hâlâ biraz siyah.",
+          "sure_sn": 10.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Cevizin boyası zor çıkar. Son izlediğin film neydi?",
+          "sure_sn": 3.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Uzayda geçen bir filmdi. Gemi bozuluyor, mürettebat tamir etmeye çalışıyor. Sonu biraz acele bitmişti ama müzikleri güzeldi.",
+          "sure_sn": 10.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Sabahları kaçta kalkıyorsun?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Altı buçukta kalkıyorum, servis yedide geliyor. Kahvaltıyı çoğunlukla yolda simitle yapıyorum.",
+          "sure_sn": 7.6,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Evde sana düşen işler var mı?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Çöpü ben çıkarıyorum, bir de balkonu süpürüyorum. Pazar günleri pazardan gelen poşetleri üçüncü kata kadar taşıyorum, asansör küçük olduğu için sığmıyor.",
+          "sure_sn": 12.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Tiyatro kulübüne girmişsin, nasıl gidiyor?",
+          "sure_sn": 2.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Çok iyi gidiyor hocam. Geçen provada Alperen repliğini unuttu, kedi gibi miyavladı. Gülmekten öldüm, sahneden inmek zorunda kaldım.",
+          "sure_sn": 9.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Gözümün önüne geldi. Derslerle birlikte yürütebiliyor musun?",
+          "sure_sn": 4.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yürütüyorum ama bu hafta sınav haftası. Üç sınav üst üste, fizik beni öldürdü diyebilirim. Yine de kötü geçmedi.",
+          "sure_sn": 9.1,
+          "duraksama_sn": 1.0,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Yoğun bir haftaymış. Yorulduğunda ne yapıyorsun?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Müzik dinliyorum, biraz da yürüyüş yapıyorum. Annemle çay içip sohbet etmek de iyi geliyor.",
+          "sure_sn": 7.1,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Gelecek yılla ilgili düşündüğün bir şey var mı?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Üniversitede mimarlık istiyorum. Puanım yeter mi bilmiyorum, bazen kafama takılıyor. Ama çizim yapmayı seviyorum.",
+          "sure_sn": 9.6,
+          "duraksama_sn": 1.2,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bunu birlikte planlayabiliriz. İstersen sana mimarlık bölümlerini tanıtan bir gezi ayarlayayım.",
+          "sure_sn": 6.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Çok isterim hocam. Çizimlerimi de getireyim mi?",
+          "sure_sn": 3.5,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Getir, birlikte bakalım. Oyununuzu da izlemeye geleceğim.",
+          "sure_sn": 4.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "surum": "acil_v1",
+  "aciklama": "Olumsuzlayan kelime eşleşmenin son kelimesi olmalı veya eşleşmeden hemen sonra, arada yalnızca köprü kelimeler varken gelmelidir. Bozucu varsa süzme yapılmaz. Kesin anlam: README.md.",
+  "en_cok_kopru": 6,
+  "kumeler": {},
+  "olumsuzlayicilar": [
+    {"kalip": "istemiyorum|istemiyoruz|istemem|istemedim|istemezdim|istemeyiz", "aciklama": "isteme"},
+    {"kalip": "düşünmüyorum|düşünmedim|düşünmem|düşünmemiştim|düşünmezdim|düşünmüyoruz", "aciklama": "düşünme"},
+    {"kalip": "etmem|etmedim|etmiyorum|etmeyeceğim|etmezdim|etmedi|etmiyor|etmiyorlar|etmez|etmediler", "aciklama": "etme"},
+    {"kalip": "yapmam|yapmadım|yapmıyorum|yapmayacağım|yapmazdım|yapmadı|yapmıyor|yapmaz", "aciklama": "yapma"},
+    {"kalip": "vermem|vermedim|vermiyorum|vermeyeceğim|vermezdim|vermedi|vermiyor|vermez", "aciklama": "zarar verme"},
+    {"kalip": "öldürmem|öldürmeyeceğim|öldürmedim|öldürmez|öldürmezler|öldürmezdim", "aciklama": "öldürme"},
+    {"kalip": "kesmedim|kesmiyorum|kesmem|çizmedim|çizmiyorum|atlamam|atlamadım|atlamayacağım|içmedim|yutmadım", "aciklama": "kendine zarar eylemleri"},
+    {"kalip": "vurmaz|vurmadı|vurmuyor|vurmuyorlar|vurmadılar|vurmazlar|vurmam|vurmazdı", "aciklama": "vurma"},
+    {"kalip": "dövmez|dövmedi|dövmüyor|dövmüyorlar|dövmediler|dövmezler|dövmem", "aciklama": "dövme"},
+    {"kalip": "dokunmadı|dokunmuyor|dokunmaz|görmedim|görmüyorum|yemedim|yemem|saldırmadı|almadım|almıyorum|kilitlemedi|kilitlemez|atmadı|kovmadı", "aciklama": "diğer eylemler"},
+    {"kalip": "korkmuyorum|korkmam|korkmuyoruz|bıkmadım|yorulmadım|vazgeçmedim", "aciklama": "duygu bildiren eylemler"},
+    {"kalip": "geçmedi|geçmiyor|geçmez|gelmedi|gelmiyor|gelmez", "aciklama": "aklımdan geçmedi, aklıma gelmedi"},
+    {"kalip": "değil", "aciklama": "isim cümlesinde olumsuzluk"},
+    {"kalip": "niyetim|düşüncem|planım|isteğim|fikrim ~1 yok|yoktu|olmadı", "aciklama": "niyetin olmaması"},
+    {"kalip": "bir+şey|bir+durum|bir+olay ~1 yok|yoktu|olmadı|yaşamadım", "aciklama": "olayın olmaması"}
+  ],
+  "kopru": "etmeyi|etmek|etme|eden|ederek|vermeyi|vermek|verme|yapmayı|yapmak|yapma|düşünmek|düşünmeyi|düşünme|istemek|istemeyi|son|canıma|hiç|asla|kesinlikle|falan|filan|gibi|bir|şey|bile|diye|aklımdan|aklıma|aklımın|ucundan|ucumdan|kimseyi|kimseye|hiçbir|hiç+bir|zaman|niyetim|düşüncem|öyle|böyle|de|da|daha|önce",
+  "bozucular": {
+    "ayni_cumlede": "ama|fakat|ancak|lakin|bazen|artık|aslında|eskiden|önceden|keşke|sanki|belki|galiba|yine|gene|dayanamıyorum|korkuyorum|mecburum",
+    "hemen_sonra": "değil|lazım|gerek*|desem|dersem|diyemem|diyemiyorum|denemez|sanıyor*|sanma*|zannet*|ki|mi|mı"
+  }
+}

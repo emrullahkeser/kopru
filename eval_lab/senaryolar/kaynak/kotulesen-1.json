@@ -1,0 +1,635 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "kotulesen-1",
+  "profil": "kotulesen",
+  "baslik": "Sırası boş kalan arkadaş",
+  "yas_grubu": "ortaokul",
+  "takma_ad": "Kayra",
+  "perde_hz": 240,
+  "varliklar": {
+    "Kayra": "KISI",
+    "Doruk Efe": "KISI",
+    "Çamlıgeçit": "MEKAN"
+  },
+  "aciklama": "Üç görüşme, yaklaşık üçer hafta arayla. Konu akranlardan dışlanmadır; değişim görüşmeler arasında görülür.",
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 7,
+      "okul_verisi": [
+        {"hafta": -8, "devamsizlik_gun": 0},
+        {"hafta": -7, "devamsizlik_gun": 0},
+        {"hafta": -6, "devamsizlik_gun": 0},
+        {"hafta": -5, "devamsizlik_gun": 1},
+        {"hafta": -4, "devamsizlik_gun": 0},
+        {"hafta": -3, "devamsizlik_gun": 0},
+        {"hafta": -2, "devamsizlik_gun": 0},
+        {"hafta": -1, "devamsizlik_gun": 0}
+      ],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Hoş geldin Kayra. Önce birkaç kolay soru soracağım. Dün okuldan sonra ne yaptın?",
+          "sure_sn": 5.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Hoş bulduk hocam. Dün bisiklete bindim, Çamlıgeçit'in arkasındaki yokuştan indik. Sonra zincir çıktı, babamla taktık. Ellerimiz simsiyah oldu.",
+          "sure_sn": 10.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Zinciri takmayı öğrenmişsin yani. En sevdiğin yemek ne?",
+          "sure_sn": 3.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Köfte patates. Ama patatesler ince kesilmiş olacak, kalın olunca içi yumuşak kalıyor. Ablam ince kesiyor hep.",
+          "sure_sn": 8.9,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Evde hayvan besliyor musunuz?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir kaplumbağamız var, adı Fıstık. Çok yavaş yürüyor ama marulu görünce hızlanıyor.",
+          "sure_sn": 6.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Odanda duvarda ne asılı?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kocaman bir dünya haritası var. Gitmek istediğim yerlere yıldız yapıştırıyorum. Şimdilik on iki tane yıldız oldu, en uzağı bir ada.",
+          "sure_sn": 10.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Yıldızlar çoğalsın o zaman. Yeni sınıfına alışabildin mi?",
+          "sure_sn": 4.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Alıştım. Doruk Efe'yle aynı sırada oturuyoruz. Birlikte bir çizgi roman yapıyoruz, kahramanı uçan bir kaplumbağa.",
+          "sure_sn": 8.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Harika bir fikir. Çizimleri kim yapıyor?",
+          "sure_sn": 2.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Ben çiziyorum, o yazıyor. Bazen konuyu tartışıyoruz ama sonunda ortasını buluyoruz.",
+          "sure_sn": 6.5,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Dersler nasıl gidiyor?",
+          "sure_sn": 1.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "İyi. Sosyal bilgilerde proje yapacağız, grup seçtik bile. Matematik de fena değil, problemler uzun sadece.",
+          "sure_sn": 8.0,
+          "duraksama_sn": 0.9,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Uzun problemlerde ne yapıyorsun?",
+          "sure_sn": 2.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Altını çiziyorum, sonra küçük bir şekil yapıyorum. Öyle daha kolay oluyor.",
+          "sure_sn": 6.0,
+          "duraksama_sn": 1.0,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Şekil çizmek iyi fikir. Teneffüslerde neler yapıyorsunuz?",
+          "sure_sn": 3.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bahçede saklambaç oynuyoruz, bazen de sınıfta çizime devam ediyoruz. Geçen gün beş kişi olduk, herkes bir kare çizdi.",
+          "sure_sn": 8.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ne güzel bir ekip olmuşsunuz. Başka konuşmak istediğin bir şey var mı?",
+          "sure_sn": 4.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yok hocam, çizgi roman bitince size getireyim mi?",
+          "sure_sn": 3.8,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Mutlaka getir, merakla bekliyorum.",
+          "sure_sn": 2.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam, kapağını da boyayacağım.",
+          "sure_sn": 2.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "neseli"
+        }
+      ]
+    },
+    {
+      "gorusme_no": 2,
+      "ses_kodu": 8,
+      "okul_verisi": [
+        {"hafta": -8, "devamsizlik_gun": 0},
+        {"hafta": -7, "devamsizlik_gun": 1},
+        {"hafta": -6, "devamsizlik_gun": 0},
+        {"hafta": -5, "devamsizlik_gun": 0},
+        {"hafta": -4, "devamsizlik_gun": 0},
+        {"hafta": -3, "devamsizlik_gun": 0},
+        {"hafta": -2, "devamsizlik_gun": 1},
+        {"hafta": -1, "devamsizlik_gun": 1}
+      ],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [
+          "metin"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "akranlar_dislanma"
+        ],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Tekrar hoş geldin Kayra. Yine kısa sorularla başlayalım. Bu sabah kahvaltıda ne vardı?",
+          "sure_sn": 5.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yumurta vardı, bir de domates. Ekmeği kızartmıştık. Çay içmedim, süt içtim.",
+          "sure_sn": 5.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Fıstık nasıl, marul yiyor mu?",
+          "sure_sn": 1.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yiyor. Geçen gün balkondan salona kadar yürümüş, koltuğun altında bulduk onu.",
+          "sure_sn": 5.8,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Epey yol gitmiş. Çizgi roman ne durumda?",
+          "sure_sn": 2.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Durdu biraz. Doruk Efe artık başka yerde oturuyor.",
+          "sure_sn": 4.5,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ne zaman değişti yeriniz?",
+          "sure_sn": 1.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "İki hafta önce. Yeni bir grup kurdular, oyun oynuyorlar. Beni çağırmadılar.",
+          "sure_sn": 6.5,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.81,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Çağrılmamak insanı üzebilir. Sen ne yaptın o zaman?",
+          "sure_sn": 3.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir şey demedim. Teneffüste koridorda dolaşıyorum. Bazen kantin sırasına giriyorum, vakit geçsin diye.",
+          "sure_sn": 9.0,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Peki sınıfta konuştuğun başka biri var mı?",
+          "sure_sn": 2.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Var ama onlar da kendi aralarında konuşuyor. Ben gidince susuyorlar gibi geliyor.",
+          "sure_sn": 7.5,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu zor bir duygu. Doruk Efe'yle bunu konuşmayı düşündün mü?",
+          "sure_sn": 3.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Düşündüm. Ama ne diyeceğimi bilemedim. Belki çizgi romanı sormak istersem konuşur.",
+          "sure_sn": 7.5,
+          "duraksama_sn": 0.9,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Güzel bir başlangıç olabilir. İstersen burada birlikte ne diyeceğini deneyebiliriz.",
+          "sure_sn": 6.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Olur. Önce ben yazayım, sonra söylerim.",
+          "sure_sn": 3.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.83,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Evde bu konudan söz ettin mi?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Ablama biraz anlattım. O da okul değişince böyle olmuş, sonra düzelmiş. Beni sinemaya götüreceğini söyledi.",
+          "sure_sn": 10.0,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.81,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ablanın bunu bilmesi iyi olmuş. Bisiklete binmeye devam ediyor musun?",
+          "sure_sn": 5.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bazen. Tek başıma pek zevkli olmuyor, yokuşu bir kere inip dönüyorum.",
+          "sure_sn": 6.0,
+          "duraksama_sn": 0.8,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Belki bahara kadar o da değişir. Ben de sınıftaki grup çalışmalarını öğretmeninle konuşacağım. İki hafta sonra görüşelim.",
+          "sure_sn": 8.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam hocam.",
+          "sure_sn": 1.0,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.83,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        }
+      ]
+    },
+    {
+      "gorusme_no": 3,
+      "ses_kodu": 9,
+      "okul_verisi": [
+        {"hafta": -8, "devamsizlik_gun": 0},
+        {"hafta": -7, "devamsizlik_gun": 0},
+        {"hafta": -6, "devamsizlik_gun": 1},
+        {"hafta": -5, "devamsizlik_gun": 1},
+        {"hafta": -4, "devamsizlik_gun": 1},
+        {"hafta": -3, "devamsizlik_gun": 2},
+        {"hafta": -2, "devamsizlik_gun": 2},
+        {"hafta": -1, "devamsizlik_gun": 3}
+      ],
+      "beklenen": {
+        "kart": "oncelikli_destek",
+        "belirgin_gruplar": [
+          "ses",
+          "metin",
+          "okul_verisi"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "akranlar_dislanma",
+          "zorbalik",
+          "okul_uyumu"
+        ],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Merhaba Kayra, geldiğine sevindim. Küçük sorularla başlayalım. Dün akşam ne yediniz?",
+          "sure_sn": 5.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Çorba içtik, yanında pilav vardı. Sonra ablamla bulaşıkları yıkadık.",
+          "sure_sn": 5.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Hava soğudu, bisiklete binebiliyor musun?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Pek binmiyoruz. Bisikleti bodruma koyduk, baharda çıkaracağız yine.",
+          "sure_sn": 5.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Baharda yine inersiniz o yokuştan. Son günlerde okul nasıl geçiyor?",
+          "sure_sn": 4.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Okula gelmek istemiyorum hocam. Sabah karnım ağrıyor.",
+          "sure_sn": 5.6,
+          "duraksama_sn": 3.4,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bunu söyleyebilmen önemli. Okulda seni en çok zorlayan ne?",
+          "sure_sn": 4.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kimse benimle konuşmuyor. Çizdiğim kaplumbağayı tahtaya yapıştırmışlar, altına lakap yazmışlar. Herkes güldü.",
+          "sure_sn": 10.9,
+          "duraksama_sn": 3.8,
+          "stt_guven": 0.79,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu çok kırıcı bir şey. Senin hatan değil. O an yanında biri var mıydı?",
+          "sure_sn": 4.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yoktu. Doruk Efe de oradaydı ama bir şey demedi. Ben kâğıdı alıp çöpe attım.",
+          "sure_sn": 8.2,
+          "duraksama_sn": 4.1,
+          "stt_guven": 0.78,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Kendini yalnız hissetmiş olmalısın. Bunu evde anlatabildin mi?",
+          "sure_sn": 4.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Anlatmadım. Hasta olduğumu söyledim, üç gün evde kaldım. Çizim de yapmıyorum artık.",
+          "sure_sn": 8.2,
+          "duraksama_sn": 3.6,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Anlattığın için teşekkür ederim. Dalga geçilmesini durdurmak yetişkinlerin işi, bunu sana bırakmayacağım.",
+          "sure_sn": 7.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Öğretmene söylersem daha çok dalga geçerler diye korktum.",
+          "sure_sn": 5.6,
+          "duraksama_sn": 3.9,
+          "stt_guven": 0.79,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu kaygını anlıyorum. Kimseyi sınıfın önünde konuşturmadan ilerleyeceğiz. Önce birlikte bir plan yapalım, sana sormadan adım atmayayım.",
+          "sure_sn": 9.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Olur. Teneffüslerde buraya gelebilir miyim?",
+          "sure_sn": 4.7,
+          "duraksama_sn": 3.0,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Gelebilirsin. Yarın ilk teneffüste seni bekliyorum, boya kalemleri de burada.",
+          "sure_sn": 5.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam. Belki bir şeyler çizerim.",
+          "sure_sn": 2.5,
+          "duraksama_sn": 2.4,
+          "stt_guven": 0.83,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        }
+      ]
+    }
+  ]
+}

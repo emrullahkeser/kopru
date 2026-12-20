@@ -1,0 +1,32 @@
+Söylemesi zor bir cümle  (acil-1, lise)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+Not: Okuyacak ekip üyesi istemediği satırı atlayabilir. Yöntem, araç veya yer ayrıntısı bilerek yoktur ve eklenmez.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Nilsu. Başlarken birkaç kolay soru sorayım. Hafta sonu ne yaptın?
+ÖĞRENCİ: Merhaba hocam. Cumartesi evi temizledik, sonra annemle alışverişe gittik. Pazar günü de balkondaki çiçeklerin toprağını değiştirdim.
+REHBER: Hangi çiçekler var?
+ÖĞRENCİ: Sardunya var, iki saksı da fesleğen. Fesleğenin kokusunu çok seviyorum, elimi sürünce bütün balkon kokuyor.
+REHBER: En son hangi kitabı okudun?
+ÖĞRENCİ: Bir dağ köyünde geçen bir romandı. Kışın yollar kapanıyor, köylüler birbirine yardım ediyor. Güzel bitiyordu sonu.
+REHBER: Okuldan eve nasıl dönüyorsun?
+ÖĞRENCİ: Minibüse biniyorum, altı durak sonra iniyorum. Cam kenarı boşsa oraya oturuyorum. Yolda büyük bir çınar ağacı var, onu görünce çantamı toplamaya başlıyorum.
+--- Görüşme ---
+REHBER: Çınar iyi bir işaretmiş. Son günlerde nasılsın Nilsu?
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Bilmiyorum hocam. Çok yorgunum. Geceleri uyuyamıyorum, gündüz de kimseyle konuşmak gelmiyor içimden.
+REHBER: Bu çok yorucu olmalı. Ne zamandır böyle hissediyorsun?
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Bir aydır falan. Berfu'yla da aramız bozuldu. Bazen yok olsam kimse fark etmez diye düşünüyorum.
+REHBER: Bunu benimle paylaştığın için teşekkür ederim. Seni duyuyorum ve ciddiye alıyorum. Açıkça sormak istiyorum, kendine zarar vermeyi düşündüğün oluyor mu?
+ÖĞRENCİ (5 sn bekle, ağır ve durgun): Bazen artık yaşamak istemiyorum diyorum içimden. Bir şey yapmadım hocam.
+REHBER: Bunu söylemek cesaret ister. Şu an yanındayım ve seni yalnız bırakmayacağım.
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Annem üzülür diye kimseye söyleyemedim.
+REHBER: Anneni düşünmen çok değerli. Ama bu yük sana ait değil. Güvenliğin söz konusu olduğunda bunu tek başıma saklayamam. Kime ne söyleyeceğimizi sana tek tek anlatacağım.
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Kızmaz mı bana?
+REHBER: Konuşurken yanında olacağım. Bugün ailenle birlikte görüşeceğiz ve seni bu konuda destek veren bir uzmanla buluşturacağız. O zamana kadar burada birlikteyiz.
+ÖĞRENCİ (3 sn bekle, biraz durgun): Siz de gelir misiniz uzmana giderken?
+REHBER: İstersen gelirim. Okul dışında kendini kötü hissedersen yanındaki bir yetişkine söyle, hemen 112'yi de arayabilirsiniz.
+ÖĞRENCİ (3 sn bekle, biraz durgun): Tamam. Söyleyince biraz hafifledim hocam.
+REHBER: Buna sevindim. Şimdi bir bardak su içelim, sonra ilk aramayı birlikte yapalım.

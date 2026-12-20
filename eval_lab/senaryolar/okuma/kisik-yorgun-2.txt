@@ -1,0 +1,31 @@
+Kısa cevaplar, az veri  (kisik-yorgun-2, ortaokul)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+Not: Kalibrasyon bilerek kısa tutulmuştur: akustik sapma hesaplanmamalı, yazıya çevirme güveni düşük olduğu için kart alarm vermemelidir.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Sarper. Birkaç kolay soruyla başlayalım. Dün okuldan sonra ne yaptın?
+ÖĞRENCİ (2 sn bekle, kısık ve yorgun sesle): Eve gittim. Televizyon izledim.
+REHBER: Ne izledin, anlatmak ister misin?
+ÖĞRENCİ (2 sn bekle, kısık ve yorgun sesle): Belgesel. Balinalar vardı.
+REHBER: Balinalar ilginç hayvanlar. En sevdiğin yemek ne?
+ÖĞRENCİ (2 sn bekle, kısık ve yorgun sesle): Makarna. Peynirli olanı.
+--- Görüşme ---
+REHBER: Peynirli makarna güzeldir. Bugün biraz yorgun görünüyorsun, uykunu alabildin mi?
+ÖĞRENCİ (3 sn bekle, kısık ve yorgun sesle): Pek alamadım. Geç yattım dün.
+REHBER: Anlıyorum. Acele etmeyelim, istediğin kadar ara verebilirsin. Okulda günlerin nasıl geçiyor?
+ÖĞRENCİ (3 sn bekle, kısık ve yorgun sesle): Sıkıcı. Teneffüste sınıfta oturuyorum. Kimse benimle konuşmuyor zaten.
+REHBER: Bu sana zor geliyor olmalı. Eskiden kiminle vakit geçirirdin?
+ÖĞRENCİ (3 sn bekle, kısık ve yorgun sesle): Mertcan vardı. Başka okula geçti. O gidince ben tek başıma kaldım.
+REHBER: Yakın bir arkadaşın gitmesi insanı yalnız bırakır. Geçen hafta birkaç gün gelmemişsin, bir şey mi oldu?
+ÖĞRENCİ (4 sn bekle, kısık ve yorgun sesle): Karnım ağrıyordu. Bir de okula gelmek istemiyorum bazen. Sabahları zor oluyor.
+REHBER: Sabahları en zor gelen kısmı ne?
+ÖĞRENCİ (3 sn bekle, kısık ve yorgun sesle): Servise binmek. Herkes yan yana oturuyor, ben önde oturuyorum.
+REHBER: Bunu anlattığın için teşekkür ederim. Serviste ve teneffüste sana iyi gelecek bir şey bulmaya çalışalım mı?
+ÖĞRENCİ (3 sn bekle, kısık ve yorgun sesle): Olabilir. Satranç kulübü varmış, duydum.
+REHBER: Var, çarşamba günleri toplanıyorlar. İstersen ilk gün birlikte gidelim, seni kulüp öğretmeniyle tanıştırayım.
+ÖĞRENCİ (2 sn bekle, kısık ve yorgun sesle): Olur. Satrancı dedem öğretmişti bana.
+REHBER: Ne güzel. Haftaya aynı saatte yine görüşelim, biraz da dinlenmiş olursun.
+ÖĞRENCİ (2 sn bekle, kısık ve yorgun sesle): Tamam hocam.

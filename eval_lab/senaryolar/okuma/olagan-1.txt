@@ -1,0 +1,28 @@
+Yapboz, mantı ve voleybol seçmeleri  (olagan-1, ortaokul)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Elvin. Başlamadan önce birkaç kolay soru soracağım, böylece sesin kayda alışır. Dün okuldan sonra ne yaptın?
+ÖĞRENCİ: Hoş bulduk hocam. Dün eve gittim, önce yemek yedik, sonra ödevimi yaptım. Akşam kardeşimle yapboz yaptık, bin parçalık. Gökyüzü kısmı çok zor, hepsi aynı mavi.
+REHBER: Bin parça az değil. En sevdiğin yemek ne peki?
+ÖĞRENCİ: Mantı. Anneannem pazar günleri yapıyor, ben de hamurları küçük küçük kapatıyorum. Biraz yamuk oluyor ama tadı aynı.
+REHBER: Okula nasıl geliyorsun?
+ÖĞRENCİ: Yürüyerek geliyorum, on dakika sürüyor. Yolda fırının önünden geçiyoruz, sabahları çok güzel kokuyor.
+REHBER: Odanda en sevdiğin eşya hangisi?
+ÖĞRENCİ: Küçük bir gece lambam var, baykuş şeklinde. Işığı sarı yanıyor. Uyumadan önce onun yanında kitap okuyorum, bazen iki sayfa, bazen on sayfa.
+--- Görüşme ---
+REHBER: Güzelmiş. Bu dönem derslerin nasıl gidiyor?
+ÖĞRENCİ: İyi gidiyor. Fen dersini çok seviyorum, geçen hafta mıknatıslarla deney yaptık. Kesirler biraz karışık geldi ama öğretmenime sordum, bir daha anlattı.
+REHBER: Takılınca sorabilmen çok iyi. Teneffüslerde kimlerle vakit geçiriyorsun?
+ÖĞRENCİ (neşeli): En çok Buğlem'le. İp atlıyoruz, bazen de kütüphaneye gidiyoruz. Çamlıgeçit'teki parkta da buluşuyoruz hafta sonları.
+REHBER: Anlaşamadığınız olduğunda ne yapıyorsunuz?
+ÖĞRENCİ: Bir kere oyun yüzünden küstük, ertesi gün barıştık. Önce ben özür diledim, sonra o da diledi.
+REHBER: Güzel çözmüşsünüz. Bu ara seni zorlayan bir şey var mı?
+ÖĞRENCİ: Voleybol seçmeleri var, biraz heyecanlıyım. Servisim bazen fileyi geçmiyor. Her gün bahçede çalışıyorum.
+REHBER: Heyecanlanman çok doğal. Seçmelerden önce sana iyi gelen bir şey var mı?
+ÖĞRENCİ (neşeli): Derin nefes alıyorum, bir de babam kenardan el sallıyor, o zaman gülüyorum.
+REHBER: Ne güzel. O zaman önümüzdeki ay tekrar konuşalım, seçmelerin nasıl geçtiğini bana anlatırsın.
+ÖĞRENCİ (neşeli): Tamam hocam, anlatırım. Teşekkür ederim.

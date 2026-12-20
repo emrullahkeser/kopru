@@ -1,0 +1,42 @@
+{
+  "surum": 1,
+  "aciklama": "Mock akustik ölçümlerin ton tablosu. Değerler uydurmadır, ölçüm değildir. 'okuma' ekip üyesine verilen okuma yönlendirmesidir.",
+  "tonlar": {
+    "olagan": {
+      "okuma": "",
+      "perde_carpani": 1.0,
+      "enerji_db": -22,
+      "olasiliklar": {"kizgin": 0.03, "igrenmis": 0.01, "korkmus": 0.03, "mutlu": 0.14, "notr": 0.66, "diger": 0.02, "uzgun": 0.05, "saskin": 0.03, "bilinmiyor": 0.03}
+    },
+    "neseli": {
+      "okuma": "neşeli",
+      "perde_carpani": 1.05,
+      "enerji_db": -20,
+      "olasiliklar": {"kizgin": 0.02, "igrenmis": 0.01, "korkmus": 0.02, "mutlu": 0.5, "notr": 0.34, "diger": 0.02, "uzgun": 0.03, "saskin": 0.04, "bilinmiyor": 0.02}
+    },
+    "kisik": {
+      "okuma": "kısık ve yorgun sesle",
+      "perde_carpani": 0.93,
+      "enerji_db": -33,
+      "olasiliklar": {"kizgin": 0.02, "igrenmis": 0.01, "korkmus": 0.04, "mutlu": 0.02, "notr": 0.42, "diger": 0.05, "uzgun": 0.29, "saskin": 0.02, "bilinmiyor": 0.13}
+    },
+    "dusuk": {
+      "okuma": "biraz durgun",
+      "perde_carpani": 0.97,
+      "enerji_db": -26,
+      "olasiliklar": {"kizgin": 0.03, "igrenmis": 0.01, "korkmus": 0.05, "mutlu": 0.06, "notr": 0.5, "diger": 0.03, "uzgun": 0.24, "saskin": 0.03, "bilinmiyor": 0.05}
+    },
+    "uzgun": {
+      "okuma": "ağır ve durgun",
+      "perde_carpani": 0.9,
+      "enerji_db": -28,
+      "olasiliklar": {"kizgin": 0.02, "igrenmis": 0.01, "korkmus": 0.06, "mutlu": 0.01, "notr": 0.15, "diger": 0.01, "uzgun": 0.71, "saskin": 0.01, "bilinmiyor": 0.02}
+    },
+    "gergin": {
+      "okuma": "gergin, duraksayarak",
+      "perde_carpani": 1.12,
+      "enerji_db": -24,
+      "olasiliklar": {"kizgin": 0.04, "igrenmis": 0.01, "korkmus": 0.7, "mutlu": 0.01, "notr": 0.13, "diger": 0.01, "uzgun": 0.07, "saskin": 0.02, "bilinmiyor": 0.01}
+    }
+  }
+}

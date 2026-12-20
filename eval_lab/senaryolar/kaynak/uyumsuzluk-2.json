@@ -1,0 +1,232 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "uyumsuzluk-2",
+  "profil": "kaynak_uyumsuzlugu",
+  "baslik": "Yeni şehirde ilk dönem",
+  "yas_grubu": "universite",
+  "takma_ad": "Zeynel",
+  "perde_hz": 118,
+  "varliklar": {
+    "Zeynel": "KISI",
+    "Yeltepe": "MEKAN"
+  },
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 6,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [
+          "ses"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "okul_uyumu"
+        ],
+        "acil_kategoriler": [],
+        "uyumsuzluk": true
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Merhaba Zeynel, hoş geldiniz. Sesiniz kayda alışsın diye birkaç kolay soru soracağım. Dün neler yaptınız?",
+          "sure_sn": 6.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Merhaba hocam. Dün sabah laboratuvar vardı, öğleden sonra kütüphaneye geçtim. Akşam da yurtta çamaşır yıkadım, makine sırası biraz uzundu.",
+          "sure_sn": 10.9,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Yurtta sıra beklemek bildik bir iş. Yemekhanede en sevdiğiniz gün hangisi?",
+          "sure_sn": 4.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Perşembe, çünkü mercimek köftesi çıkıyor. Arkadaşlarla erkenden sıraya giriyoruz, yoksa bitiyor. Yanında da ayran alıyorum.",
+          "sure_sn": 9.8,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Memleketiniz neresiydi?",
+          "sure_sn": 1.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Yeltepe. Küçük bir yer, herkes birbirini tanır. Evimizin önünde büyük bir dut ağacı var, yazın altında otururuz.",
+          "sure_sn": 8.7,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Boş bir gününüz olsa ne yapardınız?",
+          "sure_sn": 2.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Sahile yürürdüm herhâlde. Geçen ay bir kere gittik, hava açıktı, karşı kıyı görünüyordu. Dönüşte tost yedik, otobüsü de son anda yakaladık.",
+          "sure_sn": 10.9,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Keyifli bir günmüş. Yeni şehre alışmanız nasıl gidiyor?",
+          "sure_sn": 3.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Gayet iyi hocam. Alıştım sayılır, bir sıkıntım yok.",
+          "sure_sn": 4.1,
+          "duraksama_sn": 2.9,
+          "stt_guven": 0.87,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "İlk dönem çoğu öğrenci için inişli çıkışlı olur. Dersler nasıl?",
+          "sure_sn": 4.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Dersler de iyi. Birkaç teslim birikti ama hallederim, sorun olmaz.",
+          "sure_sn": 5.4,
+          "duraksama_sn": 3.3,
+          "stt_guven": 0.86,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Birikenleri konuşmak ister misiniz, yoksa şimdilik kalsın mı?",
+          "sure_sn": 4.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kalsın hocam. Her şey yolunda gerçekten, sadece biraz yoğunum.",
+          "sure_sn": 4.9,
+          "duraksama_sn": 3.7,
+          "stt_guven": 0.85,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Tamam. Evdekilerle konuşabiliyor musunuz?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Konuşuyoruz. Onlara da iyi olduğumu söylüyorum, merak etmesinler.",
+          "sure_sn": 6.1,
+          "duraksama_sn": 3.5,
+          "stt_guven": 0.87,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Onları düşünmeniz güzel. Peki siz birine içinizi dökmek istediğinizde kimi arıyorsunuz?",
+          "sure_sn": 6.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Pek gerek olmuyor. Yani iyiyim, o yüzden aramıyorum.",
+          "sure_sn": 4.6,
+          "duraksama_sn": 4.0,
+          "stt_guven": 0.85,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Anlıyorum. Gün içinde kendinizi en rahat hissettiğiniz yer neresi?",
+          "sure_sn": 4.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kütüphane. Orası sessiz, kimse bir şey sormuyor. Güzel oluyor.",
+          "sure_sn": 5.1,
+          "duraksama_sn": 3.4,
+          "stt_guven": 0.86,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Sessizlik bazen iyi gelir. Teslimler için danışmanınızla birlikte bir takvim yapmamızı ister misiniz?",
+          "sure_sn": 6.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Olabilir hocam, iyi olur aslında.",
+          "sure_sn": 3.2,
+          "duraksama_sn": 2.8,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "O hâlde bu hafta bir randevu ayarlayayım. Bana da istediğiniz zaman yazabilirsiniz.",
+          "sure_sn": 6.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        }
+      ]
+    }
+  ]
+}

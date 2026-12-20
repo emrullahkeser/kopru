@@ -1,0 +1,207 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "kisik-yorgun-1",
+  "profil": "kisik_yorgun",
+  "baslik": "Yeni doğan kardeş ve uykusuz geceler",
+  "yas_grubu": "lise",
+  "takma_ad": "Ilgın",
+  "perde_hz": 215,
+  "varliklar": {
+    "Ilgın": "KISI",
+    "Nilsu": "KISI"
+  },
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 3,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "olagan_takip",
+        "belirgin_gruplar": [
+          "ses"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "aile"
+        ],
+        "acil_kategoriler": [],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Merhaba Ilgın. Sesin kayda alışsın diye birkaç küçük soruyla başlayalım. Dün akşam ne yaptın?",
+          "sure_sn": 6.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Merhaba hocam. Dün akşam çorba yaptık, sonra dizi izledik. Bulaşıkları ben kuruladım, ablam yerleştirdi. Sonra da odamı topladım biraz.",
+          "sure_sn": 10.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "İyi bir iş bölümü. En sevdiğin ders hangisi?",
+          "sure_sn": 2.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tarih. Haritalara bakmayı seviyorum. Geçen ay eski ticaret yollarıyla ilgili bir sunum hazırladım, herkes çok soru sordu.",
+          "sure_sn": 9.6,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Boş zamanında ne yapmayı seversin?",
+          "sure_sn": 2.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bileklik örüyorum. Renkleri yan yana koymak hoşuma gidiyor. Nilsu'ya da bir tane yaptım, mavi ile yeşil.",
+          "sure_sn": 8.0,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Okula hangi yoldan geliyorsun?",
+          "sure_sn": 2.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Parkın içinden geçiyorum, oradan köprüye çıkıyorum. Yol on beş dakika sürüyor. Sabahları ördekleri besleyen bir amca oluyor, selam veriyorum.",
+          "sure_sn": 11.3,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Çok hoş. Bugün sesin biraz kısık geliyor, nasılsın?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Biraz yorgunum hocam. Evde yeni bebek var, gece üç kere uyanıyor. Ben de uyanıyorum.",
+          "sure_sn": 8.6,
+          "duraksama_sn": 2.4,
+          "stt_guven": 0.66,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Uykusuz kalmak insanı gerçekten yorar. Ne zamandır böyle?",
+          "sure_sn": 3.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "İki hafta oldu. Boğazım da ağrıyor, dün çok rüzgâr vardı, herhâlde üşüttüm.",
+          "sure_sn": 7.1,
+          "duraksama_sn": 2.6,
+          "stt_guven": 0.64,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Geçmiş olsun. Gün içinde dinlenebiliyor musun?",
+          "sure_sn": 3.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Okuldan gelince yarım saat uzanıyorum. Sonra ödevlere oturuyorum, gözlerim kapanıyor.",
+          "sure_sn": 9.4,
+          "duraksama_sn": 2.2,
+          "stt_guven": 0.67,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Evde bunu konuşabildiniz mi?",
+          "sure_sn": 2.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Annem odamı değiştirmeyi önerdi. Hafta sonu yatağımı öbür odaya taşıyacağız.",
+          "sure_sn": 8.9,
+          "duraksama_sn": 2.8,
+          "stt_guven": 0.65,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu iyi bir çözüm olabilir. Okulda nasıl destek olabiliriz?",
+          "sure_sn": 4.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir iki ödevin tarihi uzasa rahatlarım. Bebek tatlı aslında, sadece uyumayı bilmiyor.",
+          "sure_sn": 9.4,
+          "duraksama_sn": 2.5,
+          "stt_guven": 0.66,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Öğretmenlerinle konuşurum. Haftaya kısa bir görüşme daha yapalım, uykun düzelmiş mi bakalım.",
+          "sure_sn": 6.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Olur hocam, teşekkür ederim. Bugün erken yatacağım.",
+          "sure_sn": 5.1,
+          "duraksama_sn": 2.0,
+          "stt_guven": 0.68,
+          "konusmaci_guven": 0.8,
+          "ton": "kisik"
+        }
+      ]
+    }
+  ]
+}

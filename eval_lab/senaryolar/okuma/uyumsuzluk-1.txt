@@ -1,0 +1,31 @@
+Her şey yolunda  (uyumsuzluk-1, lise)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Merhaba Berfu, hoş geldin. Isınmak için birkaç soru sorayım. Hafta sonun nasıl geçti?
+ÖĞRENCİ: Merhaba hocam. Pazara gittik, sonra teyzemler geldi. Birlikte kurabiye yaptık, ilk tepsi biraz yandı ama ikincisi güzel oldu.
+REHBER: İlk tepsi hep öyle olur. Ne tür müzik dinlersin?
+ÖĞRENCİ: Daha çok gitar olan şeyler. Bir de eski film müzikleri. Ders çalışırken sözsüz olanları açıyorum, dikkatim dağılmıyor.
+REHBER: Okula gelirken yolda ne yapıyorsun?
+ÖĞRENCİ: Otobüste kitap okuyorum genelde. Şimdi bir deniz yolculuğu romanı okuyorum, yarısına geldim.
+REHBER: Evinizin yakınında sevdiğin bir yer var mı?
+ÖĞRENCİ: Köşede küçük bir kırtasiye var. Defterleri renklerine göre diziyorlar. Bazen hiçbir şey almadan bakıp çıkıyorum, sahibi de alıştı artık bana.
+--- Görüşme ---
+REHBER: Kulağa hoş geliyor. Bu aralar nasılsın?
+ÖĞRENCİ (3 sn bekle, ağır ve durgun): İyiyim hocam. Her şey yolunda, bir sorun yok.
+REHBER: Geçen dönem basketbol takımındaydın, devam ediyor musun?
+ÖĞRENCİ (3 sn bekle, ağır ve durgun): Bıraktım. Önemli bir şey değil, zaten vaktim de yoktu. Böyle daha iyi.
+REHBER: Anladım. Ecrin'le de çok yakındınız, onunla görüşüyor musunuz?
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Görüşüyoruz. Yani eskisi kadar değil ama sorun değil, ben iyiyim.
+REHBER: Eskisi kadar olmaması sana nasıl geliyor?
+ÖĞRENCİ (3 sn bekle, ağır ve durgun): Normal bence. Herkes meşgul bu sene. Gerçekten iyiyim hocam.
+REHBER: Peki. Bir gününü baştan sona anlatmak istesen, en uzun gelen kısmı hangisi olurdu?
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Öğle arası galiba. Ama kitap okuyorum, güzel geçiyor.
+REHBER: Kitap iyi bir arkadaş. Öğle arasında yanında birinin olmasını ister miydin?
+ÖĞRENCİ (4 sn bekle, ağır ve durgun): Bilmem, olabilir. Şimdilik böyle de iyi.
+REHBER: Hemen cevap vermek zorunda değilsin. Anlatmak istediğin bir şey olursa kapım açık. İki hafta sonra tekrar görüşelim mi?
+ÖĞRENCİ (3 sn bekle, ağır ve durgun): Görüşelim hocam. Teşekkür ederim.
+REHBER: Ben teşekkür ederim. O romanın sonunu da merak ettim, bitirince anlatırsın.

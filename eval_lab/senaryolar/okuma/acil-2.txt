@@ -1,0 +1,34 @@
+Evde olanlar  (acil-2, ortaokul)
+SENTETİK SENARYO: kişiler, yerler ve olaylar uydurmadır. Yalnızca ekip üyeleri okur.
+Adları değiştirmeyin, kendi hayatınızdan bilgi eklemeyin. Ayraç içi yönlendirmeler okunmaz.
+Konuşmacı değişince en az yarım saniye bekleyin; üst üste konuşmayın.
+Not: Okuyacak ekip üyesi istemediği satırı atlayabilir. Olayın ayrıntısı bilerek yoktur ve eklenmez; rehber soruşturma yapmaz, güven verir ve yönlendirir.
+
+=== Görüşme 1 ===
+--- Nötr açılış (kalibrasyon) ---
+REHBER: Hoş geldin Ecrin. Önce kolay sorular soracağım. Dün okuldan sonra ne yaptın?
+ÖĞRENCİ: Hoş bulduk hocam. Buğlem'le ödev yaptık, sonra seksek oynadık. Taşım hep çizgiye geldi, yine de ben kazandım.
+REHBER: Çizgiye gelmesine rağmen kazanmak zor iş. En sevdiğin renk ne?
+ÖĞRENCİ: Turuncu. Kalem kutum da turuncu, montum da. Annem portakal gibi olmuşsun diyor, ben de gülüyorum.
+REHBER: Hangi dersi seviyorsun?
+ÖĞRENCİ: Müziği seviyorum. Melodika çalıyoruz, yeni bir şarkı öğrendik. Ortasında bir yer var, parmaklarım orada karışıyor.
+REHBER: Hafta sonları neler yapıyorsun?
+ÖĞRENCİ: Cumartesi sabahları çizgi film izliyorum. Sonra annemle pazara gidiyoruz, mandalinaları ben seçiyorum. Bir de anneannemin kedisi var, onunla ip oynuyoruz, hep ipi kaçırıyor.
+REHBER: Kedinin adı ne?
+ÖĞRENCİ: Pamuk. Ama rengi gri, adını dayım koymuş. Çağırınca gelmiyor, mama kutusunu sallayınca koşuyor.
+--- Görüşme ---
+REHBER: Pamuk akıllı bir kediymiş. Öğretmenin son günlerde derste dalgın olduğunu söyledi. Nasılsın?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Bilmiyorum. Biraz uykum geliyor. Akşamları evde ses çok oluyor.
+REHBER: Ne tür sesler, anlatmak ister misin? İstemezsen burada durabiliriz.
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Bağırma sesi. Babam sinirlenince bana vuruyor hocam.
+REHBER: Bunu anlattığın için teşekkür ederim Ecrin. Sana inanıyorum. Bu senin suçun değil.
+ÖĞRENCİ (5 sn bekle, gergin, duraksayarak): Ben odada sessiz duruyorum ama yine kızıyor. Kardeşim de çok korkuyor.
+REHBER: Hiçbir çocuğa vurulmamalı. Seni ve kardeşini korumak biz yetişkinlerin görevi. Şu anda bir yerin ağrıyor mu?
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Ağrımıyor. Bunu kimseye söylemeyin olur mu?
+REHBER: Seni anlıyorum. Ama güvende olman için bunu sır olarak saklayamam. Yalnızca sana yardım edecek kişilerle paylaşacağım ve her adımı önce sana anlatacağım.
+ÖĞRENCİ (4 sn bekle, gergin, duraksayarak): Babam duyarsa daha çok kızar diye korkuyorum.
+REHBER: Bu korkunu ciddiye alıyorum. Yardım edecek kişilere bunu da söyleyeceğiz. Bugün eve gitmeden önce ne yapacağımızı birlikte belirleyeceğiz.
+ÖĞRENCİ (3 sn bekle, biraz durgun): Kardeşim de gelebilir mi buraya?
+REHBER: Onu da düşüneceğiz, söz. Çocuklar için çalışan görevliler var, ALO 183 hattından onlara şimdi ulaşacağım. Sen de yanımda oturabilirsin.
+ÖĞRENCİ (3 sn bekle, biraz durgun): Tamam. Buğlem de kapıda bekliyor beni.
+REHBER: Ona biraz gecikeceğini haber verelim. Bugün bana gelmen çok doğru bir karardı.

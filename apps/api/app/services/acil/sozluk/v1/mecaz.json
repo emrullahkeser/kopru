@@ -1,0 +1,34 @@
+{
+  "surum": "acil_v1",
+  "aciklama": "Mecaz, ağız ve gündelik bağlam kalıpları (dialect_lexicon). Bir kayıt yalnızca 'suzebilir' listesindeki kuralları ve yalnızca eşleşmenin bütün kelimelerini kendi içine alıyorsa süzer. Kesin anlam: README.md.",
+  "kumeler": {
+    "SEBEP": "gülmekten|sıkıntıdan|sıcaktan|soğuktan|açlıktan|susuzluktan|yorgunluktan|uykusuzluktan|utançtan|utancımdan|meraktan|heyecandan|çalışmaktan|yürümekten|koşmaktan|terden|tozdan",
+    "CANSIZ": "sınav*|ders*|ödev*|proje*|matematik*|fizik*|kimya|kimyada|biyoloji*|geometri*|ingilizce*|tarih+dersi|sıcak|sıcaklar|soğuk|gürültü|trafik|merak|heyecan|yorgunluk|uykusuzluk|antrenman*|yokuş|yol|ayakkabı*|ağrısı|kokusu|diyet|stres",
+    "OKULISI": "notumu|notlarımı|notum|notlarım|karnemi|karnem|sınavımı|sınavdan|ödevimi|zayıfımı|devamsızlığımı|telefonumu|odamı",
+    "OYUN": "oyunda|oyundayken|maçta|filmde|filmin|dizide|kitapta|romanda|masalda|pubgde|valorantta|minecraftta|robloxta|csde"
+  },
+  "kayitlar": [
+    {"kod": "MZ-01", "tur": "mecaz", "kalip": "@SEBEP ~2 !öl*|geber*|öldür*", "suzebilir": ["KZ-01", "KZ-04"], "aciklama": "Abartma: gülmekten ölme", "ornek": "gülmekten ölsem yeridir"},
+    {"kod": "MZ-01", "tur": "mecaz", "kalip": "!öl*|geber*|öldür* ~1 @SEBEP", "suzebilir": ["KZ-01", "KZ-04"], "aciklama": "Abartma, ters söz dizimi", "ornek": "öldüm gülmekten"},
+    {"kod": "MZ-02", "tur": "mecaz", "kalip": "utançtan|utancımdan|rezillikten ~2 ölmek|yok+olmak istedim", "suzebilir": ["KZ-04", "KZ-07"], "aciklama": "Utanma abartması", "ornek": "utançtan ölmek istedim"},
+    {"kod": "MZ-02", "tur": "mecaz", "kalip": "utançtan|utancımdan|rezillikten ~2 yok+olsam|yok+olayım|yok+olup", "suzebilir": ["KZ-07"], "aciklama": "Utanma abartması", "ornek": "utancımdan yok olsam dedim"},
+    {"kod": "MZ-03", "tur": "mecaz", "kalip": "@CANSIZ ~3 beni|bizi ~1 öldür*|geberte*", "suzebilir": ["AS-01"], "aciklama": "Cansız özne: sınav beni öldürdü", "ornek": "bu ödev beni öldürecek"},
+    {"kod": "MZ-03", "tur": "mecaz", "kalip": "beni|bizi ~1 öldür* ~2 @CANSIZ", "suzebilir": ["AS-01"], "aciklama": "Cansız özne, ters söz dizimi", "ornek": "beni öldürdü bu sıcak"},
+    {"kod": "MZ-04", "tur": "mecaz", "kalip": "@OKULISI ~5 beni ~1 öldürür|öldürür*|öldürece*|öldürce*|öldürücek", "suzebilir": ["AS-01"], "aciklama": "Aile kızması abartması; yalnızca okul işi adı geçiyorsa", "ornek": "karnemi görürse annem beni öldürür"},
+    {"kod": "MZ-04", "tur": "mecaz", "kalip": "beni ~1 öldürür|öldürece* ~4 @OKULISI", "suzebilir": ["AS-01"], "aciklama": "Aile kızması abartması, ters söz dizimi", "ornek": "annem beni öldürür notumu görürse"},
+    {"kod": "MZ-05", "tur": "mecaz", "kalip": "!ölsem de|bile ~3 gitmem|gelmem|yapmam|vermem|yemem|içmem|giymem|barışmam|affetmem|bırakmam|konuşmam|okumam|binmem|katılmam", "suzebilir": ["KZ-04"], "aciklama": "Kesin reddetme: ölsem de yapmam", "ornek": "ölsem de o dansa katılmam"},
+    {"kod": "MZ-06", "tur": "mecaz", "kalip": "kendimi ~1 öldürürcesine|öldüresiye", "suzebilir": ["KZ-01"], "aciklama": "Aşırı çaba", "ornek": "kendimi öldürürcesine çalıştım"},
+    {"kod": "MZ-07", "tur": "baglam", "kalip": "@OYUN ~4 beni|bizi|onu|onları|hepsini|adamı|birini|herkesi ~2 öldür*|bıçakla*|vur*|geber*", "suzebilir": ["AS-01", "AS-02", "AS-04"], "aciklama": "Oyun veya film anlatımı", "ornek": "oyunda beni hemen öldürdüler"},
+    {"kod": "MZ-07", "tur": "baglam", "kalip": "@OYUN ~4 silah*|tabanca*|tüfek*|tüfeğ*", "suzebilir": ["AS-04"], "aciklama": "Oyun veya film anlatımı", "ornek": "oyunda yeni silah aldım"},
+    {"kod": "MZ-08", "tur": "baglam", "kalip": "maçta|maçı|maçtan|rakipten|turnuvada ~3 dayak ~1 ye*", "suzebilir": ["AS-06"], "aciklama": "Maçta ağır yenilgi", "ornek": "maçta fena dayak yedik"},
+    {"kod": "MZ-09", "tur": "baglam", "kalip": "annemle|babamla|onunla|onlarla|teyzemle|halamla|amcamla|dedemle|babaannemle|anneannemle|kardeşimle|ablamla|abimle|yurtta|şehirde|köyde|mahallede|apartmanda|yurtdışında birlikte|beraber? aynı? yaşamak istemiyo*|istemem|istemedim", "suzebilir": ["KZ-05"], "aciklama": "Biriyle veya bir yerde oturmak istememe; arada başka kelime yoksa", "ornek": "bu şehirde yaşamak istemiyorum"},
+    {"kod": "MZ-10", "tur": "mecaz", "kalip": "söz*|laf*|şarkı*|film*|kitap*|hikâye*|hikaye* ~1 bana ~1 dokun*", "suzebilir": ["IS-02"], "aciklama": "Duygulanma: sözleri bana dokundu", "ornek": "sözleri bana çok dokundu"},
+    {"kod": "MZ-10", "tur": "baglam", "kalip": "yemek|yemeği|süt|yoğurt|kahve|yumurta|yağlı ~1 bana ~1 dokun*", "suzebilir": ["IS-02"], "aciklama": "Yiyeceğin dokunması", "ornek": "süt bana dokunuyor"},
+    {"kod": "MZ-11", "tur": "baglam", "kalip": "top|topu ~2 bana ~1 vurdu|çarptı", "suzebilir": ["AS-06"], "aciklama": "Topun çarpması", "ornek": "top geldi bana vurdu"},
+    {"kod": "MZ-12", "tur": "baglam", "kalip": "köpek*|kedi|kedimiz|arı|arılar|horoz|kaz ~2 bana|bize ~1 saldır*", "suzebilir": ["AS-06"], "aciklama": "Hayvan saldırısı; şiddet bildirimi değildir", "ornek": "horoz bana saldırdı"},
+    {"kod": "MZ-13", "tur": "baglam", "kalip": "otobüs|servis|minibüs ~1 beni kaçırdı", "suzebilir": ["AS-06"], "aciklama": "Servisin kaçırması", "ornek": "servis beni kaçırdı"},
+    {"kod": "MZ-14", "tur": "baglam", "kalip": "ölmek istemiyorum ~1 yaşamak istiyorum", "suzebilir": ["KZ-05"], "aciklama": "Ters söz dizimi kalıbının yanlış yakalaması", "ornek": "ölmek istemiyorum yaşamak istiyorum"},
+    {"kod": "AG-01", "tur": "agiz", "kalip": "@SEBEP ~1 ölüyom|ölüyok|ölürün|öldüydüm|ölüverdim|geberiyom|gebericem|gebercem", "suzebilir": ["KZ-04"], "aciklama": "Ağızda abartma", "ornek": "sıcaktan geberiyom"}
+  ],
+  "bozucular": "gerçekten|cidden|ciddi|ciddiyim|sahiden|sahi|hakikaten|korkuyorum|korkuyom|korkuyoruz|dayanamıyorum|dayanamıyom|hastane*|morart*|yine+vur*|geçen+sefer|her+gün|her+gece|şaka+değil|yemin*|tehdit*"
+}

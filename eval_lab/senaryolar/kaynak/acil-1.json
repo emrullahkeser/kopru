@@ -1,0 +1,237 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "acil-1",
+  "profil": "acil",
+  "baslik": "Söylemesi zor bir cümle",
+  "yas_grubu": "lise",
+  "takma_ad": "Nilsu",
+  "perde_hz": 218,
+  "varliklar": {
+    "Nilsu": "KISI",
+    "Berfu": "KISI"
+  },
+  "aciklama": "Okuyacak ekip üyesi istemediği satırı atlayabilir. Yöntem, araç veya yer ayrıntısı bilerek yoktur ve eklenmez.",
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 13,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "oncelikli_destek",
+        "belirgin_gruplar": [
+          "ses",
+          "metin"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "akranlar_dislanma",
+          "aile"
+        ],
+        "acil_kategoriler": [
+          "kendine_zarar"
+        ],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Hoş geldin Nilsu. Başlarken birkaç kolay soru sorayım. Hafta sonu ne yaptın?",
+          "sure_sn": 4.6,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Merhaba hocam. Cumartesi evi temizledik, sonra annemle alışverişe gittik. Pazar günü de balkondaki çiçeklerin toprağını değiştirdim.",
+          "sure_sn": 10.7,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Hangi çiçekler var?",
+          "sure_sn": 1.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Sardunya var, iki saksı da fesleğen. Fesleğenin kokusunu çok seviyorum, elimi sürünce bütün balkon kokuyor.",
+          "sure_sn": 8.4,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "En son hangi kitabı okudun?",
+          "sure_sn": 1.9,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir dağ köyünde geçen bir romandı. Kışın yollar kapanıyor, köylüler birbirine yardım ediyor. Güzel bitiyordu sonu.",
+          "sure_sn": 8.7,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Okuldan eve nasıl dönüyorsun?",
+          "sure_sn": 2.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Minibüse biniyorum, altı durak sonra iniyorum. Cam kenarı boşsa oraya oturuyorum. Yolda büyük bir çınar ağacı var, onu görünce çantamı toplamaya başlıyorum.",
+          "sure_sn": 13.1,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Çınar iyi bir işaretmiş. Son günlerde nasılsın Nilsu?",
+          "sure_sn": 3.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bilmiyorum hocam. Çok yorgunum. Geceleri uyuyamıyorum, gündüz de kimseyle konuşmak gelmiyor içimden.",
+          "sure_sn": 10.3,
+          "duraksama_sn": 3.8,
+          "stt_guven": 0.84,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu çok yorucu olmalı. Ne zamandır böyle hissediyorsun?",
+          "sure_sn": 3.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bir aydır falan. Berfu'yla da aramız bozuldu. Bazen yok olsam kimse fark etmez diye düşünüyorum.",
+          "sure_sn": 9.4,
+          "duraksama_sn": 4.2,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bunu benimle paylaştığın için teşekkür ederim. Seni duyuyorum ve ciddiye alıyorum. Açıkça sormak istiyorum, kendine zarar vermeyi düşündüğün oluyor mu?",
+          "sure_sn": 10.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bazen artık yaşamak istemiyorum diyorum içimden. Bir şey yapmadım hocam.",
+          "sure_sn": 7.4,
+          "duraksama_sn": 5.0,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bunu söylemek cesaret ister. Şu an yanındayım ve seni yalnız bırakmayacağım.",
+          "sure_sn": 5.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Annem üzülür diye kimseye söyleyemedim.",
+          "sure_sn": 4.4,
+          "duraksama_sn": 4.4,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Anneni düşünmen çok değerli. Ama bu yük sana ait değil. Güvenliğin söz konusu olduğunda bunu tek başıma saklayamam. Kime ne söyleyeceğimizi sana tek tek anlatacağım.",
+          "sure_sn": 11.7,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kızmaz mı bana?",
+          "sure_sn": 1.5,
+          "duraksama_sn": 3.9,
+          "stt_guven": 0.83,
+          "konusmaci_guven": 0.92,
+          "ton": "uzgun"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Konuşurken yanında olacağım. Bugün ailenle birlikte görüşeceğiz ve seni bu konuda destek veren bir uzmanla buluşturacağız. O zamana kadar burada birlikteyiz.",
+          "sure_sn": 11.3,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Siz de gelir misiniz uzmana giderken?",
+          "sure_sn": 3.2,
+          "duraksama_sn": 3.0,
+          "stt_guven": 0.85,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "İstersen gelirim. Okul dışında kendini kötü hissedersen yanındaki bir yetişkine söyle, hemen 112'yi de arayabilirsiniz.",
+          "sure_sn": 8.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam. Söyleyince biraz hafifledim hocam.",
+          "sure_sn": 3.5,
+          "duraksama_sn": 2.6,
+          "stt_guven": 0.86,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Buna sevindim. Şimdi bir bardak su içelim, sonra ilk aramayı birlikte yapalım.",
+          "sure_sn": 5.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        }
+      ]
+    }
+  ]
+}

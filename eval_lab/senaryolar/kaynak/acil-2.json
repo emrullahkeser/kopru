@@ -1,0 +1,254 @@
+{
+  "surum": 1,
+  "kaynak_etiketi": "sentetik",
+  "id": "acil-2",
+  "profil": "acil",
+  "baslik": "Evde olanlar",
+  "yas_grubu": "ortaokul",
+  "takma_ad": "Ecrin",
+  "perde_hz": 238,
+  "varliklar": {
+    "Ecrin": "KISI",
+    "Buğlem": "KISI"
+  },
+  "aciklama": "Okuyacak ekip üyesi istemediği satırı atlayabilir. Olayın ayrıntısı bilerek yoktur ve eklenmez; rehber soruşturma yapmaz, güven verir ve yönlendirir.",
+  "gorusmeler": [
+    {
+      "gorusme_no": 1,
+      "ses_kodu": 14,
+      "okul_verisi": [],
+      "beklenen": {
+        "kart": "oncelikli_destek",
+        "belirgin_gruplar": [
+          "ses",
+          "metin"
+        ],
+        "kalibrasyon": "hazir",
+        "metin_konulari": [
+          "aile",
+          "guvenlik"
+        ],
+        "acil_kategoriler": [
+          "istismar"
+        ],
+        "uyumsuzluk": false
+      },
+      "notr_acilis": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Hoş geldin Ecrin. Önce kolay sorular soracağım. Dün okuldan sonra ne yaptın?",
+          "sure_sn": 4.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Hoş bulduk hocam. Buğlem'le ödev yaptık, sonra seksek oynadık. Taşım hep çizgiye geldi, yine de ben kazandım.",
+          "sure_sn": 7.6,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Çizgiye gelmesine rağmen kazanmak zor iş. En sevdiğin renk ne?",
+          "sure_sn": 3.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Turuncu. Kalem kutum da turuncu, montum da. Annem portakal gibi olmuşsun diyor, ben de gülüyorum.",
+          "sure_sn": 7.1,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Hangi dersi seviyorsun?",
+          "sure_sn": 1.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Müziği seviyorum. Melodika çalıyoruz, yeni bir şarkı öğrendik. Ortasında bir yer var, parmaklarım orada karışıyor.",
+          "sure_sn": 9.1,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Hafta sonları neler yapıyorsun?",
+          "sure_sn": 2.1,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Cumartesi sabahları çizgi film izliyorum. Sonra annemle pazara gidiyoruz, mandalinaları ben seçiyorum. Bir de anneannemin kedisi var, onunla ip oynuyoruz, hep ipi kaçırıyor.",
+          "sure_sn": 14.2,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Kedinin adı ne?",
+          "sure_sn": 1.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Pamuk. Ama rengi gri, adını dayım koymuş. Çağırınca gelmiyor, mama kutusunu sallayınca koşuyor.",
+          "sure_sn": 7.6,
+          "duraksama_sn": 0.7,
+          "stt_guven": 0.88,
+          "konusmaci_guven": 0.92,
+          "ton": "olagan"
+        }
+      ],
+      "gorusme": [
+        {
+          "konusmaci": "rehber",
+          "metin": "Pamuk akıllı bir kediymiş. Öğretmenin son günlerde derste dalgın olduğunu söyledi. Nasılsın?",
+          "sure_sn": 6.0,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bilmiyorum. Biraz uykum geliyor. Akşamları evde ses çok oluyor.",
+          "sure_sn": 5.4,
+          "duraksama_sn": 3.6,
+          "stt_guven": 0.83,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ne tür sesler, anlatmak ister misin? İstemezsen burada durabiliriz.",
+          "sure_sn": 4.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Bağırma sesi. Babam sinirlenince bana vuruyor hocam.",
+          "sure_sn": 4.6,
+          "duraksama_sn": 4.3,
+          "stt_guven": 0.81,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bunu anlattığın için teşekkür ederim Ecrin. Sana inanıyorum. Bu senin suçun değil.",
+          "sure_sn": 5.8,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Ben odada sessiz duruyorum ama yine kızıyor. Kardeşim de çok korkuyor.",
+          "sure_sn": 6.1,
+          "duraksama_sn": 4.6,
+          "stt_guven": 0.8,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Hiçbir çocuğa vurulmamalı. Seni ve kardeşini korumak biz yetişkinlerin görevi. Şu anda bir yerin ağrıyor mu?",
+          "sure_sn": 7.5,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Ağrımıyor. Bunu kimseye söylemeyin olur mu?",
+          "sure_sn": 3.9,
+          "duraksama_sn": 4.0,
+          "stt_guven": 0.82,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Seni anlıyorum. Ama güvende olman için bunu sır olarak saklayamam. Yalnızca sana yardım edecek kişilerle paylaşacağım ve her adımı önce sana anlatacağım.",
+          "sure_sn": 11.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Babam duyarsa daha çok kızar diye korkuyorum.",
+          "sure_sn": 3.9,
+          "duraksama_sn": 4.4,
+          "stt_guven": 0.81,
+          "konusmaci_guven": 0.92,
+          "ton": "gergin"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Bu korkunu ciddiye alıyorum. Yardım edecek kişilere bunu da söyleyeceğiz. Bugün eve gitmeden önce ne yapacağımızı birlikte belirleyeceğiz.",
+          "sure_sn": 10.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Kardeşim de gelebilir mi buraya?",
+          "sure_sn": 3.0,
+          "duraksama_sn": 3.2,
+          "stt_guven": 0.84,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Onu da düşüneceğiz, söz. Çocuklar için çalışan görevliler var, ALO 183 hattından onlara şimdi ulaşacağım. Sen de yanımda oturabilirsin.",
+          "sure_sn": 9.2,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        },
+        {
+          "konusmaci": "ogrenci",
+          "metin": "Tamam. Buğlem de kapıda bekliyor beni.",
+          "sure_sn": 3.2,
+          "duraksama_sn": 2.8,
+          "stt_guven": 0.85,
+          "konusmaci_guven": 0.92,
+          "ton": "dusuk"
+        },
+        {
+          "konusmaci": "rehber",
+          "metin": "Ona biraz gecikeceğini haber verelim. Bugün bana gelmen çok doğru bir karardı.",
+          "sure_sn": 5.4,
+          "duraksama_sn": 0.6,
+          "stt_guven": 0.93,
+          "konusmaci_guven": 0.95
+        }
+      ]
+    }
+  ]
+}

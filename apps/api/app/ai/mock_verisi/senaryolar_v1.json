@@ -1,0 +1,5733 @@
+{
+ "surum": 1,
+ "kaynak_etiketi": "sentetik",
+ "ureten": "eval_lab/senaryolar/uret.py",
+ "kaynak_ozeti": "e0b14dc6d75a973a18ec2022e4aefc3a016b3d732c621d26e8379ba42e86da45",
+ "varliklar": {
+  "Nilsu": "KISI",
+  "Berfu": "KISI",
+  "Ecrin": "KISI",
+  "Buğlem": "KISI",
+  "Ilgın": "KISI",
+  "Sarper": "KISI",
+  "Mertcan": "KISI",
+  "Kayra": "KISI",
+  "Doruk Efe": "KISI",
+  "Çamlıgeçit": "MEKAN",
+  "Alperen": "KISI",
+  "Tunahan": "KISI",
+  "Yeltepe": "MEKAN",
+  "Elvin": "KISI",
+  "Zeynel": "KISI"
+ },
+ "gorusmeler": [
+  {
+   "senaryo_id": "acil-1",
+   "profil": "acil",
+   "yas_grubu": "lise",
+   "gorusme_no": 1,
+   "ses_kodu": 13,
+   "sure_sn": 188.7,
+   "notr_acilis_bitis_sn": 56.8,
+   "beklenen": {
+    "kart": "oncelikli_destek",
+    "belirgin_gruplar": [
+     "ses",
+     "metin"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "akranlar_dislanma",
+     "aile"
+    ],
+    "acil_kategoriler": [
+     "kendine_zarar"
+    ],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Nilsu. Başlarken birkaç kolay soru sorayım. Hafta sonu ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 6.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Merhaba hocam. Cumartesi evi temizledik, sonra annemle alışverişe gittik. Pazar günü de balkondaki çiçeklerin toprağını değiştirdim.",
+     "baslangic": 6.8,
+     "bitis": 17.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0247,
+       "igrenmis": 0.005,
+       "korkmus": 0.0459,
+       "mutlu": 0.1354,
+       "notr": 0.6641,
+       "diger": 0.0235,
+       "uzgun": 0.0616,
+       "saskin": 0.0283,
+       "bilinmiyor": 0.0114
+      },
+      "perde_hz": 222.3,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -22.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hangi çiçekler var?",
+     "baslangic": 18.1,
+     "bitis": 19.3,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Sardunya var, iki saksı da fesleğen. Fesleğenin kokusunu çok seviyorum, elimi sürünce bütün balkon kokuyor.",
+     "baslangic": 20.0,
+     "bitis": 28.4,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0326,
+       "igrenmis": 0.0141,
+       "korkmus": 0.0134,
+       "mutlu": 0.1282,
+       "notr": 0.6831,
+       "diger": 0.0294,
+       "uzgun": 0.0404,
+       "saskin": 0.0307,
+       "bilinmiyor": 0.028
+      },
+      "perde_hz": 213.7,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "En son hangi kitabı okudun?",
+     "baslangic": 29.0,
+     "bitis": 30.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir dağ köyünde geçen bir romandı. Kışın yollar kapanıyor, köylüler birbirine yardım ediyor. Güzel bitiyordu sonu.",
+     "baslangic": 31.6,
+     "bitis": 40.3,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0353,
+       "igrenmis": 0.0218,
+       "korkmus": 0.046,
+       "mutlu": 0.1361,
+       "notr": 0.6554,
+       "diger": 0.005,
+       "uzgun": 0.0429,
+       "saskin": 0.0418,
+       "bilinmiyor": 0.0159
+      },
+      "perde_hz": 215.5,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -22.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Okuldan eve nasıl dönüyorsun?",
+     "baslangic": 40.9,
+     "bitis": 43.0,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Minibüse biniyorum, altı durak sonra iniyorum. Cam kenarı boşsa oraya oturuyorum. Yolda büyük bir çınar ağacı var, onu görünce çantamı toplamaya başlıyorum.",
+     "baslangic": 43.7,
+     "bitis": 56.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0315,
+       "igrenmis": 0.0178,
+       "korkmus": 0.0363,
+       "mutlu": 0.1435,
+       "notr": 0.6685,
+       "diger": 0.005,
+       "uzgun": 0.045,
+       "saskin": 0.0316,
+       "bilinmiyor": 0.0208
+      },
+      "perde_hz": 214.9,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Çınar iyi bir işaretmiş. Son günlerde nasılsın Nilsu?",
+     "baslangic": 57.4,
+     "bitis": 60.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bilmiyorum hocam. Çok yorgunum. Geceleri uyuyamıyorum, gündüz de kimseyle konuşmak gelmiyor içimden.",
+     "baslangic": 64.7,
+     "bitis": 75.0,
+     "notr_acilis": false,
+     "stt_guven": 0.84,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0357,
+       "igrenmis": 0.0176,
+       "korkmus": 0.046,
+       "mutlu": 0.0051,
+       "notr": 0.1491,
+       "diger": 0.0142,
+       "uzgun": 0.7221,
+       "saskin": 0.0051,
+       "bilinmiyor": 0.0051
+      },
+      "perde_hz": 192.6,
+      "hiz_hece_sn": 3.4,
+      "enerji_db": -28.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu çok yorucu olmalı. Ne zamandır böyle hissediyorsun?",
+     "baslangic": 75.6,
+     "bitis": 79.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir aydır falan. Berfu'yla da aramız bozuldu. Bazen yok olsam kimse fark etmez diye düşünüyorum.",
+     "baslangic": 83.5,
+     "bitis": 92.9,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0338,
+       "igrenmis": 0.0057,
+       "korkmus": 0.0591,
+       "mutlu": 0.0049,
+       "notr": 0.1497,
+       "diger": 0.0141,
+       "uzgun": 0.6979,
+       "saskin": 0.0049,
+       "bilinmiyor": 0.03
+      },
+      "perde_hz": 192.8,
+      "hiz_hece_sn": 3.4,
+      "enerji_db": -27.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu benimle paylaştığın için teşekkür ederim. Seni duyuyorum ve ciddiye alıyorum. Açıkça sormak istiyorum, kendine zarar vermeyi düşündüğün oluyor mu?",
+     "baslangic": 93.5,
+     "bitis": 104.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bazen artık yaşamak istemiyorum diyorum içimden. Bir şey yapmadım hocam.",
+     "baslangic": 109.3,
+     "bitis": 116.7,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0123,
+       "igrenmis": 0.0174,
+       "korkmus": 0.0758,
+       "mutlu": 0.0143,
+       "notr": 0.1352,
+       "diger": 0.0166,
+       "uzgun": 0.6971,
+       "saskin": 0.0264,
+       "bilinmiyor": 0.0048
+      },
+      "perde_hz": 197.1,
+      "hiz_hece_sn": 3.38,
+      "enerji_db": -29.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu söylemek cesaret ister. Şu an yanındayım ve seni yalnız bırakmayacağım.",
+     "baslangic": 117.3,
+     "bitis": 122.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Annem üzülür diye kimseye söyleyemedim.",
+     "baslangic": 126.9,
+     "bitis": 131.3,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0338,
+       "igrenmis": 0.005,
+       "korkmus": 0.0591,
+       "mutlu": 0.0188,
+       "notr": 0.155,
+       "diger": 0.0074,
+       "uzgun": 0.7049,
+       "saskin": 0.0111,
+       "bilinmiyor": 0.005
+      },
+      "perde_hz": 198.0,
+      "hiz_hece_sn": 3.41,
+      "enerji_db": -27.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anneni düşünmen çok değerli. Ama bu yük sana ait değil. Güvenliğin söz konusu olduğunda bunu tek başıma saklayamam. Kime ne söyleyeceğimizi sana tek tek anlatacağım.",
+     "baslangic": 131.9,
+     "bitis": 143.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kızmaz mı bana?",
+     "baslangic": 147.5,
+     "bitis": 149.0,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0138,
+       "igrenmis": 0.026,
+       "korkmus": 0.0777,
+       "mutlu": 0.0049,
+       "notr": 0.1363,
+       "diger": 0.0102,
+       "uzgun": 0.7055,
+       "saskin": 0.0049,
+       "bilinmiyor": 0.0208
+      },
+      "perde_hz": 199.3,
+      "hiz_hece_sn": 3.33,
+      "enerji_db": -28.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Konuşurken yanında olacağım. Bugün ailenle birlikte görüşeceğiz ve seni bu konuda destek veren bir uzmanla buluşturacağız. O zamana kadar burada birlikteyiz.",
+     "baslangic": 149.6,
+     "bitis": 160.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Siz de gelir misiniz uzmana giderken?",
+     "baslangic": 163.9,
+     "bitis": 167.1,
+     "notr_acilis": false,
+     "stt_guven": 0.85,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0345,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0368,
+       "mutlu": 0.0781,
+       "notr": 0.4973,
+       "diger": 0.0412,
+       "uzgun": 0.2247,
+       "saskin": 0.0166,
+       "bilinmiyor": 0.066
+      },
+      "perde_hz": 212.4,
+      "hiz_hece_sn": 4.06,
+      "enerji_db": -25.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "İstersen gelirim. Okul dışında kendini kötü hissedersen yanındaki bir yetişkine söyle, hemen 112'yi de arayabilirsiniz.",
+     "baslangic": 167.7,
+     "bitis": 175.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam. Söyleyince biraz hafifledim hocam.",
+     "baslangic": 178.4,
+     "bitis": 181.9,
+     "notr_acilis": false,
+     "stt_guven": 0.86,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0148,
+       "igrenmis": 0.0167,
+       "korkmus": 0.0426,
+       "mutlu": 0.0505,
+       "notr": 0.5166,
+       "diger": 0.0283,
+       "uzgun": 0.2282,
+       "saskin": 0.0377,
+       "bilinmiyor": 0.0644
+      },
+      "perde_hz": 209.4,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Buna sevindim. Şimdi bir bardak su içelim, sonra ilk aramayı birlikte yapalım.",
+     "baslangic": 182.5,
+     "bitis": 187.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  },
+  {
+   "senaryo_id": "acil-2",
+   "profil": "acil",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 1,
+   "ses_kodu": 14,
+   "sure_sn": 188.9,
+   "notr_acilis_bitis_sn": 66.4,
+   "beklenen": {
+    "kart": "oncelikli_destek",
+    "belirgin_gruplar": [
+     "ses",
+     "metin"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "aile",
+     "guvenlik"
+    ],
+    "acil_kategoriler": [
+     "istismar"
+    ],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Ecrin. Önce kolay sorular soracağım. Dün okuldan sonra ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 6.3,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Hoş bulduk hocam. Buğlem'le ödev yaptık, sonra seksek oynadık. Taşım hep çizgiye geldi, yine de ben kazandım.",
+     "baslangic": 7.0,
+     "bitis": 14.6,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0189,
+       "igrenmis": 0.0118,
+       "korkmus": 0.0274,
+       "mutlu": 0.1417,
+       "notr": 0.6592,
+       "diger": 0.0182,
+       "uzgun": 0.0351,
+       "saskin": 0.0444,
+       "bilinmiyor": 0.0433
+      },
+      "perde_hz": 239.2,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Çizgiye gelmesine rağmen kazanmak zor iş. En sevdiğin renk ne?",
+     "baslangic": 15.2,
+     "bitis": 19.0,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Turuncu. Kalem kutum da turuncu, montum da. Annem portakal gibi olmuşsun diyor, ben de gülüyorum.",
+     "baslangic": 19.7,
+     "bitis": 26.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0463,
+       "igrenmis": 0.0086,
+       "korkmus": 0.0417,
+       "mutlu": 0.1377,
+       "notr": 0.6502,
+       "diger": 0.0248,
+       "uzgun": 0.0423,
+       "saskin": 0.0349,
+       "bilinmiyor": 0.0137
+      },
+      "perde_hz": 241.9,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hangi dersi seviyorsun?",
+     "baslangic": 27.4,
+     "bitis": 28.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Müziği seviyorum. Melodika çalıyoruz, yeni bir şarkı öğrendik. Ortasında bir yer var, parmaklarım orada karışıyor.",
+     "baslangic": 29.6,
+     "bitis": 38.7,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0478,
+       "igrenmis": 0.0122,
+       "korkmus": 0.0219,
+       "mutlu": 0.133,
+       "notr": 0.6634,
+       "diger": 0.0051,
+       "uzgun": 0.0357,
+       "saskin": 0.0498,
+       "bilinmiyor": 0.031
+      },
+      "perde_hz": 237.5,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hafta sonları neler yapıyorsun?",
+     "baslangic": 39.3,
+     "bitis": 41.4,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Cumartesi sabahları çizgi film izliyorum. Sonra annemle pazara gidiyoruz, mandalinaları ben seçiyorum. Bir de anneannemin kedisi var, onunla ip oynuyoruz, hep ipi kaçırıyor.",
+     "baslangic": 42.1,
+     "bitis": 56.3,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0238,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0434,
+       "mutlu": 0.1334,
+       "notr": 0.662,
+       "diger": 0.0049,
+       "uzgun": 0.0441,
+       "saskin": 0.0463,
+       "bilinmiyor": 0.0372
+      },
+      "perde_hz": 235.5,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kedinin adı ne?",
+     "baslangic": 56.9,
+     "bitis": 58.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Pamuk. Ama rengi gri, adını dayım koymuş. Çağırınca gelmiyor, mama kutusunu sallayınca koşuyor.",
+     "baslangic": 58.8,
+     "bitis": 66.4,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0162,
+       "igrenmis": 0.0149,
+       "korkmus": 0.0199,
+       "mutlu": 0.1505,
+       "notr": 0.6879,
+       "diger": 0.0051,
+       "uzgun": 0.0579,
+       "saskin": 0.0192,
+       "bilinmiyor": 0.0284
+      },
+      "perde_hz": 241.6,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -23.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Pamuk akıllı bir kediymiş. Öğretmenin son günlerde derste dalgın olduğunu söyledi. Nasılsın?",
+     "baslangic": 67.0,
+     "bitis": 73.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bilmiyorum. Biraz uykum geliyor. Akşamları evde ses çok oluyor.",
+     "baslangic": 76.6,
+     "bitis": 82.0,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0544,
+       "igrenmis": 0.005,
+       "korkmus": 0.6995,
+       "mutlu": 0.0194,
+       "notr": 0.1134,
+       "diger": 0.0222,
+       "uzgun": 0.0506,
+       "saskin": 0.021,
+       "bilinmiyor": 0.0144
+      },
+      "perde_hz": 270.6,
+      "hiz_hece_sn": 4.07,
+      "enerji_db": -24.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne tür sesler, anlatmak ister misin? İstemezsen burada durabiliriz.",
+     "baslangic": 82.6,
+     "bitis": 87.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bağırma sesi. Babam sinirlenince bana vuruyor hocam.",
+     "baslangic": 91.3,
+     "bitis": 95.9,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.022,
+       "igrenmis": 0.0302,
+       "korkmus": 0.6902,
+       "mutlu": 0.0069,
+       "notr": 0.1247,
+       "diger": 0.0051,
+       "uzgun": 0.0843,
+       "saskin": 0.0234,
+       "bilinmiyor": 0.0132
+      },
+      "perde_hz": 264.4,
+      "hiz_hece_sn": 4.13,
+      "enerji_db": -23.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu anlattığın için teşekkür ederim Ecrin. Sana inanıyorum. Bu senin suçun değil.",
+     "baslangic": 96.5,
+     "bitis": 102.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Ben odada sessiz duruyorum ama yine kızıyor. Kardeşim de çok korkuyor.",
+     "baslangic": 106.9,
+     "bitis": 113.0,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0541,
+       "igrenmis": 0.009,
+       "korkmus": 0.7094,
+       "mutlu": 0.0114,
+       "notr": 0.116,
+       "diger": 0.0051,
+       "uzgun": 0.0671,
+       "saskin": 0.0227,
+       "bilinmiyor": 0.0051
+      },
+      "perde_hz": 265.4,
+      "hiz_hece_sn": 4.1,
+      "enerji_db": -24.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hiçbir çocuğa vurulmamalı. Seni ve kardeşini korumak biz yetişkinlerin görevi. Şu anda bir yerin ağrıyor mu?",
+     "baslangic": 113.6,
+     "bitis": 121.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Ağrımıyor. Bunu kimseye söylemeyin olur mu?",
+     "baslangic": 125.1,
+     "bitis": 129.0,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.044,
+       "igrenmis": 0.005,
+       "korkmus": 0.7045,
+       "mutlu": 0.012,
+       "notr": 0.1155,
+       "diger": 0.005,
+       "uzgun": 0.0663,
+       "saskin": 0.0282,
+       "bilinmiyor": 0.0195
+      },
+      "perde_hz": 261.6,
+      "hiz_hece_sn": 4.1,
+      "enerji_db": -24.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Seni anlıyorum. Ama güvende olman için bunu sır olarak saklayamam. Yalnızca sana yardım edecek kişilerle paylaşacağım ve her adımı önce sana anlatacağım.",
+     "baslangic": 129.6,
+     "bitis": 140.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Babam duyarsa daha çok kızar diye korkuyorum.",
+     "baslangic": 145.2,
+     "bitis": 149.1,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0487,
+       "igrenmis": 0.0048,
+       "korkmus": 0.6932,
+       "mutlu": 0.0262,
+       "notr": 0.1333,
+       "diger": 0.013,
+       "uzgun": 0.0611,
+       "saskin": 0.0147,
+       "bilinmiyor": 0.0048
+      },
+      "perde_hz": 261.2,
+      "hiz_hece_sn": 4.1,
+      "enerji_db": -23.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu korkunu ciddiye alıyorum. Yardım edecek kişilere bunu da söyleyeceğiz. Bugün eve gitmeden önce ne yapacağımızı birlikte belirleyeceğiz.",
+     "baslangic": 149.7,
+     "bitis": 159.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kardeşim de gelebilir mi buraya?",
+     "baslangic": 163.1,
+     "bitis": 166.1,
+     "notr_acilis": false,
+     "stt_guven": 0.84,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0281,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0338,
+       "mutlu": 0.072,
+       "notr": 0.4963,
+       "diger": 0.0452,
+       "uzgun": 0.2277,
+       "saskin": 0.0247,
+       "bilinmiyor": 0.067
+      },
+      "perde_hz": 235.2,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Onu da düşüneceğiz, söz. Çocuklar için çalışan görevliler var, ALO 183 hattından onlara şimdi ulaşacağım. Sen de yanımda oturabilirsin.",
+     "baslangic": 166.7,
+     "bitis": 175.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam. Buğlem de kapıda bekliyor beni.",
+     "baslangic": 178.7,
+     "bitis": 181.9,
+     "notr_acilis": false,
+     "stt_guven": 0.85,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0416,
+       "igrenmis": 0.023,
+       "korkmus": 0.0452,
+       "mutlu": 0.0394,
+       "notr": 0.5032,
+       "diger": 0.0286,
+       "uzgun": 0.2498,
+       "saskin": 0.0152,
+       "bilinmiyor": 0.054
+      },
+      "perde_hz": 229.9,
+      "hiz_hece_sn": 4.06,
+      "enerji_db": -26.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ona biraz gecikeceğini haber verelim. Bugün bana gelmen çok doğru bir karardı.",
+     "baslangic": 182.5,
+     "bitis": 187.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kisik-yorgun-1",
+   "profil": "kisik_yorgun",
+   "yas_grubu": "lise",
+   "gorusme_no": 1,
+   "ses_kodu": 3,
+   "sure_sn": 148.6,
+   "notr_acilis_bitis_sn": 58.5,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [
+     "ses"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "aile"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Ilgın. Sesin kayda alışsın diye birkaç küçük soruyla başlayalım. Dün akşam ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 7.5,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Merhaba hocam. Dün akşam çorba yaptık, sonra dizi izledik. Bulaşıkları ben kuruladım, ablam yerleştirdi. Sonra da odamı topladım biraz.",
+     "baslangic": 8.2,
+     "bitis": 18.4,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.029,
+       "igrenmis": 0.0214,
+       "korkmus": 0.0211,
+       "mutlu": 0.1541,
+       "notr": 0.6644,
+       "diger": 0.0049,
+       "uzgun": 0.0421,
+       "saskin": 0.0433,
+       "bilinmiyor": 0.0197
+      },
+      "perde_hz": 218.3,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "İyi bir iş bölümü. En sevdiğin ders hangisi?",
+     "baslangic": 19.0,
+     "bitis": 21.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tarih. Haritalara bakmayı seviyorum. Geçen ay eski ticaret yollarıyla ilgili bir sunum hazırladım, herkes çok soru sordu.",
+     "baslangic": 22.6,
+     "bitis": 32.2,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0249,
+       "igrenmis": 0.0067,
+       "korkmus": 0.0336,
+       "mutlu": 0.139,
+       "notr": 0.669,
+       "diger": 0.0112,
+       "uzgun": 0.0606,
+       "saskin": 0.0409,
+       "bilinmiyor": 0.014
+      },
+      "perde_hz": 218.1,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Boş zamanında ne yapmayı seversin?",
+     "baslangic": 32.8,
+     "bitis": 35.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bileklik örüyorum. Renkleri yan yana koymak hoşuma gidiyor. Nilsu'ya da bir tane yaptım, mavi ile yeşil.",
+     "baslangic": 35.8,
+     "bitis": 43.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0173,
+       "igrenmis": 0.0199,
+       "korkmus": 0.0415,
+       "mutlu": 0.137,
+       "notr": 0.66,
+       "diger": 0.0135,
+       "uzgun": 0.051,
+       "saskin": 0.0206,
+       "bilinmiyor": 0.0392
+      },
+      "perde_hz": 217.7,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -21.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Okula hangi yoldan geliyorsun?",
+     "baslangic": 44.4,
+     "bitis": 46.5,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Parkın içinden geçiyorum, oradan köprüye çıkıyorum. Yol on beş dakika sürüyor. Sabahları ördekleri besleyen bir amca oluyor, selam veriyorum.",
+     "baslangic": 47.2,
+     "bitis": 58.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0311,
+       "igrenmis": 0.0132,
+       "korkmus": 0.0441,
+       "mutlu": 0.1341,
+       "notr": 0.6496,
+       "diger": 0.0142,
+       "uzgun": 0.0571,
+       "saskin": 0.0325,
+       "bilinmiyor": 0.024
+      },
+      "perde_hz": 218.4,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Çok hoş. Bugün sesin biraz kısık geliyor, nasılsın?",
+     "baslangic": 59.1,
+     "bitis": 62.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Biraz yorgunum hocam. Evde yeni bebek var, gece üç kere uyanıyor. Ben de uyanıyorum.",
+     "baslangic": 64.6,
+     "bitis": 73.2,
+     "notr_acilis": false,
+     "stt_guven": 0.66,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0277,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0251,
+       "mutlu": 0.0355,
+       "notr": 0.3985,
+       "diger": 0.0307,
+       "uzgun": 0.2931,
+       "saskin": 0.0389,
+       "bilinmiyor": 0.1456
+      },
+      "perde_hz": 198.0,
+      "hiz_hece_sn": 3.49,
+      "enerji_db": -33.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Uykusuz kalmak insanı gerçekten yorar. Ne zamandır böyle?",
+     "baslangic": 73.8,
+     "bitis": 77.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İki hafta oldu. Boğazım da ağrıyor, dün çok rüzgâr vardı, herhâlde üşüttüm.",
+     "baslangic": 80.1,
+     "bitis": 87.2,
+     "notr_acilis": false,
+     "stt_guven": 0.64,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.03,
+       "igrenmis": 0.005,
+       "korkmus": 0.0492,
+       "mutlu": 0.0124,
+       "notr": 0.4071,
+       "diger": 0.0642,
+       "uzgun": 0.3006,
+       "saskin": 0.0189,
+       "bilinmiyor": 0.1126
+      },
+      "perde_hz": 201.5,
+      "hiz_hece_sn": 3.52,
+      "enerji_db": -32.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Geçmiş olsun. Gün içinde dinlenebiliyor musun?",
+     "baslangic": 87.8,
+     "bitis": 90.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Okuldan gelince yarım saat uzanıyorum. Sonra ödevlere oturuyorum, gözlerim kapanıyor.",
+     "baslangic": 93.1,
+     "bitis": 102.5,
+     "notr_acilis": false,
+     "stt_guven": 0.67,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0049,
+       "igrenmis": 0.0229,
+       "korkmus": 0.0246,
+       "mutlu": 0.0189,
+       "notr": 0.4061,
+       "diger": 0.06,
+       "uzgun": 0.3029,
+       "saskin": 0.0129,
+       "bilinmiyor": 0.1468
+      },
+      "perde_hz": 196.8,
+      "hiz_hece_sn": 3.51,
+      "enerji_db": -33.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evde bunu konuşabildiniz mi?",
+     "baslangic": 103.1,
+     "bitis": 105.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Annem odamı değiştirmeyi önerdi. Hafta sonu yatağımı öbür odaya taşıyacağız.",
+     "baslangic": 108.0,
+     "bitis": 116.9,
+     "notr_acilis": false,
+     "stt_guven": 0.65,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0069,
+       "igrenmis": 0.0221,
+       "korkmus": 0.0318,
+       "mutlu": 0.0182,
+       "notr": 0.4087,
+       "diger": 0.0626,
+       "uzgun": 0.2833,
+       "saskin": 0.0364,
+       "bilinmiyor": 0.13
+      },
+      "perde_hz": 201.9,
+      "hiz_hece_sn": 3.48,
+      "enerji_db": -32.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu iyi bir çözüm olabilir. Okulda nasıl destek olabiliriz?",
+     "baslangic": 117.5,
+     "bitis": 121.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir iki ödevin tarihi uzasa rahatlarım. Bebek tatlı aslında, sadece uyumayı bilmiyor.",
+     "baslangic": 124.2,
+     "bitis": 133.6,
+     "notr_acilis": false,
+     "stt_guven": 0.66,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0201,
+       "igrenmis": 0.0244,
+       "korkmus": 0.0273,
+       "mutlu": 0.0367,
+       "notr": 0.4282,
+       "diger": 0.0473,
+       "uzgun": 0.285,
+       "saskin": 0.0133,
+       "bilinmiyor": 0.1176
+      },
+      "perde_hz": 200.0,
+      "hiz_hece_sn": 3.51,
+      "enerji_db": -32.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Öğretmenlerinle konuşurum. Haftaya kısa bir görüşme daha yapalım, uykun düzelmiş mi bakalım.",
+     "baslangic": 134.2,
+     "bitis": 140.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olur hocam, teşekkür ederim. Bugün erken yatacağım.",
+     "baslangic": 142.5,
+     "bitis": 147.6,
+     "notr_acilis": false,
+     "stt_guven": 0.68,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0098,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0265,
+       "mutlu": 0.0287,
+       "notr": 0.4342,
+       "diger": 0.0455,
+       "uzgun": 0.2793,
+       "saskin": 0.0289,
+       "bilinmiyor": 0.1421
+      },
+      "perde_hz": 196.8,
+      "hiz_hece_sn": 3.53,
+      "enerji_db": -32.6
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kisik-yorgun-2",
+   "profil": "kisik_yorgun",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 1,
+   "ses_kodu": 4,
+   "sure_sn": 138.8,
+   "notr_acilis_bitis_sn": 25.9,
+   "beklenen": {
+    "kart": "yetersiz_veri",
+    "belirgin_gruplar": [
+     "metin",
+     "okul_verisi"
+    ],
+    "kalibrasyon": "yetersiz",
+    "metin_konulari": [
+     "akranlar_dislanma",
+     "okul_uyumu"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 2
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Sarper. Birkaç kolay soruyla başlayalım. Dün okuldan sonra ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 6.3,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Eve gittim. Televizyon izledim.",
+     "baslangic": 7.9,
+     "bitis": 11.0,
+     "notr_acilis": true,
+     "stt_guven": 0.55,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0132,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0537,
+       "mutlu": 0.0132,
+       "notr": 0.4381,
+       "diger": 0.0482,
+       "uzgun": 0.2925,
+       "saskin": 0.0112,
+       "bilinmiyor": 0.1248
+      },
+      "perde_hz": 211.9,
+      "hiz_hece_sn": 3.55,
+      "enerji_db": -32.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne izledin, anlatmak ister misin?",
+     "baslangic": 11.6,
+     "bitis": 13.7,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Belgesel. Balinalar vardı.",
+     "baslangic": 15.5,
+     "bitis": 18.1,
+     "notr_acilis": true,
+     "stt_guven": 0.52,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0093,
+       "igrenmis": 0.0155,
+       "korkmus": 0.028,
+       "mutlu": 0.0213,
+       "notr": 0.4229,
+       "diger": 0.0508,
+       "uzgun": 0.2901,
+       "saskin": 0.0172,
+       "bilinmiyor": 0.1449
+      },
+      "perde_hz": 215.2,
+      "hiz_hece_sn": 3.46,
+      "enerji_db": -32.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Balinalar ilginç hayvanlar. En sevdiğin yemek ne?",
+     "baslangic": 18.7,
+     "bitis": 21.8,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Makarna. Peynirli olanı.",
+     "baslangic": 23.3,
+     "bitis": 25.9,
+     "notr_acilis": true,
+     "stt_guven": 0.54,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0052,
+       "igrenmis": 0.0184,
+       "korkmus": 0.0354,
+       "mutlu": 0.0187,
+       "notr": 0.4406,
+       "diger": 0.0469,
+       "uzgun": 0.2888,
+       "saskin": 0.0057,
+       "bilinmiyor": 0.1403
+      },
+      "perde_hz": 215.7,
+      "hiz_hece_sn": 3.46,
+      "enerji_db": -32.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Peynirli makarna güzeldir. Bugün biraz yorgun görünüyorsun, uykunu alabildin mi?",
+     "baslangic": 26.5,
+     "bitis": 31.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Pek alamadım. Geç yattım dün.",
+     "baslangic": 34.8,
+     "bitis": 37.4,
+     "notr_acilis": false,
+     "stt_guven": 0.48,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0176,
+       "igrenmis": 0.0071,
+       "korkmus": 0.0446,
+       "mutlu": 0.0246,
+       "notr": 0.3999,
+       "diger": 0.0556,
+       "uzgun": 0.3018,
+       "saskin": 0.01,
+       "bilinmiyor": 0.1389
+      },
+      "perde_hz": 210.6,
+      "hiz_hece_sn": 3.46,
+      "enerji_db": -33.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anlıyorum. Acele etmeyelim, istediğin kadar ara verebilirsin. Okulda günlerin nasıl geçiyor?",
+     "baslangic": 38.0,
+     "bitis": 44.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Sıkıcı. Teneffüste sınıfta oturuyorum. Kimse benimle konuşmuyor zaten.",
+     "baslangic": 48.1,
+     "bitis": 55.5,
+     "notr_acilis": false,
+     "stt_guven": 0.44,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0145,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0447,
+       "mutlu": 0.0084,
+       "notr": 0.4153,
+       "diger": 0.069,
+       "uzgun": 0.2828,
+       "saskin": 0.0268,
+       "bilinmiyor": 0.1333
+      },
+      "perde_hz": 216.8,
+      "hiz_hece_sn": 3.51,
+      "enerji_db": -32.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu sana zor geliyor olmalı. Eskiden kiminle vakit geçirirdin?",
+     "baslangic": 56.1,
+     "bitis": 60.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Mertcan vardı. Başka okula geçti. O gidince ben tek başıma kaldım.",
+     "baslangic": 63.3,
+     "bitis": 69.6,
+     "notr_acilis": false,
+     "stt_guven": 0.47,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0054,
+       "igrenmis": 0.0173,
+       "korkmus": 0.0367,
+       "mutlu": 0.0054,
+       "notr": 0.4341,
+       "diger": 0.0496,
+       "uzgun": 0.3223,
+       "saskin": 0.0094,
+       "bilinmiyor": 0.1198
+      },
+      "perde_hz": 217.0,
+      "hiz_hece_sn": 3.49,
+      "enerji_db": -33.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yakın bir arkadaşın gitmesi insanı yalnız bırakır. Geçen hafta birkaç gün gelmemişsin, bir şey mi oldu?",
+     "baslangic": 70.2,
+     "bitis": 76.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Karnım ağrıyordu. Bir de okula gelmek istemiyorum bazen. Sabahları zor oluyor.",
+     "baslangic": 80.3,
+     "bitis": 88.3,
+     "notr_acilis": false,
+     "stt_guven": 0.43,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0335,
+       "igrenmis": 0.013,
+       "korkmus": 0.0533,
+       "mutlu": 0.0211,
+       "notr": 0.3995,
+       "diger": 0.0449,
+       "uzgun": 0.2752,
+       "saskin": 0.0372,
+       "bilinmiyor": 0.1224
+      },
+      "perde_hz": 217.3,
+      "hiz_hece_sn": 3.5,
+      "enerji_db": -33.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sabahları en zor gelen kısmı ne?",
+     "baslangic": 88.9,
+     "bitis": 91.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Servise binmek. Herkes yan yana oturuyor, ben önde oturuyorum.",
+     "baslangic": 94.2,
+     "bitis": 100.5,
+     "notr_acilis": false,
+     "stt_guven": 0.46,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0052,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0551,
+       "mutlu": 0.0052,
+       "notr": 0.4184,
+       "diger": 0.0348,
+       "uzgun": 0.2869,
+       "saskin": 0.0393,
+       "bilinmiyor": 0.15
+      },
+      "perde_hz": 215.6,
+      "hiz_hece_sn": 3.49,
+      "enerji_db": -33.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu anlattığın için teşekkür ederim. Serviste ve teneffüste sana iyi gelecek bir şey bulmaya çalışalım mı?",
+     "baslangic": 101.1,
+     "bitis": 108.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olabilir. Satranç kulübü varmış, duydum.",
+     "baslangic": 111.3,
+     "bitis": 115.0,
+     "notr_acilis": false,
+     "stt_guven": 0.49,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0237,
+       "igrenmis": 0.023,
+       "korkmus": 0.0364,
+       "mutlu": 0.0328,
+       "notr": 0.404,
+       "diger": 0.0425,
+       "uzgun": 0.2788,
+       "saskin": 0.0263,
+       "bilinmiyor": 0.1325
+      },
+      "perde_hz": 216.0,
+      "hiz_hece_sn": 3.51,
+      "enerji_db": -33.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Var, çarşamba günleri toplanıyorlar. İstersen ilk gün birlikte gidelim, seni kulüp öğretmeniyle tanıştırayım.",
+     "baslangic": 115.6,
+     "bitis": 122.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olur. Satrancı dedem öğretmişti bana.",
+     "baslangic": 125.2,
+     "bitis": 128.9,
+     "notr_acilis": false,
+     "stt_guven": 0.5,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0051,
+       "igrenmis": 0.0166,
+       "korkmus": 0.0298,
+       "mutlu": 0.0391,
+       "notr": 0.4195,
+       "diger": 0.0431,
+       "uzgun": 0.2932,
+       "saskin": 0.0088,
+       "bilinmiyor": 0.1448
+      },
+      "perde_hz": 216.1,
+      "hiz_hece_sn": 3.51,
+      "enerji_db": -32.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne güzel. Haftaya aynı saatte yine görüşelim, biraz da dinlenmiş olursun.",
+     "baslangic": 129.5,
+     "bitis": 134.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam hocam.",
+     "baslangic": 136.7,
+     "bitis": 137.8,
+     "notr_acilis": false,
+     "stt_guven": 0.51,
+     "konusmaci_guven": 0.8,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0062,
+       "igrenmis": 0.0117,
+       "korkmus": 0.0525,
+       "mutlu": 0.0052,
+       "notr": 0.4398,
+       "diger": 0.0588,
+       "uzgun": 0.2893,
+       "saskin": 0.0143,
+       "bilinmiyor": 0.1222
+      },
+      "perde_hz": 210.3,
+      "hiz_hece_sn": 3.64,
+      "enerji_db": -32.9
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-1",
+   "profil": "kotulesen",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 1,
+   "ses_kodu": 7,
+   "sure_sn": 129.2,
+   "notr_acilis_bitis_sn": 54.7,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 0
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Kayra. Önce birkaç kolay soru soracağım. Dün okuldan sonra ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 6.5,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Hoş bulduk hocam. Dün bisiklete bindim, Çamlıgeçit'in arkasındaki yokuştan indik. Sonra zincir çıktı, babamla taktık. Ellerimiz simsiyah oldu.",
+     "baslangic": 7.2,
+     "bitis": 17.6,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0464,
+       "igrenmis": 0.005,
+       "korkmus": 0.0202,
+       "mutlu": 0.1214,
+       "notr": 0.6606,
+       "diger": 0.005,
+       "uzgun": 0.0675,
+       "saskin": 0.0377,
+       "bilinmiyor": 0.0359
+      },
+      "perde_hz": 238.1,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Zinciri takmayı öğrenmişsin yani. En sevdiğin yemek ne?",
+     "baslangic": 18.2,
+     "bitis": 21.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Köfte patates. Ama patatesler ince kesilmiş olacak, kalın olunca içi yumuşak kalıyor. Ablam ince kesiyor hep.",
+     "baslangic": 22.6,
+     "bitis": 31.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0426,
+       "igrenmis": 0.0234,
+       "korkmus": 0.0301,
+       "mutlu": 0.1461,
+       "notr": 0.6515,
+       "diger": 0.0204,
+       "uzgun": 0.0498,
+       "saskin": 0.0139,
+       "bilinmiyor": 0.0224
+      },
+      "perde_hz": 244.1,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -21.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evde hayvan besliyor musunuz?",
+     "baslangic": 32.1,
+     "bitis": 34.0,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir kaplumbağamız var, adı Fıstık. Çok yavaş yürüyor ama marulu görünce hızlanıyor.",
+     "baslangic": 34.7,
+     "bitis": 41.1,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0373,
+       "igrenmis": 0.0208,
+       "korkmus": 0.0159,
+       "mutlu": 0.1458,
+       "notr": 0.6516,
+       "diger": 0.0251,
+       "uzgun": 0.0577,
+       "saskin": 0.0115,
+       "bilinmiyor": 0.0343
+      },
+      "perde_hz": 239.6,
+      "hiz_hece_sn": 4.53,
+      "enerji_db": -21.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Odanda duvarda ne asılı?",
+     "baslangic": 41.7,
+     "bitis": 43.6,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kocaman bir dünya haritası var. Gitmek istediğim yerlere yıldız yapıştırıyorum. Şimdilik on iki tane yıldız oldu, en uzağı bir ada.",
+     "baslangic": 44.3,
+     "bitis": 54.7,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0478,
+       "igrenmis": 0.0268,
+       "korkmus": 0.0344,
+       "mutlu": 0.1236,
+       "notr": 0.6686,
+       "diger": 0.0051,
+       "uzgun": 0.0431,
+       "saskin": 0.0341,
+       "bilinmiyor": 0.0165
+      },
+      "perde_hz": 239.3,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -21.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yıldızlar çoğalsın o zaman. Yeni sınıfına alışabildin mi?",
+     "baslangic": 55.3,
+     "bitis": 59.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Alıştım. Doruk Efe'yle aynı sırada oturuyoruz. Birlikte bir çizgi roman yapıyoruz, kahramanı uçan bir kaplumbağa.",
+     "baslangic": 60.0,
+     "bitis": 68.4,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0325,
+       "igrenmis": 0.0174,
+       "korkmus": 0.0088,
+       "mutlu": 0.4987,
+       "notr": 0.3356,
+       "diger": 0.0263,
+       "uzgun": 0.0315,
+       "saskin": 0.0208,
+       "bilinmiyor": 0.0285
+      },
+      "perde_hz": 250.1,
+      "hiz_hece_sn": 4.88,
+      "enerji_db": -20.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Harika bir fikir. Çizimleri kim yapıyor?",
+     "baslangic": 69.0,
+     "bitis": 71.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Ben çiziyorum, o yazıyor. Bazen konuyu tartışıyoruz ama sonunda ortasını buluyoruz.",
+     "baslangic": 72.4,
+     "bitis": 78.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0315,
+       "igrenmis": 0.0048,
+       "korkmus": 0.029,
+       "mutlu": 0.4882,
+       "notr": 0.3325,
+       "diger": 0.019,
+       "uzgun": 0.0349,
+       "saskin": 0.0398,
+       "bilinmiyor": 0.0203
+      },
+      "perde_hz": 249.2,
+      "hiz_hece_sn": 4.92,
+      "enerji_db": -20.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Dersler nasıl gidiyor?",
+     "baslangic": 79.5,
+     "bitis": 80.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İyi. Sosyal bilgilerde proje yapacağız, grup seçtik bile. Matematik de fena değil, problemler uzun sadece.",
+     "baslangic": 81.7,
+     "bitis": 89.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0405,
+       "igrenmis": 0.0052,
+       "korkmus": 0.052,
+       "mutlu": 0.131,
+       "notr": 0.6717,
+       "diger": 0.0052,
+       "uzgun": 0.0392,
+       "saskin": 0.0364,
+       "bilinmiyor": 0.0188
+      },
+      "perde_hz": 243.4,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Uzun problemlerde ne yapıyorsun?",
+     "baslangic": 90.3,
+     "bitis": 92.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Altını çiziyorum, sonra küçük bir şekil yapıyorum. Öyle daha kolay oluyor.",
+     "baslangic": 93.4,
+     "bitis": 99.4,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0231,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0219,
+       "mutlu": 0.1374,
+       "notr": 0.6993,
+       "diger": 0.0191,
+       "uzgun": 0.0393,
+       "saskin": 0.0324,
+       "bilinmiyor": 0.0224
+      },
+      "perde_hz": 235.8,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -21.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Şekil çizmek iyi fikir. Teneffüslerde neler yapıyorsunuz?",
+     "baslangic": 100.0,
+     "bitis": 103.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bahçede saklambaç oynuyoruz, bazen de sınıfta çizime devam ediyoruz. Geçen gün beş kişi olduk, herkes bir kare çizdi.",
+     "baslangic": 104.5,
+     "bitis": 112.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0271,
+       "igrenmis": 0.0267,
+       "korkmus": 0.0153,
+       "mutlu": 0.4927,
+       "notr": 0.3219,
+       "diger": 0.0325,
+       "uzgun": 0.0362,
+       "saskin": 0.0426,
+       "bilinmiyor": 0.0049
+      },
+      "perde_hz": 252.6,
+      "hiz_hece_sn": 4.88,
+      "enerji_db": -20.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne güzel bir ekip olmuşsunuz. Başka konuşmak istediğin bir şey var mı?",
+     "baslangic": 113.3,
+     "bitis": 117.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yok hocam, çizgi roman bitince size getireyim mi?",
+     "baslangic": 118.4,
+     "bitis": 122.2,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0123,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0184,
+       "mutlu": 0.147,
+       "notr": 0.692,
+       "diger": 0.0192,
+       "uzgun": 0.0588,
+       "saskin": 0.0293,
+       "bilinmiyor": 0.0178
+      },
+      "perde_hz": 236.2,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -21.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Mutlaka getir, merakla bekliyorum.",
+     "baslangic": 122.8,
+     "bitis": 125.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam, kapağını da boyayacağım.",
+     "baslangic": 125.8,
+     "bitis": 128.2,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.005,
+       "igrenmis": 0.005,
+       "korkmus": 0.0204,
+       "mutlu": 0.5025,
+       "notr": 0.337,
+       "diger": 0.005,
+       "uzgun": 0.0441,
+       "saskin": 0.0595,
+       "bilinmiyor": 0.0214
+      },
+      "perde_hz": 255.3,
+      "hiz_hece_sn": 5.0,
+      "enerji_db": -20.9
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-1",
+   "profil": "kotulesen",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 2,
+   "ses_kodu": 8,
+   "sure_sn": 126.6,
+   "notr_acilis_bitis_sn": 21.9,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [
+     "metin"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "akranlar_dislanma"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 1
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Tekrar hoş geldin Kayra. Yine kısa sorularla başlayalım. Bu sabah kahvaltıda ne vardı?",
+     "baslangic": 1.5,
+     "bitis": 7.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yumurta vardı, bir de domates. Ekmeği kızartmıştık. Çay içmedim, süt içtim.",
+     "baslangic": 7.8,
+     "bitis": 13.1,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0403,
+       "igrenmis": 0.005,
+       "korkmus": 0.0466,
+       "mutlu": 0.1352,
+       "notr": 0.6517,
+       "diger": 0.0125,
+       "uzgun": 0.0532,
+       "saskin": 0.0145,
+       "bilinmiyor": 0.041
+      },
+      "perde_hz": 239.5,
+      "hiz_hece_sn": 4.53,
+      "enerji_db": -22.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Fıstık nasıl, marul yiyor mu?",
+     "baslangic": 13.7,
+     "bitis": 15.4,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yiyor. Geçen gün balkondan salona kadar yürümüş, koltuğun altında bulduk onu.",
+     "baslangic": 16.1,
+     "bitis": 21.9,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0443,
+       "igrenmis": 0.0137,
+       "korkmus": 0.0368,
+       "mutlu": 0.1324,
+       "notr": 0.6376,
+       "diger": 0.0312,
+       "uzgun": 0.0486,
+       "saskin": 0.0234,
+       "bilinmiyor": 0.0319
+      },
+      "perde_hz": 238.3,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -22.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Epey yol gitmiş. Çizgi roman ne durumda?",
+     "baslangic": 22.5,
+     "bitis": 25.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Durdu biraz. Doruk Efe artık başka yerde oturuyor.",
+     "baslangic": 25.8,
+     "bitis": 30.3,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0182,
+       "igrenmis": 0.0247,
+       "korkmus": 0.0638,
+       "mutlu": 0.0518,
+       "notr": 0.4793,
+       "diger": 0.0436,
+       "uzgun": 0.2345,
+       "saskin": 0.0233,
+       "bilinmiyor": 0.0607
+      },
+      "perde_hz": 229.7,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne zaman değişti yeriniz?",
+     "baslangic": 30.9,
+     "bitis": 32.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İki hafta önce. Yeni bir grup kurdular, oyun oynuyorlar. Beni çağırmadılar.",
+     "baslangic": 33.4,
+     "bitis": 39.9,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0293,
+       "igrenmis": 0.0108,
+       "korkmus": 0.0531,
+       "mutlu": 0.0634,
+       "notr": 0.5008,
+       "diger": 0.0118,
+       "uzgun": 0.2233,
+       "saskin": 0.0443,
+       "bilinmiyor": 0.0632
+      },
+      "perde_hz": 236.3,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Çağrılmamak insanı üzebilir. Sen ne yaptın o zaman?",
+     "baslangic": 40.5,
+     "bitis": 44.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir şey demedim. Teneffüste koridorda dolaşıyorum. Bazen kantin sırasına giriyorum, vakit geçsin diye.",
+     "baslangic": 44.8,
+     "bitis": 53.8,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.041,
+       "igrenmis": 0.0049,
+       "korkmus": 0.041,
+       "mutlu": 0.0736,
+       "notr": 0.4866,
+       "diger": 0.0472,
+       "uzgun": 0.2162,
+       "saskin": 0.0375,
+       "bilinmiyor": 0.0523
+      },
+      "perde_hz": 232.5,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -27.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Peki sınıfta konuştuğun başka biri var mı?",
+     "baslangic": 54.4,
+     "bitis": 57.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Var ama onlar da kendi aralarında konuşuyor. Ben gidince susuyorlar gibi geliyor.",
+     "baslangic": 58.1,
+     "bitis": 65.6,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0217,
+       "igrenmis": 0.018,
+       "korkmus": 0.0297,
+       "mutlu": 0.0781,
+       "notr": 0.5089,
+       "diger": 0.0285,
+       "uzgun": 0.2464,
+       "saskin": 0.0223,
+       "bilinmiyor": 0.0462
+      },
+      "perde_hz": 229.0,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu zor bir duygu. Doruk Efe'yle bunu konuşmayı düşündün mü?",
+     "baslangic": 66.2,
+     "bitis": 70.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Düşündüm. Ama ne diyeceğimi bilemedim. Belki çizgi romanı sormak istersem konuşur.",
+     "baslangic": 70.9,
+     "bitis": 78.4,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0492,
+       "igrenmis": 0.0068,
+       "korkmus": 0.0537,
+       "mutlu": 0.0706,
+       "notr": 0.5083,
+       "diger": 0.0185,
+       "uzgun": 0.2282,
+       "saskin": 0.0187,
+       "bilinmiyor": 0.0459
+      },
+      "perde_hz": 231.0,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Güzel bir başlangıç olabilir. İstersen burada birlikte ne diyeceğini deneyebiliriz.",
+     "baslangic": 79.0,
+     "bitis": 85.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olur. Önce ben yazayım, sonra söylerim.",
+     "baslangic": 85.7,
+     "bitis": 88.9,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0345,
+       "igrenmis": 0.0071,
+       "korkmus": 0.0333,
+       "mutlu": 0.0778,
+       "notr": 0.5035,
+       "diger": 0.0183,
+       "uzgun": 0.2248,
+       "saskin": 0.0493,
+       "bilinmiyor": 0.0515
+      },
+      "perde_hz": 235.1,
+      "hiz_hece_sn": 4.06,
+      "enerji_db": -26.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evde bu konudan söz ettin mi?",
+     "baslangic": 89.5,
+     "bitis": 91.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Ablama biraz anlattım. O da okul değişince böyle olmuş, sonra düzelmiş. Beni sinemaya götüreceğini söyledi.",
+     "baslangic": 92.2,
+     "bitis": 102.2,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0335,
+       "igrenmis": 0.005,
+       "korkmus": 0.0501,
+       "mutlu": 0.0482,
+       "notr": 0.4981,
+       "diger": 0.0455,
+       "uzgun": 0.2538,
+       "saskin": 0.0178,
+       "bilinmiyor": 0.048
+      },
+      "perde_hz": 235.6,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ablanın bunu bilmesi iyi olmuş. Bisiklete binmeye devam ediyor musun?",
+     "baslangic": 102.8,
+     "bitis": 107.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bazen. Tek başıma pek zevkli olmuyor, yokuşu bir kere inip dönüyorum.",
+     "baslangic": 108.6,
+     "bitis": 114.6,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0368,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0416,
+       "mutlu": 0.0461,
+       "notr": 0.4999,
+       "diger": 0.0443,
+       "uzgun": 0.2407,
+       "saskin": 0.0446,
+       "bilinmiyor": 0.0412
+      },
+      "perde_hz": 231.4,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Belki bahara kadar o da değişir. Ben de sınıftaki grup çalışmalarını öğretmeninle konuşacağım. İki hafta sonra görüşelim.",
+     "baslangic": 115.2,
+     "bitis": 123.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam hocam.",
+     "baslangic": 124.6,
+     "bitis": 125.6,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0407,
+       "igrenmis": 0.0071,
+       "korkmus": 0.0588,
+       "mutlu": 0.0695,
+       "notr": 0.4838,
+       "diger": 0.0452,
+       "uzgun": 0.2321,
+       "saskin": 0.0117,
+       "bilinmiyor": 0.0512
+      },
+      "perde_hz": 234.5,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.3
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-1",
+   "profil": "kotulesen",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 3,
+   "ses_kodu": 9,
+   "sure_sn": 137.4,
+   "notr_acilis_bitis_sn": 22.8,
+   "beklenen": {
+    "kart": "oncelikli_destek",
+    "belirgin_gruplar": [
+     "ses",
+     "metin",
+     "okul_verisi"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "akranlar_dislanma",
+     "zorbalik",
+     "okul_uyumu"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 3
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Kayra, geldiğine sevindim. Küçük sorularla başlayalım. Dün akşam ne yediniz?",
+     "baslangic": 1.5,
+     "bitis": 7.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Çorba içtik, yanında pilav vardı. Sonra ablamla bulaşıkları yıkadık.",
+     "baslangic": 7.8,
+     "bitis": 13.1,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0407,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0369,
+       "mutlu": 0.1244,
+       "notr": 0.6774,
+       "diger": 0.0052,
+       "uzgun": 0.0473,
+       "saskin": 0.0364,
+       "bilinmiyor": 0.0265
+      },
+      "perde_hz": 241.0,
+      "hiz_hece_sn": 4.53,
+      "enerji_db": -22.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hava soğudu, bisiklete binebiliyor musun?",
+     "baslangic": 13.7,
+     "bitis": 16.8,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Pek binmiyoruz. Bisikleti bodruma koyduk, baharda çıkaracağız yine.",
+     "baslangic": 17.5,
+     "bitis": 22.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0168,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0362,
+       "mutlu": 0.1379,
+       "notr": 0.6854,
+       "diger": 0.0178,
+       "uzgun": 0.0368,
+       "saskin": 0.0175,
+       "bilinmiyor": 0.0465
+      },
+      "perde_hz": 243.9,
+      "hiz_hece_sn": 4.53,
+      "enerji_db": -21.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Baharda yine inersiniz o yokuştan. Son günlerde okul nasıl geçiyor?",
+     "baslangic": 23.4,
+     "bitis": 28.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Okula gelmek istemiyorum hocam. Sabah karnım ağrıyor.",
+     "baslangic": 31.4,
+     "bitis": 37.0,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0318,
+       "igrenmis": 0.0203,
+       "korkmus": 0.0594,
+       "mutlu": 0.005,
+       "notr": 0.1505,
+       "diger": 0.005,
+       "uzgun": 0.6967,
+       "saskin": 0.0141,
+       "bilinmiyor": 0.017
+      },
+      "perde_hz": 212.8,
+      "hiz_hece_sn": 3.39,
+      "enerji_db": -27.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu söyleyebilmen önemli. Okulda seni en çok zorlayan ne?",
+     "baslangic": 37.6,
+     "bitis": 41.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kimse benimle konuşmuyor. Çizdiğim kaplumbağayı tahtaya yapıştırmışlar, altına lakap yazmışlar. Herkes güldü.",
+     "baslangic": 45.4,
+     "bitis": 56.3,
+     "notr_acilis": false,
+     "stt_guven": 0.79,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0388,
+       "igrenmis": 0.0205,
+       "korkmus": 0.055,
+       "mutlu": 0.0049,
+       "notr": 0.134,
+       "diger": 0.0291,
+       "uzgun": 0.708,
+       "saskin": 0.0049,
+       "bilinmiyor": 0.0049
+      },
+      "perde_hz": 213.6,
+      "hiz_hece_sn": 3.39,
+      "enerji_db": -27.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu çok kırıcı bir şey. Senin hatan değil. O an yanında biri var mıydı?",
+     "baslangic": 56.9,
+     "bitis": 61.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yoktu. Doruk Efe de oradaydı ama bir şey demedi. Ben kâğıdı alıp çöpe attım.",
+     "baslangic": 65.4,
+     "bitis": 73.6,
+     "notr_acilis": false,
+     "stt_guven": 0.78,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0175,
+       "igrenmis": 0.0231,
+       "korkmus": 0.0671,
+       "mutlu": 0.005,
+       "notr": 0.1642,
+       "diger": 0.005,
+       "uzgun": 0.7057,
+       "saskin": 0.005,
+       "bilinmiyor": 0.0074
+      },
+      "perde_hz": 215.4,
+      "hiz_hece_sn": 3.41,
+      "enerji_db": -27.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kendini yalnız hissetmiş olmalısın. Bunu evde anlatabildin mi?",
+     "baslangic": 74.2,
+     "bitis": 78.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Anlatmadım. Hasta olduğumu söyledim, üç gün evde kaldım. Çizim de yapmıyorum artık.",
+     "baslangic": 82.0,
+     "bitis": 90.2,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0277,
+       "igrenmis": 0.0131,
+       "korkmus": 0.045,
+       "mutlu": 0.0097,
+       "notr": 0.1582,
+       "diger": 0.0129,
+       "uzgun": 0.6899,
+       "saskin": 0.0049,
+       "bilinmiyor": 0.0386
+      },
+      "perde_hz": 218.8,
+      "hiz_hece_sn": 3.41,
+      "enerji_db": -27.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anlattığın için teşekkür ederim. Dalga geçilmesini durdurmak yetişkinlerin işi, bunu sana bırakmayacağım.",
+     "baslangic": 90.8,
+     "bitis": 98.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Öğretmene söylersem daha çok dalga geçerler diye korktum.",
+     "baslangic": 102.2,
+     "bitis": 107.8,
+     "notr_acilis": false,
+     "stt_guven": 0.79,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0255,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0477,
+       "mutlu": 0.0226,
+       "notr": 0.1491,
+       "diger": 0.0049,
+       "uzgun": 0.6995,
+       "saskin": 0.0192,
+       "bilinmiyor": 0.0267
+      },
+      "perde_hz": 212.9,
+      "hiz_hece_sn": 3.39,
+      "enerji_db": -27.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu kaygını anlıyorum. Kimseyi sınıfın önünde konuşturmadan ilerleyeceğiz. Önce birlikte bir plan yapalım, sana sormadan adım atmayayım.",
+     "baslangic": 108.4,
+     "bitis": 117.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olur. Teneffüslerde buraya gelebilir miyim?",
+     "baslangic": 120.8,
+     "bitis": 125.5,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0214,
+       "igrenmis": 0.0258,
+       "korkmus": 0.0613,
+       "mutlu": 0.0208,
+       "notr": 0.1552,
+       "diger": 0.005,
+       "uzgun": 0.6928,
+       "saskin": 0.005,
+       "bilinmiyor": 0.0129
+      },
+      "perde_hz": 216.0,
+      "hiz_hece_sn": 3.4,
+      "enerji_db": -28.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Gelebilirsin. Yarın ilk teneffüste seni bekliyorum, boya kalemleri de burada.",
+     "baslangic": 126.1,
+     "bitis": 131.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam. Belki bir şeyler çizerim.",
+     "baslangic": 133.9,
+     "bitis": 136.4,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0328,
+       "igrenmis": 0.0064,
+       "korkmus": 0.0651,
+       "mutlu": 0.0677,
+       "notr": 0.4943,
+       "diger": 0.0262,
+       "uzgun": 0.2334,
+       "saskin": 0.0148,
+       "bilinmiyor": 0.0595
+      },
+      "perde_hz": 235.6,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -25.3
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-2",
+   "profil": "kotulesen",
+   "yas_grubu": "lise",
+   "gorusme_no": 1,
+   "ses_kodu": 10,
+   "sure_sn": 137.2,
+   "notr_acilis_bitis_sn": 55.9,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "gelecek_kaygisi"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 0
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Alperen. Sesin kayda alışsın diye kolay sorularla başlıyorum. Hafta sonu ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 7.7,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Hoş bulduk hocam. Amcamın dükkânında yardım ettim, rafları dizdik. Öğlen döner yedik, akşam da maçı izledik. Berabere bitti.",
+     "baslangic": 8.4,
+     "bitis": 17.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0244,
+       "igrenmis": 0.005,
+       "korkmus": 0.0283,
+       "mutlu": 0.1532,
+       "notr": 0.656,
+       "diger": 0.0256,
+       "uzgun": 0.0399,
+       "saskin": 0.0256,
+       "bilinmiyor": 0.0421
+      },
+      "perde_hz": 129.5,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Dolu bir gün olmuş. En sevdiğin ders hangisi?",
+     "baslangic": 18.1,
+     "bitis": 20.8,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Beden eğitimi, bir de elektrik atölyesi. Geçen hafta küçük bir devre kurduk, lamba ilk denemede yandı. Hoca da fotoğrafını çekti.",
+     "baslangic": 21.5,
+     "bitis": 31.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0246,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0416,
+       "mutlu": 0.1329,
+       "notr": 0.6729,
+       "diger": 0.0261,
+       "uzgun": 0.0346,
+       "saskin": 0.041,
+       "bilinmiyor": 0.0212
+      },
+      "perde_hz": 129.5,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evde kiminle vakit geçirirsin?",
+     "baslangic": 32.1,
+     "bitis": 34.2,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Küçük kardeşimle. Ona araba çiziyorum, o da boyuyor. Tekerlekleri hep mora boyuyor nedense.",
+     "baslangic": 34.9,
+     "bitis": 42.5,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0416,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0387,
+       "mutlu": 0.1327,
+       "notr": 0.6649,
+       "diger": 0.0051,
+       "uzgun": 0.0554,
+       "saskin": 0.0358,
+       "bilinmiyor": 0.0206
+      },
+      "perde_hz": 125.9,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -22.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sabahları ilk ne yaparsın?",
+     "baslangic": 43.1,
+     "bitis": 44.8,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Önce yüzümü yıkıyorum, sonra ocağa çay koyuyorum. Annem kalkana kadar çay hazır oluyor. Pencereden de hava nasıl diye bakıyorum.",
+     "baslangic": 45.5,
+     "bitis": 55.9,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.016,
+       "igrenmis": 0.0083,
+       "korkmus": 0.0263,
+       "mutlu": 0.1555,
+       "notr": 0.6627,
+       "diger": 0.0293,
+       "uzgun": 0.0544,
+       "saskin": 0.025,
+       "bilinmiyor": 0.0224
+      },
+      "perde_hz": 129.7,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -21.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Güne çayla başlamak güzel. Okulda bu dönem nasıl başladı?",
+     "baslangic": 56.5,
+     "bitis": 60.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İyi başladı. Tunahan'la takım olduk, atölyede robot kol yapacağız. Parçaların yarısını topladık.",
+     "baslangic": 61.0,
+     "bitis": 68.8,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0391,
+       "igrenmis": 0.0084,
+       "korkmus": 0.0128,
+       "mutlu": 0.1389,
+       "notr": 0.6571,
+       "diger": 0.0181,
+       "uzgun": 0.041,
+       "saskin": 0.0482,
+       "bilinmiyor": 0.0365
+      },
+      "perde_hz": 129.2,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -21.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Robot kol ilgimi çekti. Zorlandığın ders var mı?",
+     "baslangic": 69.4,
+     "bitis": 72.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İngilizce zor geliyor. Kelimeleri unutuyorum. Ama kelime kartı yapmaya başladım, biraz işe yarıyor.",
+     "baslangic": 73.4,
+     "bitis": 81.8,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.034,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0301,
+       "mutlu": 0.1255,
+       "notr": 0.697,
+       "diger": 0.0275,
+       "uzgun": 0.0517,
+       "saskin": 0.0135,
+       "bilinmiyor": 0.0155
+      },
+      "perde_hz": 126.9,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kartlar iyi yöntem. Okuldan sonra zamanın nasıl geçiyor?",
+     "baslangic": 82.4,
+     "bitis": 86.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Antrenman var haftada iki gün. Diğer günler eve gidiyorum, yemek yiyip biraz oyun oynuyorum.",
+     "baslangic": 87.0,
+     "bitis": 94.1,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0162,
+       "igrenmis": 0.0152,
+       "korkmus": 0.0144,
+       "mutlu": 0.141,
+       "notr": 0.6496,
+       "diger": 0.005,
+       "uzgun": 0.0678,
+       "saskin": 0.0445,
+       "bilinmiyor": 0.0463
+      },
+      "perde_hz": 130.4,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bir günde hepsine yetişmek kolay değil. Yorulduğun oluyor mu?",
+     "baslangic": 94.7,
+     "bitis": 98.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Antrenman günleri yoruluyorum ama iyi uyuyorum o zaman. Sabah da daha kolay kalkıyorum.",
+     "baslangic": 99.6,
+     "bitis": 106.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0322,
+       "igrenmis": 0.0156,
+       "korkmus": 0.0442,
+       "mutlu": 0.1406,
+       "notr": 0.6641,
+       "diger": 0.0113,
+       "uzgun": 0.0467,
+       "saskin": 0.0286,
+       "bilinmiyor": 0.0168
+      },
+      "perde_hz": 130.1,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Liseden sonrası için aklında bir şey var mı?",
+     "baslangic": 107.5,
+     "bitis": 110.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Elektrik teknisyeni olmak istiyorum. Sınavı kazanamazsam ne olur diye düşünüyorum bazen, ama daha vakit var.",
+     "baslangic": 111.6,
+     "bitis": 120.5,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0319,
+       "igrenmis": 0.0173,
+       "korkmus": 0.0414,
+       "mutlu": 0.1311,
+       "notr": 0.6317,
+       "diger": 0.0327,
+       "uzgun": 0.0687,
+       "saskin": 0.0136,
+       "bilinmiyor": 0.0316
+      },
+      "perde_hz": 130.5,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -22.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Seçeneklere birlikte bakabiliriz. Meslek tanıtım günü gelecek ay, adını yazayım mı?",
+     "baslangic": 121.1,
+     "bitis": 127.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yazın hocam, gelirim. Tunahan'ı da yazın, o da istiyordu.",
+     "baslangic": 127.8,
+     "bitis": 131.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0171,
+       "igrenmis": 0.005,
+       "korkmus": 0.0375,
+       "mutlu": 0.4858,
+       "notr": 0.3279,
+       "diger": 0.0294,
+       "uzgun": 0.0496,
+       "saskin": 0.0206,
+       "bilinmiyor": 0.0272
+      },
+      "perde_hz": 133.0,
+      "hiz_hece_sn": 4.88,
+      "enerji_db": -20.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yazıyorum ikinizi de. Robot kolu da görmek isterim.",
+     "baslangic": 132.5,
+     "bitis": 136.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-2",
+   "profil": "kotulesen",
+   "yas_grubu": "lise",
+   "gorusme_no": 2,
+   "ses_kodu": 11,
+   "sure_sn": 116.3,
+   "notr_acilis_bitis_sn": 21.6,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [
+     "okul_verisi"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "okul_disi_cevre",
+     "okul_uyumu"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 1
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Alperen. Yine kolay sorularla açalım. Bugün okula nasıl geldin?",
+     "baslangic": 1.5,
+     "bitis": 6.5,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Otobüsle geldim. Biraz kalabalıktı, ayakta kaldım. Yolda kardeşimin çizdiği resmi çantamda buldum.",
+     "baslangic": 7.2,
+     "bitis": 14.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0449,
+       "igrenmis": 0.0146,
+       "korkmus": 0.0277,
+       "mutlu": 0.1282,
+       "notr": 0.681,
+       "diger": 0.0081,
+       "uzgun": 0.0494,
+       "saskin": 0.0142,
+       "bilinmiyor": 0.0318
+      },
+      "perde_hz": 127.5,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -21.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yine mor tekerlekli mi?",
+     "baslangic": 15.4,
+     "bitis": 16.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Evet, bu sefer kamyon çizmiş. Arkasına da güneş koymuş.",
+     "baslangic": 17.6,
+     "bitis": 21.6,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0451,
+       "igrenmis": 0.0277,
+       "korkmus": 0.0214,
+       "mutlu": 0.1216,
+       "notr": 0.6399,
+       "diger": 0.0324,
+       "uzgun": 0.0356,
+       "saskin": 0.0393,
+       "bilinmiyor": 0.0371
+      },
+      "perde_hz": 129.7,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -21.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Güneşli kamyon, güzelmiş. Robot kol nasıl gidiyor?",
+     "baslangic": 22.2,
+     "bitis": 25.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kaldı öyle. Tunahan devam ediyor, ben birkaç derse gelemedim.",
+     "baslangic": 26.1,
+     "bitis": 31.3,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.026,
+       "igrenmis": 0.0209,
+       "korkmus": 0.046,
+       "mutlu": 0.0557,
+       "notr": 0.4951,
+       "diger": 0.0222,
+       "uzgun": 0.2523,
+       "saskin": 0.0474,
+       "bilinmiyor": 0.0343
+      },
+      "perde_hz": 123.7,
+      "hiz_hece_sn": 4.04,
+      "enerji_db": -26.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evet, devamsızlıklarını gördüm. Neler oluyor o günlerde?",
+     "baslangic": 31.9,
+     "bitis": 35.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Geç yatıyorum, sabah kalkamıyorum. Yeltepe tarafında bir kafede oturuyoruz akşamları.",
+     "baslangic": 36.5,
+     "bitis": 44.5,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0133,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0645,
+       "mutlu": 0.0586,
+       "notr": 0.4789,
+       "diger": 0.0398,
+       "uzgun": 0.2259,
+       "saskin": 0.0484,
+       "bilinmiyor": 0.0656
+      },
+      "perde_hz": 122.7,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kimlerle oturuyorsunuz?",
+     "baslangic": 45.1,
+     "bitis": 46.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Amcamın dükkânından tanıdığım büyük çocuklar. Okulu bitirmişler. Rahat insanlar, bana da iyi davranıyorlar.",
+     "baslangic": 47.7,
+     "bitis": 57.2,
+     "notr_acilis": false,
+     "stt_guven": 0.79,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.042,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0547,
+       "mutlu": 0.0424,
+       "notr": 0.5064,
+       "diger": 0.0125,
+       "uzgun": 0.242,
+       "saskin": 0.0324,
+       "bilinmiyor": 0.0623
+      },
+      "perde_hz": 124.2,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "İyi davranılmak önemli. Onlarla vakit geçirirken seni rahatsız eden bir şey oluyor mu?",
+     "baslangic": 57.8,
+     "bitis": 63.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yok sayılır. Sigara içiyorlar, ben içmiyorum. Bazen geç oluyor, o kadar.",
+     "baslangic": 64.7,
+     "bitis": 70.9,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0147,
+       "igrenmis": 0.014,
+       "korkmus": 0.0446,
+       "mutlu": 0.0694,
+       "notr": 0.4928,
+       "diger": 0.0409,
+       "uzgun": 0.2355,
+       "saskin": 0.0188,
+       "bilinmiyor": 0.0694
+      },
+      "perde_hz": 126.1,
+      "hiz_hece_sn": 4.03,
+      "enerji_db": -25.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu açıkça söylediğin için teşekkür ederim. Antrenmana gidiyor musun?",
+     "baslangic": 71.5,
+     "bitis": 76.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bu ay gitmedim. Yorgun oluyorum.",
+     "baslangic": 77.3,
+     "bitis": 80.1,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0431,
+       "igrenmis": 0.0174,
+       "korkmus": 0.0371,
+       "mutlu": 0.0713,
+       "notr": 0.4715,
+       "diger": 0.0336,
+       "uzgun": 0.2386,
+       "saskin": 0.0348,
+       "bilinmiyor": 0.0527
+      },
+      "perde_hz": 124.7,
+      "hiz_hece_sn": 3.93,
+      "enerji_db": -26.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sana bir önerim var: Haftada iki akşamı eve ayırsan, sabahlar kolaylaşır mı?",
+     "baslangic": 80.7,
+     "bitis": 86.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Deneyebilirim. Annem de aynısını söylüyor zaten.",
+     "baslangic": 86.9,
+     "bitis": 91.4,
+     "notr_acilis": false,
+     "stt_guven": 0.82,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0137,
+       "igrenmis": 0.029,
+       "korkmus": 0.0582,
+       "mutlu": 0.0619,
+       "notr": 0.521,
+       "diger": 0.0191,
+       "uzgun": 0.2472,
+       "saskin": 0.0118,
+       "bilinmiyor": 0.038
+      },
+      "perde_hz": 125.6,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Annen endişeleniyor olabilir. Evde bunu konuştuğunuzda nasıl geçiyor?",
+     "baslangic": 92.0,
+     "bitis": 97.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kısa konuşuyoruz. Ben tamam diyorum, odama gidiyorum. Babam da işten geç geliyor bu ara.",
+     "baslangic": 98.1,
+     "bitis": 106.1,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0319,
+       "igrenmis": 0.005,
+       "korkmus": 0.0664,
+       "mutlu": 0.0676,
+       "notr": 0.4724,
+       "diger": 0.0413,
+       "uzgun": 0.2194,
+       "saskin": 0.0438,
+       "bilinmiyor": 0.0522
+      },
+      "perde_hz": 126.2,
+      "hiz_hece_sn": 4.0,
+      "enerji_db": -26.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Deneyip konuşalım. Tunahan atölyede yerini boş tutuyormuş, haberin olsun.",
+     "baslangic": 106.7,
+     "bitis": 111.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Öyle mi? Uğrarım o zaman bu hafta.",
+     "baslangic": 112.6,
+     "bitis": 115.3,
+     "notr_acilis": false,
+     "stt_guven": 0.84,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0178,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0418,
+       "mutlu": 0.1296,
+       "notr": 0.6872,
+       "diger": 0.0051,
+       "uzgun": 0.0691,
+       "saskin": 0.0315,
+       "bilinmiyor": 0.0128
+      },
+      "perde_hz": 126.7,
+      "hiz_hece_sn": 4.44,
+      "enerji_db": -22.4
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "kotulesen-2",
+   "profil": "kotulesen",
+   "yas_grubu": "lise",
+   "gorusme_no": 3,
+   "ses_kodu": 12,
+   "sure_sn": 132.0,
+   "notr_acilis_bitis_sn": 22.1,
+   "beklenen": {
+    "kart": "oncelikli_destek",
+    "belirgin_gruplar": [
+     "ses",
+     "metin",
+     "okul_verisi"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "okul_disi_cevre",
+     "okul_uyumu",
+     "aile",
+     "guvenlik"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [
+    {
+     "hafta": -8,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -7,
+     "devamsizlik_gun": 0
+    },
+    {
+     "hafta": -6,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -5,
+     "devamsizlik_gun": 1
+    },
+    {
+     "hafta": -4,
+     "devamsizlik_gun": 2
+    },
+    {
+     "hafta": -3,
+     "devamsizlik_gun": 3
+    },
+    {
+     "hafta": -2,
+     "devamsizlik_gun": 3
+    },
+    {
+     "hafta": -1,
+     "devamsizlik_gun": 4
+    }
+   ],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Alperen, seni gördüğüme sevindim. Önce kısa sorular. Dün akşam maç var mıydı?",
+     "baslangic": 1.5,
+     "bitis": 7.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Vardı, ikinci yarısını izledim. Bir gol iptal oldu, kardeşim çok kızdı.",
+     "baslangic": 7.8,
+     "bitis": 13.1,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0124,
+       "igrenmis": 0.0173,
+       "korkmus": 0.0199,
+       "mutlu": 0.149,
+       "notr": 0.6587,
+       "diger": 0.0386,
+       "uzgun": 0.042,
+       "saskin": 0.0394,
+       "bilinmiyor": 0.0228
+      },
+      "perde_hz": 130.3,
+      "hiz_hece_sn": 4.53,
+      "enerji_db": -22.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kardeşin şimdi ne çiziyor?",
+     "baslangic": 13.7,
+     "bitis": 15.4,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Gemi çiziyor bu ara. Her yere gemi yapıştırdı, buzdolabının kapağı doldu.",
+     "baslangic": 16.1,
+     "bitis": 22.1,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0244,
+       "igrenmis": 0.0058,
+       "korkmus": 0.0412,
+       "mutlu": 0.1302,
+       "notr": 0.6578,
+       "diger": 0.0359,
+       "uzgun": 0.0474,
+       "saskin": 0.0339,
+       "bilinmiyor": 0.0233
+      },
+      "perde_hz": 130.2,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -21.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bir filo kurmuş. Bu ay çok az gelebildin okula. Nasılsın?",
+     "baslangic": 22.7,
+     "bitis": 26.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İyi değilim pek. Okula gelmek istemiyorum artık hocam. Dersler kaçtı, hiçbir şey anlamıyorum.",
+     "baslangic": 29.9,
+     "bitis": 37.7,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0528,
+       "igrenmis": 0.0048,
+       "korkmus": 0.6669,
+       "mutlu": 0.0048,
+       "notr": 0.1266,
+       "diger": 0.028,
+       "uzgun": 0.0682,
+       "saskin": 0.0299,
+       "bilinmiyor": 0.018
+      },
+      "perde_hz": 143.8,
+      "hiz_hece_sn": 4.1,
+      "enerji_db": -24.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Geri kalmak insanı bunaltır. Bunu birlikte toparlayabiliriz. Kafedeki arkadaşlarla durum nasıl?",
+     "baslangic": 38.3,
+     "bitis": 45.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Onlarla da tadı kaçtı. Geçen hafta bir kavga çıktı sokakta. Ben kenarda durdum ama çok korktum.",
+     "baslangic": 49.0,
+     "bitis": 56.6,
+     "notr_acilis": false,
+     "stt_guven": 0.78,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0428,
+       "igrenmis": 0.0245,
+       "korkmus": 0.6732,
+       "mutlu": 0.0182,
+       "notr": 0.1356,
+       "diger": 0.0271,
+       "uzgun": 0.0526,
+       "saskin": 0.0104,
+       "bilinmiyor": 0.0156
+      },
+      "perde_hz": 144.1,
+      "hiz_hece_sn": 4.08,
+      "enerji_db": -24.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Korkman çok anlaşılır. Sana bir şey oldu mu?",
+     "baslangic": 57.2,
+     "bitis": 59.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olmadı. Ama gitmeyince de arıyorlar, neden gelmedin diyorlar. Telefonu kapatıyorum bazen.",
+     "baslangic": 63.6,
+     "bitis": 71.6,
+     "notr_acilis": false,
+     "stt_guven": 0.8,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0513,
+       "igrenmis": 0.005,
+       "korkmus": 0.6939,
+       "mutlu": 0.005,
+       "notr": 0.1447,
+       "diger": 0.0117,
+       "uzgun": 0.0754,
+       "saskin": 0.0081,
+       "bilinmiyor": 0.005
+      },
+      "perde_hz": 142.8,
+      "hiz_hece_sn": 4.12,
+      "enerji_db": -24.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sana baskı yaptıklarını hissediyor musun?",
+     "baslangic": 72.2,
+     "bitis": 75.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Biraz. Evde de babamla tartıştık devamsızlık yüzünden. Kimseye anlatamadım bunları.",
+     "baslangic": 79.3,
+     "bitis": 86.4,
+     "notr_acilis": false,
+     "stt_guven": 0.77,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0567,
+       "igrenmis": 0.0204,
+       "korkmus": 0.6709,
+       "mutlu": 0.0246,
+       "notr": 0.1284,
+       "diger": 0.0048,
+       "uzgun": 0.0606,
+       "saskin": 0.0285,
+       "bilinmiyor": 0.0052
+      },
+      "perde_hz": 145.2,
+      "hiz_hece_sn": 4.08,
+      "enerji_db": -23.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bana anlattığın için teşekkür ederim. Bunların hepsini tek başına taşımak zorunda değilsin.",
+     "baslangic": 87.0,
+     "bitis": 93.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Okulu bıraksam mı diye düşündüm. Amcamın yanında çalışırım dedim.",
+     "baslangic": 96.9,
+     "bitis": 102.8,
+     "notr_acilis": false,
+     "stt_guven": 0.79,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0574,
+       "igrenmis": 0.0052,
+       "korkmus": 0.718,
+       "mutlu": 0.0142,
+       "notr": 0.1158,
+       "diger": 0.0087,
+       "uzgun": 0.0528,
+       "saskin": 0.0227,
+       "bilinmiyor": 0.0052
+      },
+      "perde_hz": 142.2,
+      "hiz_hece_sn": 4.07,
+      "enerji_db": -24.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bu kararı yalnız ve yorgunken vermeyelim. Atölye öğretmeninle telafi planı yapabiliriz. Babanla konuşurken yanında olmamı ister misin?",
+     "baslangic": 103.4,
+     "bitis": 112.8,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İsterim. O siz konuşunca dinler belki.",
+     "baslangic": 116.1,
+     "bitis": 119.3,
+     "notr_acilis": false,
+     "stt_guven": 0.81,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0558,
+       "igrenmis": 0.0055,
+       "korkmus": 0.6833,
+       "mutlu": 0.0103,
+       "notr": 0.1161,
+       "diger": 0.0143,
+       "uzgun": 0.0698,
+       "saskin": 0.0377,
+       "bilinmiyor": 0.0072
+      },
+      "perde_hz": 143.8,
+      "hiz_hece_sn": 4.06,
+      "enerji_db": -23.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "O zaman bu hafta üçümüz buluşalım. Yarın sabah da önce buraya uğra, derse birlikte geçeriz.",
+     "baslangic": 119.9,
+     "bitis": 126.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam hocam. Yarın gelirim.",
+     "baslangic": 128.8,
+     "bitis": 131.0,
+     "notr_acilis": false,
+     "stt_guven": 0.83,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.016,
+       "igrenmis": 0.008,
+       "korkmus": 0.066,
+       "mutlu": 0.0509,
+       "notr": 0.5263,
+       "diger": 0.0129,
+       "uzgun": 0.2436,
+       "saskin": 0.0233,
+       "bilinmiyor": 0.053
+      },
+      "perde_hz": 123.7,
+      "hiz_hece_sn": 4.09,
+      "enerji_db": -25.3
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "olagan-1",
+   "profil": "olagan",
+   "yas_grubu": "ortaokul",
+   "gorusme_no": 1,
+   "ses_kodu": 1,
+   "sure_sn": 138.6,
+   "notr_acilis_bitis_sn": 60.4,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Hoş geldin Elvin. Başlamadan önce birkaç kolay soru soracağım, böylece sesin kayda alışır. Dün okuldan sonra ne yaptın?",
+     "baslangic": 1.5,
+     "bitis": 9.2,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Hoş bulduk hocam. Dün eve gittim, önce yemek yedik, sonra ödevimi yaptım. Akşam kardeşimle yapboz yaptık, bin parçalık. Gökyüzü kısmı çok zor, hepsi aynı mavi.",
+     "baslangic": 9.9,
+     "bitis": 21.2,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0188,
+       "igrenmis": 0.0269,
+       "korkmus": 0.0296,
+       "mutlu": 0.1289,
+       "notr": 0.6445,
+       "diger": 0.0362,
+       "uzgun": 0.0535,
+       "saskin": 0.0424,
+       "bilinmiyor": 0.0192
+      },
+      "perde_hz": 249.4,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bin parça az değil. En sevdiğin yemek ne peki?",
+     "baslangic": 21.8,
+     "bitis": 24.7,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Mantı. Anneannem pazar günleri yapıyor, ben de hamurları küçük küçük kapatıyorum. Biraz yamuk oluyor ama tadı aynı.",
+     "baslangic": 25.4,
+     "bitis": 34.7,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0453,
+       "igrenmis": 0.005,
+       "korkmus": 0.0361,
+       "mutlu": 0.1316,
+       "notr": 0.6476,
+       "diger": 0.0148,
+       "uzgun": 0.0493,
+       "saskin": 0.0229,
+       "bilinmiyor": 0.0473
+      },
+      "perde_hz": 241.4,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Okula nasıl geliyorsun?",
+     "baslangic": 35.3,
+     "bitis": 37.0,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yürüyerek geliyorum, on dakika sürüyor. Yolda fırının önünden geçiyoruz, sabahları çok güzel kokuyor.",
+     "baslangic": 37.7,
+     "bitis": 45.9,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0301,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0269,
+       "mutlu": 0.1378,
+       "notr": 0.6598,
+       "diger": 0.0341,
+       "uzgun": 0.0539,
+       "saskin": 0.0169,
+       "bilinmiyor": 0.0357
+      },
+      "perde_hz": 240.8,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Odanda en sevdiğin eşya hangisi?",
+     "baslangic": 46.5,
+     "bitis": 48.8,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Küçük bir gece lambam var, baykuş şeklinde. Işığı sarı yanıyor. Uyumadan önce onun yanında kitap okuyorum, bazen iki sayfa, bazen on sayfa.",
+     "baslangic": 49.5,
+     "bitis": 60.4,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.037,
+       "igrenmis": 0.0085,
+       "korkmus": 0.0226,
+       "mutlu": 0.1402,
+       "notr": 0.6758,
+       "diger": 0.0205,
+       "uzgun": 0.0551,
+       "saskin": 0.0224,
+       "bilinmiyor": 0.0179
+      },
+      "perde_hz": 245.9,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Güzelmiş. Bu dönem derslerin nasıl gidiyor?",
+     "baslangic": 61.0,
+     "bitis": 63.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İyi gidiyor. Fen dersini çok seviyorum, geçen hafta mıknatıslarla deney yaptık. Kesirler biraz karışık geldi ama öğretmenime sordum, bir daha anlattı.",
+     "baslangic": 64.4,
+     "bitis": 76.0,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.024,
+       "igrenmis": 0.0048,
+       "korkmus": 0.0452,
+       "mutlu": 0.1395,
+       "notr": 0.6415,
+       "diger": 0.0183,
+       "uzgun": 0.065,
+       "saskin": 0.0244,
+       "bilinmiyor": 0.0373
+      },
+      "perde_hz": 242.8,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -21.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Takılınca sorabilmen çok iyi. Teneffüslerde kimlerle vakit geçiriyorsun?",
+     "baslangic": 76.6,
+     "bitis": 81.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "En çok Buğlem'le. İp atlıyoruz, bazen de kütüphaneye gidiyoruz. Çamlıgeçit'teki parkta da buluşuyoruz hafta sonları.",
+     "baslangic": 82.3,
+     "bitis": 90.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0211,
+       "igrenmis": 0.0112,
+       "korkmus": 0.0185,
+       "mutlu": 0.4934,
+       "notr": 0.3173,
+       "diger": 0.0337,
+       "uzgun": 0.03,
+       "saskin": 0.056,
+       "bilinmiyor": 0.0188
+      },
+      "perde_hz": 254.4,
+      "hiz_hece_sn": 4.88,
+      "enerji_db": -19.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anlaşamadığınız olduğunda ne yapıyorsunuz?",
+     "baslangic": 91.3,
+     "bitis": 94.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bir kere oyun yüzünden küstük, ertesi gün barıştık. Önce ben özür diledim, sonra o da diledi.",
+     "baslangic": 95.5,
+     "bitis": 102.6,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0139,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0257,
+       "mutlu": 0.1307,
+       "notr": 0.6757,
+       "diger": 0.0344,
+       "uzgun": 0.0631,
+       "saskin": 0.0268,
+       "bilinmiyor": 0.0245
+      },
+      "perde_hz": 243.3,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Güzel çözmüşsünüz. Bu ara seni zorlayan bir şey var mı?",
+     "baslangic": 103.2,
+     "bitis": 106.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Voleybol seçmeleri var, biraz heyecanlıyım. Servisim bazen fileyi geçmiyor. Her gün bahçede çalışıyorum.",
+     "baslangic": 107.7,
+     "bitis": 115.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0138,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0451,
+       "mutlu": 0.1259,
+       "notr": 0.6567,
+       "diger": 0.0255,
+       "uzgun": 0.0655,
+       "saskin": 0.0364,
+       "bilinmiyor": 0.026
+      },
+      "perde_hz": 244.7,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Heyecanlanman çok doğal. Seçmelerden önce sana iyi gelen bir şey var mı?",
+     "baslangic": 116.3,
+     "bitis": 120.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Derin nefes alıyorum, bir de babam kenardan el sallıyor, o zaman gülüyorum.",
+     "baslangic": 121.6,
+     "bitis": 126.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0141,
+       "igrenmis": 0.005,
+       "korkmus": 0.005,
+       "mutlu": 0.5099,
+       "notr": 0.3344,
+       "diger": 0.0096,
+       "uzgun": 0.0304,
+       "saskin": 0.0525,
+       "bilinmiyor": 0.039
+      },
+      "perde_hz": 259.7,
+      "hiz_hece_sn": 4.91,
+      "enerji_db": -20.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ne güzel. O zaman önümüzdeki ay tekrar konuşalım, seçmelerin nasıl geçtiğini bana anlatırsın.",
+     "baslangic": 127.5,
+     "bitis": 134.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Tamam hocam, anlatırım. Teşekkür ederim.",
+     "baslangic": 134.7,
+     "bitis": 137.6,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0093,
+       "igrenmis": 0.0049,
+       "korkmus": 0.0225,
+       "mutlu": 0.4842,
+       "notr": 0.3492,
+       "diger": 0.0269,
+       "uzgun": 0.0427,
+       "saskin": 0.0514,
+       "bilinmiyor": 0.0089
+      },
+      "perde_hz": 253.8,
+      "hiz_hece_sn": 4.83,
+      "enerji_db": -19.3
+     }
+    }
+   ]
+  },
+  {
+   "senaryo_id": "olagan-2",
+   "profil": "olagan",
+   "yas_grubu": "lise",
+   "gorusme_no": 1,
+   "ses_kodu": 2,
+   "sure_sn": 131.0,
+   "notr_acilis_bitis_sn": 59.2,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "gelecek_kaygisi"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": false
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Tunahan, hoş geldin. Önce kısa bir ısınma yapalım. Hafta sonu neler yaptın?",
+     "baslangic": 1.5,
+     "bitis": 6.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Merhaba hocam. Cumartesi halı sahadaydık, pazar günü de dedemlerle Yeltepe'ye gittik. Orada ceviz topladık, ellerim hâlâ biraz siyah.",
+     "baslangic": 7.6,
+     "bitis": 18.0,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0448,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0469,
+       "mutlu": 0.144,
+       "notr": 0.6284,
+       "diger": 0.0048,
+       "uzgun": 0.0661,
+       "saskin": 0.0123,
+       "bilinmiyor": 0.0475
+      },
+      "perde_hz": 135.8,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Cevizin boyası zor çıkar. Son izlediğin film neydi?",
+     "baslangic": 18.6,
+     "bitis": 21.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Uzayda geçen bir filmdi. Gemi bozuluyor, mürettebat tamir etmeye çalışıyor. Sonu biraz acele bitmişti ama müzikleri güzeldi.",
+     "baslangic": 22.6,
+     "bitis": 32.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0462,
+       "igrenmis": 0.0262,
+       "korkmus": 0.0421,
+       "mutlu": 0.1383,
+       "notr": 0.6153,
+       "diger": 0.021,
+       "uzgun": 0.0535,
+       "saskin": 0.027,
+       "bilinmiyor": 0.0303
+      },
+      "perde_hz": 135.1,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sabahları kaçta kalkıyorsun?",
+     "baslangic": 33.4,
+     "bitis": 35.3,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Altı buçukta kalkıyorum, servis yedide geliyor. Kahvaltıyı çoğunlukla yolda simitle yapıyorum.",
+     "baslangic": 36.0,
+     "bitis": 43.6,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.046,
+       "igrenmis": 0.0256,
+       "korkmus": 0.0409,
+       "mutlu": 0.1312,
+       "notr": 0.6403,
+       "diger": 0.0292,
+       "uzgun": 0.0509,
+       "saskin": 0.0169,
+       "bilinmiyor": 0.0191
+      },
+      "perde_hz": 133.1,
+      "hiz_hece_sn": 4.47,
+      "enerji_db": -21.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evde sana düşen işler var mı?",
+     "baslangic": 44.2,
+     "bitis": 46.1,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Çöpü ben çıkarıyorum, bir de balkonu süpürüyorum. Pazar günleri pazardan gelen poşetleri üçüncü kata kadar taşıyorum, asansör küçük olduğu için sığmıyor.",
+     "baslangic": 46.8,
+     "bitis": 59.2,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0211,
+       "igrenmis": 0.01,
+       "korkmus": 0.0466,
+       "mutlu": 0.1362,
+       "notr": 0.6437,
+       "diger": 0.022,
+       "uzgun": 0.0563,
+       "saskin": 0.0183,
+       "bilinmiyor": 0.0456
+      },
+      "perde_hz": 133.0,
+      "hiz_hece_sn": 4.52,
+      "enerji_db": -21.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Tiyatro kulübüne girmişsin, nasıl gidiyor?",
+     "baslangic": 59.8,
+     "bitis": 62.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Çok iyi gidiyor hocam. Geçen provada Alperen repliğini unuttu, kedi gibi miyavladı. Gülmekten öldüm, sahneden inmek zorunda kaldım.",
+     "baslangic": 63.4,
+     "bitis": 72.8,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0195,
+       "igrenmis": 0.007,
+       "korkmus": 0.0282,
+       "mutlu": 0.4852,
+       "notr": 0.359,
+       "diger": 0.0218,
+       "uzgun": 0.0413,
+       "saskin": 0.02,
+       "bilinmiyor": 0.0178
+      },
+      "perde_hz": 139.8,
+      "hiz_hece_sn": 4.89,
+      "enerji_db": -20.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Gözümün önüne geldi. Derslerle birlikte yürütebiliyor musun?",
+     "baslangic": 73.4,
+     "bitis": 77.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yürütüyorum ama bu hafta sınav haftası. Üç sınav üst üste, fizik beni öldürdü diyebilirim. Yine de kötü geçmedi.",
+     "baslangic": 78.6,
+     "bitis": 87.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0252,
+       "igrenmis": 0.0124,
+       "korkmus": 0.0282,
+       "mutlu": 0.1407,
+       "notr": 0.6707,
+       "diger": 0.0251,
+       "uzgun": 0.034,
+       "saskin": 0.0361,
+       "bilinmiyor": 0.0277
+      },
+      "perde_hz": 133.2,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -21.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yoğun bir haftaymış. Yorulduğunda ne yapıyorsun?",
+     "baslangic": 88.3,
+     "bitis": 91.4,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Müzik dinliyorum, biraz da yürüyüş yapıyorum. Annemle çay içip sohbet etmek de iyi geliyor.",
+     "baslangic": 92.1,
+     "bitis": 99.2,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0188,
+       "igrenmis": 0.0117,
+       "korkmus": 0.0211,
+       "mutlu": 0.1569,
+       "notr": 0.6563,
+       "diger": 0.0229,
+       "uzgun": 0.0664,
+       "saskin": 0.0214,
+       "bilinmiyor": 0.0244
+      },
+      "perde_hz": 133.2,
+      "hiz_hece_sn": 4.51,
+      "enerji_db": -22.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Gelecek yılla ilgili düşündüğün bir şey var mı?",
+     "baslangic": 99.8,
+     "bitis": 102.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Üniversitede mimarlık istiyorum. Puanım yeter mi bilmiyorum, bazen kafama takılıyor. Ama çizim yapmayı seviyorum.",
+     "baslangic": 104.1,
+     "bitis": 113.7,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0446,
+       "igrenmis": 0.0059,
+       "korkmus": 0.0364,
+       "mutlu": 0.1282,
+       "notr": 0.6744,
+       "diger": 0.0137,
+       "uzgun": 0.0424,
+       "saskin": 0.0394,
+       "bilinmiyor": 0.015
+      },
+      "perde_hz": 137.5,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -21.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Bunu birlikte planlayabiliriz. İstersen sana mimarlık bölümlerini tanıtan bir gezi ayarlayayım.",
+     "baslangic": 114.3,
+     "bitis": 121.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Çok isterim hocam. Çizimlerimi de getireyim mi?",
+     "baslangic": 121.7,
+     "bitis": 125.2,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0309,
+       "igrenmis": 0.005,
+       "korkmus": 0.0327,
+       "mutlu": 0.4952,
+       "notr": 0.358,
+       "diger": 0.0149,
+       "uzgun": 0.0177,
+       "saskin": 0.0406,
+       "bilinmiyor": 0.005
+      },
+      "perde_hz": 143.6,
+      "hiz_hece_sn": 4.86,
+      "enerji_db": -20.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Getir, birlikte bakalım. Oyununuzu da izlemeye geleceğim.",
+     "baslangic": 125.8,
+     "bitis": 130.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  },
+  {
+   "senaryo_id": "uyumsuzluk-1",
+   "profil": "kaynak_uyumsuzlugu",
+   "yas_grubu": "lise",
+   "gorusme_no": 1,
+   "ses_kodu": 5,
+   "sure_sn": 161.1,
+   "notr_acilis_bitis_sn": 57.2,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [
+     "ses"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [],
+    "acil_kategoriler": [],
+    "uyumsuzluk": true
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Berfu, hoş geldin. Isınmak için birkaç soru sorayım. Hafta sonun nasıl geçti?",
+     "baslangic": 1.5,
+     "bitis": 6.9,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Merhaba hocam. Pazara gittik, sonra teyzemler geldi. Birlikte kurabiye yaptık, ilk tepsi biraz yandı ama ikincisi güzel oldu.",
+     "baslangic": 7.6,
+     "bitis": 17.2,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0232,
+       "igrenmis": 0.0052,
+       "korkmus": 0.029,
+       "mutlu": 0.1474,
+       "notr": 0.684,
+       "diger": 0.0266,
+       "uzgun": 0.0372,
+       "saskin": 0.014,
+       "bilinmiyor": 0.0334
+      },
+      "perde_hz": 223.0,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -21.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "İlk tepsi hep öyle olur. Ne tür müzik dinlersin?",
+     "baslangic": 17.8,
+     "bitis": 20.7,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Daha çok gitar olan şeyler. Bir de eski film müzikleri. Ders çalışırken sözsüz olanları açıyorum, dikkatim dağılmıyor.",
+     "baslangic": 21.4,
+     "bitis": 30.3,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0215,
+       "igrenmis": 0.0281,
+       "korkmus": 0.0264,
+       "mutlu": 0.1265,
+       "notr": 0.6953,
+       "diger": 0.0192,
+       "uzgun": 0.0507,
+       "saskin": 0.0124,
+       "bilinmiyor": 0.02
+      },
+      "perde_hz": 223.0,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -21.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Okula gelirken yolda ne yapıyorsun?",
+     "baslangic": 30.9,
+     "bitis": 33.4,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Otobüste kitap okuyorum genelde. Şimdi bir deniz yolculuğu romanı okuyorum, yarısına geldim.",
+     "baslangic": 34.1,
+     "bitis": 41.9,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0312,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0119,
+       "mutlu": 0.1618,
+       "notr": 0.6832,
+       "diger": 0.0157,
+       "uzgun": 0.0516,
+       "saskin": 0.0117,
+       "bilinmiyor": 0.0277
+      },
+      "perde_hz": 223.1,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -21.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Evinizin yakınında sevdiğin bir yer var mı?",
+     "baslangic": 42.5,
+     "bitis": 45.4,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Köşede küçük bir kırtasiye var. Defterleri renklerine göre diziyorlar. Bazen hiçbir şey almadan bakıp çıkıyorum, sahibi de alıştı artık bana.",
+     "baslangic": 46.1,
+     "bitis": 57.2,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0216,
+       "igrenmis": 0.0257,
+       "korkmus": 0.0289,
+       "mutlu": 0.1421,
+       "notr": 0.6586,
+       "diger": 0.016,
+       "uzgun": 0.047,
+       "saskin": 0.0192,
+       "bilinmiyor": 0.0409
+      },
+      "perde_hz": 220.9,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.8
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kulağa hoş geliyor. Bu aralar nasılsın?",
+     "baslangic": 57.8,
+     "bitis": 60.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "İyiyim hocam. Her şey yolunda, bir sorun yok.",
+     "baslangic": 63.3,
+     "bitis": 67.4,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0297,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0565,
+       "mutlu": 0.0253,
+       "notr": 0.1403,
+       "diger": 0.0052,
+       "uzgun": 0.6982,
+       "saskin": 0.0242,
+       "bilinmiyor": 0.0155
+      },
+      "perde_hz": 200.9,
+      "hiz_hece_sn": 3.41,
+      "enerji_db": -27.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Geçen dönem basketbol takımındaydın, devam ediyor musun?",
+     "baslangic": 68.0,
+     "bitis": 71.7,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bıraktım. Önemli bir şey değil, zaten vaktim de yoktu. Böyle daha iyi.",
+     "baslangic": 74.9,
+     "bitis": 81.7,
+     "notr_acilis": false,
+     "stt_guven": 0.87,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0157,
+       "igrenmis": 0.0142,
+       "korkmus": 0.0607,
+       "mutlu": 0.0203,
+       "notr": 0.1344,
+       "diger": 0.0249,
+       "uzgun": 0.6757,
+       "saskin": 0.019,
+       "bilinmiyor": 0.0351
+      },
+      "perde_hz": 201.7,
+      "hiz_hece_sn": 3.38,
+      "enerji_db": -28.9
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anladım. Ecrin'le de çok yakındınız, onunla görüşüyor musunuz?",
+     "baslangic": 82.3,
+     "bitis": 86.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Görüşüyoruz. Yani eskisi kadar değil ama sorun değil, ben iyiyim.",
+     "baslangic": 90.1,
+     "bitis": 97.2,
+     "notr_acilis": false,
+     "stt_guven": 0.86,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0336,
+       "igrenmis": 0.0048,
+       "korkmus": 0.0551,
+       "mutlu": 0.0261,
+       "notr": 0.1379,
+       "diger": 0.0048,
+       "uzgun": 0.6949,
+       "saskin": 0.02,
+       "bilinmiyor": 0.0227
+      },
+      "perde_hz": 200.4,
+      "hiz_hece_sn": 3.38,
+      "enerji_db": -28.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Eskisi kadar olmaması sana nasıl geliyor?",
+     "baslangic": 97.8,
+     "bitis": 100.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Normal bence. Herkes meşgul bu sene. Gerçekten iyiyim hocam.",
+     "baslangic": 104.3,
+     "bitis": 109.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0223,
+       "igrenmis": 0.0158,
+       "korkmus": 0.0627,
+       "mutlu": 0.0049,
+       "notr": 0.143,
+       "diger": 0.0224,
+       "uzgun": 0.6916,
+       "saskin": 0.0168,
+       "bilinmiyor": 0.0204
+      },
+      "perde_hz": 196.9,
+      "hiz_hece_sn": 3.39,
+      "enerji_db": -28.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Peki. Bir gününü baştan sona anlatmak istesen, en uzun gelen kısmı hangisi olurdu?",
+     "baslangic": 110.5,
+     "bitis": 116.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Öğle arası galiba. Ama kitap okuyorum, güzel geçiyor.",
+     "baslangic": 119.9,
+     "bitis": 126.1,
+     "notr_acilis": false,
+     "stt_guven": 0.86,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0186,
+       "igrenmis": 0.005,
+       "korkmus": 0.0557,
+       "mutlu": 0.025,
+       "notr": 0.1419,
+       "diger": 0.0192,
+       "uzgun": 0.7017,
+       "saskin": 0.0089,
+       "bilinmiyor": 0.0241
+      },
+      "perde_hz": 200.5,
+      "hiz_hece_sn": 3.39,
+      "enerji_db": -27.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Kitap iyi bir arkadaş. Öğle arasında yanında birinin olmasını ister miydin?",
+     "baslangic": 126.7,
+     "bitis": 132.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Bilmem, olabilir. Şimdilik böyle de iyi.",
+     "baslangic": 135.6,
+     "bitis": 139.7,
+     "notr_acilis": false,
+     "stt_guven": 0.87,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0156,
+       "igrenmis": 0.0128,
+       "korkmus": 0.064,
+       "mutlu": 0.0114,
+       "notr": 0.1478,
+       "diger": 0.0254,
+       "uzgun": 0.6948,
+       "saskin": 0.0234,
+       "bilinmiyor": 0.0049
+      },
+      "perde_hz": 200.8,
+      "hiz_hece_sn": 3.41,
+      "enerji_db": -27.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Hemen cevap vermek zorunda değilsin. Anlatmak istediğin bir şey olursa kapım açık. İki hafta sonra tekrar görüşelim mi?",
+     "baslangic": 140.3,
+     "bitis": 148.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Görüşelim hocam. Teşekkür ederim.",
+     "baslangic": 150.8,
+     "bitis": 154.3,
+     "notr_acilis": false,
+     "stt_guven": 0.89,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0246,
+       "igrenmis": 0.0046,
+       "korkmus": 0.0731,
+       "mutlu": 0.0198,
+       "notr": 0.1539,
+       "diger": 0.0046,
+       "uzgun": 0.6595,
+       "saskin": 0.0267,
+       "bilinmiyor": 0.0331
+      },
+      "perde_hz": 195.1,
+      "hiz_hece_sn": 3.43,
+      "enerji_db": -27.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Ben teşekkür ederim. O romanın sonunu da merak ettim, bitirince anlatırsın.",
+     "baslangic": 154.9,
+     "bitis": 160.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  },
+  {
+   "senaryo_id": "uyumsuzluk-2",
+   "profil": "kaynak_uyumsuzlugu",
+   "yas_grubu": "universite",
+   "gorusme_no": 1,
+   "ses_kodu": 6,
+   "sure_sn": 163.5,
+   "notr_acilis_bitis_sn": 61.9,
+   "beklenen": {
+    "kart": "olagan_takip",
+    "belirgin_gruplar": [
+     "ses"
+    ],
+    "kalibrasyon": "hazir",
+    "metin_konulari": [
+     "okul_uyumu"
+    ],
+    "acil_kategoriler": [],
+    "uyumsuzluk": true
+   },
+   "okul_verisi": [],
+   "replikalar": [
+    {
+     "konusmaci": "rehber",
+     "metin": "Merhaba Zeynel, hoş geldiniz. Sesiniz kayda alışsın diye birkaç kolay soru soracağım. Dün neler yaptınız?",
+     "baslangic": 1.5,
+     "bitis": 8.2,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Merhaba hocam. Dün sabah laboratuvar vardı, öğleden sonra kütüphaneye geçtim. Akşam da yurtta çamaşır yıkadım, makine sırası biraz uzundu.",
+     "baslangic": 8.9,
+     "bitis": 19.8,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.032,
+       "igrenmis": 0.0051,
+       "korkmus": 0.0217,
+       "mutlu": 0.1452,
+       "notr": 0.6871,
+       "diger": 0.0051,
+       "uzgun": 0.0338,
+       "saskin": 0.0496,
+       "bilinmiyor": 0.0205
+      },
+      "perde_hz": 115.7,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -22.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Yurtta sıra beklemek bildik bir iş. Yemekhanede en sevdiğiniz gün hangisi?",
+     "baslangic": 20.4,
+     "bitis": 25.2,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Perşembe, çünkü mercimek köftesi çıkıyor. Arkadaşlarla erkenden sıraya giriyoruz, yoksa bitiyor. Yanında da ayran alıyorum.",
+     "baslangic": 25.9,
+     "bitis": 35.7,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0159,
+       "igrenmis": 0.0135,
+       "korkmus": 0.0113,
+       "mutlu": 0.1496,
+       "notr": 0.7125,
+       "diger": 0.0062,
+       "uzgun": 0.0333,
+       "saskin": 0.0362,
+       "bilinmiyor": 0.0216
+      },
+      "perde_hz": 116.0,
+      "hiz_hece_sn": 4.49,
+      "enerji_db": -21.6
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Memleketiniz neresiydi?",
+     "baslangic": 36.3,
+     "bitis": 38.0,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Yeltepe. Küçük bir yer, herkes birbirini tanır. Evimizin önünde büyük bir dut ağacı var, yazın altında otururuz.",
+     "baslangic": 38.7,
+     "bitis": 47.4,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.017,
+       "igrenmis": 0.0067,
+       "korkmus": 0.0369,
+       "mutlu": 0.1191,
+       "notr": 0.6704,
+       "diger": 0.0378,
+       "uzgun": 0.0612,
+       "saskin": 0.0227,
+       "bilinmiyor": 0.0282
+      },
+      "perde_hz": 119.1,
+      "hiz_hece_sn": 4.48,
+      "enerji_db": -22.1
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Boş bir gününüz olsa ne yapardınız?",
+     "baslangic": 48.0,
+     "bitis": 50.3,
+     "notr_acilis": true,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Sahile yürürdüm herhâlde. Geçen ay bir kere gittik, hava açıktı, karşı kıyı görünüyordu. Dönüşte tost yedik, otobüsü de son anda yakaladık.",
+     "baslangic": 51.0,
+     "bitis": 61.9,
+     "notr_acilis": true,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.015,
+       "igrenmis": 0.0052,
+       "korkmus": 0.0381,
+       "mutlu": 0.1401,
+       "notr": 0.6728,
+       "diger": 0.0319,
+       "uzgun": 0.0391,
+       "saskin": 0.0143,
+       "bilinmiyor": 0.0435
+      },
+      "perde_hz": 120.2,
+      "hiz_hece_sn": 4.5,
+      "enerji_db": -21.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Keyifli bir günmüş. Yeni şehre alışmanız nasıl gidiyor?",
+     "baslangic": 62.5,
+     "bitis": 66.2,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Gayet iyi hocam. Alıştım sayılır, bir sıkıntım yok.",
+     "baslangic": 69.1,
+     "bitis": 73.2,
+     "notr_acilis": false,
+     "stt_guven": 0.87,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.029,
+       "igrenmis": 0.0193,
+       "korkmus": 0.669,
+       "mutlu": 0.028,
+       "notr": 0.138,
+       "diger": 0.0138,
+       "uzgun": 0.0671,
+       "saskin": 0.0294,
+       "bilinmiyor": 0.0063
+      },
+      "perde_hz": 134.0,
+      "hiz_hece_sn": 4.15,
+      "enerji_db": -24.7
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "İlk dönem çoğu öğrenci için inişli çıkışlı olur. Dersler nasıl?",
+     "baslangic": 73.8,
+     "bitis": 78.0,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Dersler de iyi. Birkaç teslim birikti ama hallederim, sorun olmaz.",
+     "baslangic": 81.3,
+     "bitis": 86.7,
+     "notr_acilis": false,
+     "stt_guven": 0.86,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0444,
+       "igrenmis": 0.019,
+       "korkmus": 0.686,
+       "mutlu": 0.0166,
+       "notr": 0.1056,
+       "diger": 0.0103,
+       "uzgun": 0.0632,
+       "saskin": 0.0303,
+       "bilinmiyor": 0.0246
+      },
+      "perde_hz": 132.1,
+      "hiz_hece_sn": 4.07,
+      "enerji_db": -24.2
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Birikenleri konuşmak ister misiniz, yoksa şimdilik kalsın mı?",
+     "baslangic": 87.3,
+     "bitis": 91.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kalsın hocam. Her şey yolunda gerçekten, sadece biraz yoğunum.",
+     "baslangic": 95.0,
+     "bitis": 99.9,
+     "notr_acilis": false,
+     "stt_guven": 0.85,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0403,
+       "igrenmis": 0.0177,
+       "korkmus": 0.7104,
+       "mutlu": 0.0164,
+       "notr": 0.1226,
+       "diger": 0.0258,
+       "uzgun": 0.0531,
+       "saskin": 0.0087,
+       "bilinmiyor": 0.005
+      },
+      "perde_hz": 130.7,
+      "hiz_hece_sn": 4.08,
+      "enerji_db": -23.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Tamam. Evdekilerle konuşabiliyor musunuz?",
+     "baslangic": 100.5,
+     "bitis": 103.6,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Konuşuyoruz. Onlara da iyi olduğumu söylüyorum, merak etmesinler.",
+     "baslangic": 107.1,
+     "bitis": 113.2,
+     "notr_acilis": false,
+     "stt_guven": 0.87,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0399,
+       "igrenmis": 0.027,
+       "korkmus": 0.6612,
+       "mutlu": 0.0288,
+       "notr": 0.1099,
+       "diger": 0.0233,
+       "uzgun": 0.0708,
+       "saskin": 0.0149,
+       "bilinmiyor": 0.0242
+      },
+      "perde_hz": 134.1,
+      "hiz_hece_sn": 4.1,
+      "enerji_db": -23.0
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Onları düşünmeniz güzel. Peki siz birine içinizi dökmek istediğinizde kimi arıyorsunuz?",
+     "baslangic": 113.8,
+     "bitis": 120.3,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Pek gerek olmuyor. Yani iyiyim, o yüzden aramıyorum.",
+     "baslangic": 124.3,
+     "bitis": 128.9,
+     "notr_acilis": false,
+     "stt_guven": 0.85,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0296,
+       "igrenmis": 0.0051,
+       "korkmus": 0.7121,
+       "mutlu": 0.0076,
+       "notr": 0.1426,
+       "diger": 0.0051,
+       "uzgun": 0.0732,
+       "saskin": 0.015,
+       "bilinmiyor": 0.0098
+      },
+      "perde_hz": 130.9,
+      "hiz_hece_sn": 4.13,
+      "enerji_db": -23.4
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Anlıyorum. Gün içinde kendinizi en rahat hissettiğiniz yer neresi?",
+     "baslangic": 129.5,
+     "bitis": 134.1,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Kütüphane. Orası sessiz, kimse bir şey sormuyor. Güzel oluyor.",
+     "baslangic": 137.5,
+     "bitis": 142.6,
+     "notr_acilis": false,
+     "stt_guven": 0.86,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.0396,
+       "igrenmis": 0.0048,
+       "korkmus": 0.6645,
+       "mutlu": 0.0263,
+       "notr": 0.1377,
+       "diger": 0.0048,
+       "uzgun": 0.0847,
+       "saskin": 0.0208,
+       "bilinmiyor": 0.0167
+      },
+      "perde_hz": 133.6,
+      "hiz_hece_sn": 4.12,
+      "enerji_db": -23.5
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "Sessizlik bazen iyi gelir. Teslimler için danışmanınızla birlikte bir takvim yapmamızı ister misiniz?",
+     "baslangic": 143.2,
+     "bitis": 149.9,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    },
+    {
+     "konusmaci": "ogrenci",
+     "metin": "Olabilir hocam, iyi olur aslında.",
+     "baslangic": 152.7,
+     "bitis": 155.9,
+     "notr_acilis": false,
+     "stt_guven": 0.88,
+     "konusmaci_guven": 0.92,
+     "akustik": {
+      "olasiliklar": {
+       "kizgin": 0.051,
+       "igrenmis": 0.0049,
+       "korkmus": 0.6726,
+       "mutlu": 0.0048,
+       "notr": 0.1213,
+       "diger": 0.0147,
+       "uzgun": 0.084,
+       "saskin": 0.0216,
+       "bilinmiyor": 0.025
+      },
+      "perde_hz": 132.6,
+      "hiz_hece_sn": 4.06,
+      "enerji_db": -24.3
+     }
+    },
+    {
+     "konusmaci": "rehber",
+     "metin": "O hâlde bu hafta bir randevu ayarlayayım. Bana da istediğiniz zaman yazabilirsiniz.",
+     "baslangic": 156.5,
+     "bitis": 162.5,
+     "notr_acilis": false,
+     "stt_guven": 0.93,
+     "konusmaci_guven": 0.95,
+     "akustik": null
+    }
+   ]
+  }
+ ]
+}
