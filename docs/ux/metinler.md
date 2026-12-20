@@ -49,7 +49,7 @@
 | `bugun.baslik` | Bugün |
 | `bugun.acil.baslik` | Acil uyarılar |
 | `bugun.acil.bos` | Şu anda bekleyen acil uyarı yok. Kural bazı ifadeleri kaçırabilir. |
-| `bugun.acil.denetim_eksik` | Acil durum denetimi tamamlanmayan {sayi} görüşme var. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. (Koşul: sayı 0'dan büyük; uyarı listesi boş olsa da olmasa da gösterilir. Sayıyı API döndürür: P7a) |
+| `bugun.acil.denetim_eksik` | Acil durum denetimi tamamlanmayan {sayi} görüşme var. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. (Koşul: sayı 0'dan büyük; uyarı listesi boş olsa da olmasa da gösterilir. Sayıyı API döndürür: P7a; tanımı tablonun altında) |
 | `bugun.sure.baslik` | Süresi dolan vakalar |
 | `bugun.sure.bos` | Süresi dolan vaka yok. |
 | `bugun.istek.baslik` | Görüşme istekleri |
@@ -59,6 +59,8 @@
 | `bugun.istek.goruldu` | Gördüm |
 | `bugun.istek.planlandi` | Görüşme planlandı |
 | `bugun.istek.kapat` | İsteği kapat |
+
+> `bugun.acil.denetim_eksik` için `{sayi}` tanımı (inceleme N4, P7a): Rehberin kendi öğrencilerinde `dokum_kural_maske` adımı veya öncesi `hata` durumunda olan görüşmeler. Rehber o görüşmeye yazılı not ekleyince veya yeniden işleme başarılı olunca düşer. Kuyrukta bekleyenler ve rıza nedeniyle duranlar sayılmaz; duranlarda `adim.riza_geri` gösterilir.
 
 ## 4. Öğrenci listesi, üstlenme, bırakma
 | Anahtar | Metin |
@@ -136,8 +138,9 @@ Adım kodlarını backend belirler; yalnızca `dokum_kural_maske` sabittir (ADR-
 | `adim.hepsi_bitti` | Görüşme hazır. Kayıt cihazındaki ve bu bilgisayardaki özgün ses dosyasını henüz silmediyseniz şimdi silin. |
 | `adim.hata` | Bu adım işlenemedi. |
 | `adim.hata.dokum_kural_maske` | Bu kaydın yazıya çevrilmesi ve acil durum denetimi tamamlanmadı. Uyarı çıkmaması, acil bir durum olmadığı anlamına gelmez. Görüşmede sizi endişelendiren bir şey varsa beklemeden harekete geçin ve yazılı not ekleyin. (Koşul: hata `dokum_kural_maske` adımında veya daha önceki bir adımdaysa; `adim.hata` ile birlikte) |
-| `adim.hata.yardim` | Yeniden denediğinizde yalnızca işlenemeyen adımlar kuyruğa girer. Sorun sürerse yazılı not ekleyebilirsiniz. |
-| `adim.riza_geri` | Rıza geri çekildiği için işleme durdu. Acil durum denetimi tamamlanmamış olabilir; kendi gözleminize göre hareket edin. |
+| `adim.hata.yardim` | Yeniden denediğinizde yalnızca işlenemeyen adımlar kuyruğa girer. Sorun sürerse yazılı not ekleyebilirsiniz. Kaydı yeniden işlemeyecekseniz kayıt cihazındaki ve bu bilgisayardaki özgün ses dosyasını silin. |
+| `adim.riza_geri` | Rıza geri çekildiği için işleme durdu. Acil durum denetimi tamamlanmamış olabilir; kendi gözleminize göre hareket edin. Kayıt cihazındaki ve bu bilgisayardaki özgün ses dosyasını şimdi silin. |
+| `riza.rehber.ses_geri` | Ses kaydı izni artık geçerli değil. Kayıt cihazınızda veya bu bilgisayarda bu öğrencinin ses dosyası kaldıysa silin. (Yer: öğrenci detayı, yalnızca atanmış rehber. Koşul: ses kaydı izni daha önce geçerliydi, artık değil; işleme bitmiş olsa da gösterilir. İzni kimin geri çektiği yazılmaz) |
 | `adim.yeniden_dene.cakisma` | Yeniden denenecek bir adım yok. |
 
 ## 6. Döküm
@@ -251,7 +254,9 @@ Konu adları: Aile · Akranlar ve dışlanma · Zorbalık · Okul uyumu · Okul 
 | `trend.bos` | Karşılaştırma için yeterli görüşme yok. |
 
 ## 8. Acil uyarı
-Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikte görünür. Yönlendirme maddeleri gerçek alanda psikolojik danışman tarafından gözden geçirilir. Adımlar tablodaki sırayla gösterilir; **aileyle iletişim uyarısı üç sürümde de ikinci adımdır ve uyarının türüne göre gizlenmez.**
+Renk tek başına kullanılmaz: ikon, "Acil uyarı" sözcüğü ve metin birlikte görünür. Yönlendirme maddeleri gerçek alanda psikolojik danışman tarafından gözden geçirilir. Adımlar tablodaki sırayla gösterilir; **aileyle iletişim uyarısı üç sürümde de ikinci adımdır ve uyarının türüne göre gizlenmez.** Hemen ardından, yine üç sürümde ve bütün türlerde, `acil.ulasilamiyor` (8.1) gösterilir: atanmış rehberde `acil.atanmis.adim2`, diğerlerinde `acil.yedek.aile` ve `acil.rehbersiz.aile` sonrasında.
+
+> Uzman incelemesi gerekir: `acil.ulasilamiyor` metnini gerçek alandan önce psikolojik danışman gözden geçirecek (inceleme N1).
 
 Bildirimin yasal yükümlülük olup olmadığı metinde söylenmez; analist kaynağı doğrulayınca eklenir (inceleme O8). ALO 183 tanımının kaynağı: [K51].
 
@@ -269,6 +274,7 @@ Bildirimin yasal yükümlülük olup olmadığı metinde söylenmez; analist kay
 | `acil.hat.112` | 112 Acil Çağrı Merkezi: hemen yardım gerekiyorsa |
 | `acil.hat.183` | ALO 183 Sosyal Destek Hattı: ihmal, istismar ve şiddet bildirimi, danışma |
 | `acil.ara` | {numara} numarasını ara |
+| `acil.ulasilamiyor` | Okul kapalıysa veya koruma sürecinden hemen kimseye ulaşamıyorsanız ertesi günü beklemeyin. Kendine zarar veya şiddet uyarısında 112'yi arayın. İstismar uyarısında ALO 183'ü, o anda can güvenliği söz konusuysa 112'yi arayın. Hangisini arayacağınızdan emin değilseniz 112'yi arayın. Sorunun evden kaynaklanabileceğini de söyleyin. (Yer: üç sürümde de aile uyarısından hemen sonra) |
 | `acil.goruldu` | Gördüm |
 | `acil.goruldu.yardim` | Uyarıyı gördüğünüzü kaydeder. Tek başına yeterli değildir: öğrenciyle kimin ilgilendiğinden emin olun. |
 | `acil.goruldu.basarili` | Uyarı görüldü olarak işaretlendi. |
@@ -459,7 +465,7 @@ Silinen ve kalan veriler `docs/04` 3.4 tablosuyla aynıdır. O tablo değişirse
 | `riza.durum.yok` | İzin vermedin | İzin vermediniz |
 | `riza.durum.geri` | İznini geri çektin: {tarih} | İzninizi geri çektiniz: {tarih} |
 | `riza.bekleyen` | Kararın kaydedildi. Bu araç yalnızca velin de izin verirse kullanılır. | Kararınız kaydedildi. Bu araç yalnızca çocuğunuz da izin verirse kullanılır. |
-| `riza.akustik.kosul` | Bu izin, ses kaydı izni varsa verilebilir. | Bu izin, ses kaydı izni varsa verilebilir. |
+| `riza.akustik.kosul` | Bu izni vermek için önce kendi ses kaydı iznini vermen gerekir. | Bu izni vermek için önce kendi ses kaydı izninizi vermeniz gerekir. |
 | `riza.ver` / `riza.verme` | İzin veriyorum / İzin vermiyorum | İzin veriyorum / İzin vermiyorum |
 | `riza.geri.dugme` | İznimi geri çek | İznimi geri çek |
 | `riza.geri.hizmet` | İznini geri çekmen rehberinle görüşmeni ve alacağın desteği azaltmaz. | İzninizi geri çekmeniz çocuğunuzun alacağı desteği azaltmaz. |
@@ -468,7 +474,8 @@ Silinen ve kalan veriler `docs/04` 3.4 tablosuyla aynıdır. O tablo değişirse
 | `riza.geri.onay` | Geri çek ve sil | Geri çek ve sil |
 | `riza.geri.basarili` | İznin geri çekildi. Silme işlemi başladı. | İzniniz geri çekildi. Silme işlemi başladı. |
 
-**Sızıntıyı önleyen iki kural**
+**Sızıntıyı önleyen üç kural**
+- `riza.akustik.kosul` yalnızca kişinin **kendi** ses kaydı kararına bakar. Karşı taraf izin vermediği için kart kapatılmaz ve bu metin gösterilmez (P4a).
 - `riza.geri.korunan` her öğrenci ve veliye **her zaman aynı biçimde** gösterilir; uyarı veya vaka bulunup bulunmadığına göre değişmez. API bu ekrana uyarı veya vaka bilgisi göndermez.
 - `riza.bekleyen` 18 yaş altında, karşı taraf izin vermiş olsa da olmasa da, karar kaydedildikten sonra hep aynı görünür. Her taraf yalnızca **kendi** kararını görür; API karşı tarafın kararını döndürmez.
 

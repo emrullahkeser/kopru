@@ -68,3 +68,5 @@
 8. Aileyle iletişim uyarısı atanmış, yedek ve rehbersiz sürümlerin üçünde de ve bütün uyarı türlerinde görünür.
 9. Yedek ve diğer rehberlerin uyarısında kaynak yazmaz; sayfalar üstü duyuruda öğrencinin adı yoktur.
 10. Yazıya çevirme hata verince hem görüşmede hem Bugün sayfasında acil denetimin tamamlanmadığı yazar.
+11. `acil.ulasilamiyor` üç acil sürümün hepsinde ve bütün uyarı türlerinde, aile uyarısından hemen sonra görünür.
+12. Ses tonu analizi kartı, karşı tarafın ses kaydı kararı ne olursa olsun aynı görünür.

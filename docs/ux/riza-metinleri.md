@@ -6,7 +6,7 @@
 ## Ekran kuralları
 - Önce **ortak bölüm**, ardından üç ayrı izin kartı gösterilir. Bir rıza metni = ortak bölüm + ilgili kart.
 - Her kartta iki eşit görünümlü düğme vardır: "İzin veriyorum" ve "İzin vermiyorum". Önceden seçili kutu ve "hepsine izin ver" düğmesi yoktur.
-- Ses tonu analizi izni, ses kaydı izni yoksa verilemez.
+- Ses tonu analizi iznini vermek için kişinin önce **kendi** ses kaydı iznini vermesi gerekir (`riza.akustik.kosul`). Karşı tarafın kararı bu kartı kapatmaz; yoksa o karar anlaşılır.
 - Sürüm seçimi: `yas_grubu=ortaokul` → A; `lise` ve `universite` → B; veli → C.
 - `{SES_SAKLAMA_GUN}` ve `{SLA_ACIL_DAKIKA}` sunucudan gelir. `SES_SAKLAMA_GUN=0` ise ses süresini anlatan cümlenin yerine "Yüklenen ses, analiz bittikten sonra silinir." yazılır.
 - `[18 yaş altı]` ile başlayan cümle yalnızca `resit_degil=true` ise gösterilir.
