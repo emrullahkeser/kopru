@@ -4,9 +4,10 @@
 > Biçim: Faz / Biten / Süren / Sıradaki / Engeller / Notlar.
 
 ## Faz
-**PLANLAMA.** Kod yazılmadı. Kodlamaya geçiş, kullanıcı "kodlamaya başla" (veya kısaca "başla") dediğinde `docs/10` B bölümündeki denetimle ve kullanıcının onayıyla başlar.
+**UYGULAMA** (20.12.2026'dan beri; kullanıcı geçiş denetimi raporunu onayladı).
 
 ## Son güncelleme
+20.12.2026 (9. tur): Geçiş denetimi çalıştı; 8 plan açığı ve küçük çelişkiler kapatıldı (ADR-045). Kullanıcı onayıyla faz UYGULAMA oldu. Node.js 26.15.1 ve betik izni hazır. Paketler tek personaya bölündü.
 20.12.2026 (8. tur, ek): Yeni oturum için kısa komut tanımlandı: "başla" / "devam" faza göre yorumlanır (`CLAUDE.md` 0.3, `docs/11` 3).
 20.12.2026 (8. tur): **Kapsam değişti (ADR-032).** KÖPRÜ artık rehber görüşmelerini rızayla ve yerelde analiz eden, üç eksenli kart üreten karar destek altyapısı (roller: rehber, öğrenci, veli). Kullanıcı iki adımlı mimari tarifini verdi; birleşik mimari onaylandı: Python/FastAPI + Next.js monorepo, SQLite, Docker/Redis yok (ADR-036); ses tonundan duygu sinyali koşullarla (ADR-033); kaynak uyumsuzluğu, yalan etiketi yok (ADR-035); kalibrasyonla kişisel referans (ADR-042); acil durum kuralı (ADR-038); şifreli kasa ve ses saklama (ADR-039); öğrenci üstlenme ve görünürlük (ADR-040); ölçekler yaşa göre (ADR-041); tahmin değil destek (ADR-043); doğrulama laboratuvarı (ADR-044). Eski kapsam `docs/arsiv/`'e taşındı. Yeni M1-M20. K84-K100 eklendi.
 19.12.2026 (7. tur): SPSS lisansı gerekmiyor: Python ana analiz + R'de ücretsiz `Rrepest`/`intsvy`/`survey` çapraz kontrolü + OECD'nin yayımladığı Türkiye değerinin yeniden üretilmesi (ADR-029). Yanıt kalitesi katmanı (M25, ADR-030) ve zorbalığın çok kaynaklı doğrulanması (M26, ADR-031) eklendi. Kullanıcı veri giriş alanı açıldı: `docs/kullanici-verileri/` (ilk dosya: OECD PISA 2022 Türkiye oranları). K77-K83 eklendi (82 kaynak); jüri soruları 39; kesme listesi 19 adım.
@@ -19,34 +20,39 @@
 ## Biten
 - [x] İlk araştırma (`docs/01`), eski kapsamın planlaması (`docs/arsiv/`)
 - [x] Yeni kapsamın planı: `docs/00`, `03`-`08`, `10`, `11`, `REQUIREMENTS.md`, `CLAUDE.md`, ADR-032 - ADR-044, personalar, `.env.example`, `requirements*.txt`
+- [x] Geçiş denetimi (`docs/10` B) ve ADR-045 düzeltmeleri
 
 ## Süren
-- (yok; planlama kullanıcıdan gelecek geri bildirime açık)
+- **P0a [backend] Sanal ortam ve PyTorch.** Dosyalar: `.venv/` (git dışı), `scripts/kurulum.ps1`, `requirements.txt`, `requirements-ai.txt`. İlk komut: `python -m venv .venv` (Python 3.13). Bitti sayılması için: `torch.cuda.is_available()` doğru ve GPU'da gerçek bir işlem çalışıyor.
 
-## Sıradaki (kodlama fazı başladığında, sırayla)
-0. **[orkestratör]** `docs/10` B denetimi → rapor → kullanıcı onayı → faz UYGULAMA.
-1. **P0 [backend + ai-ml] Ortam ve GPU duman testi:** `scripts/kurulum.ps1` taslağı; PyTorch CUDA 12.8; faster-whisper GPU; Silero VAD; emotion2vec+ (FunASR) yükleme; pyannote erişimi; Bilge-embedding revizyon sabitleme ve model kartının okunması; Türkçe NER ve konuşmacı gömme adayı seçimi; Ollama modeli. Her model için VRAM ve dakika başına süre ölçümü → bu dosyaya; çalışan kombinasyonla `requirements-ai.txt` sabitlenir. Sorun çıkarsa B planı (`docs/06` T1-T2) ve gerekiyorsa ADR.
-2. **P1 [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, Argon2id + JWT, RBAC, seed, öğrenci listesi ve üstlenme (M1-M3).
-3. **P2 [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `middleware.ts`, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi. **[urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri (M1-M3, M4 metinleri).
-4. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
-5. **P4 [backend]** Rıza, görüşme yükleme, şifreli disk, iş tablosu, işçi süreci, saklama görevi (M4, M6).
-6. **P5 [backend + ai-ml]** İşlem hattı: VAD, konuşmacı ayırma, STT, acil kural motoru, maskeleme ve kasa (M7-M10).
-7. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
-8. **P7 [backend + frontend]** Kart ekranı, acil kuyruğu, vaka ve SLA, trend (M12-M14).
-9. **P8 [backend + frontend]** Veli onay akışı ve LLM zinciri, öğrenci portalı, özet taslağı, ölçek modülü (M15-M18).
-10. **P9 [ai-ml + frontend]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor; kalite raporu ve sistem durumu ekranları (M19, M20).
-11. **P10 [qa-test + guvenlik-etik + demo-pitch]** Uçtan uca Playwright; acil vakada LLM'e istek gitmediği testi; öğrenci/veli şema testleri; internet kesme ve demo modu testi; güvenlik incelemesi; prova ve yedek video.
+## Sıradaki (sırayla; her satır tek persona, tek paket)
+1. **P0b [ai-ml] Modeller ve GPU duman testi:** Silero VAD, faster-whisper (GPU), emotion2vec+ (FunASR), Türkçe NER ve konuşmacı gömme adayı. Her biri için VRAM ve dakika başına süre → bu dosyaya. Erişim onayı isteyenler (pyannote, Bilge) ve Ollama, kullanıcı hazırlayınca. Kütüphane telemetrisi denetimi. Sorun çıkarsa `docs/06` T1-T2.
+2. **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1).
+3. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
+4. **P2a [urun-ux]** `lib/menu.ts`, rıza metinleri, kalibrasyon soruları, uyumsuzluk ve güven metinleri, ölçeklerin öğrenci ekran adları (M4, M5, M12, M15 metinleri).
+5. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
+6. **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar; sentetik senaryo metinleri (5 profil); acil durum sözlüğü v1 ve mecaz sözlüğü (M7-M9 hazırlık).
+7. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
+8. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
+9. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
+10. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
+11. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
+12. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
+13. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
+
+Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışır (`CLAUDE.md` 2).
 
 ## Engeller ve açık sorular
 Ayrıntılı liste: `docs/10` A bölümü. Özet:
-- **Node.js bu makinede yok** (engelleyici, A1.2).
+- **Ollama kurulu değil** (A1.5); kurulana kadar yerel LLM yerine şablon.
 - **GPU uyumu doğrulanmadı** (RTX 5070 Ti, CUDA 12.8; P0).
 - **Hugging Face erişim onayları:** pyannote ve Bilge-embedding-1B (A2.1).
 - **Veri seti ve model lisansları** (A2.3, A2.4; `docs/kullanici-verileri/veri-lisanslari.md`).
 - **ÇEDDÖ** açık adı (A2.6; `docs/kullanici-verileri/olcekler.md`); ortaokul ölçeği (analist).
 - **Sentetik görüşme kayıtları ve acil durum test seti** ekip tarafından hazırlanacak (A3).
 - **Claude Console erişimi** (A2.2); yoksa veli taslağı yerel/şablon.
-- **Claude Code izinleri ve PowerShell betik izni** kullanıcı tarafından ayarlanacak (A1.7, A1.8).
+- **Claude Code izinleri** kullanıcı tarafından ayarlanacak (A1.8).
+- **Açık tasarım sorusu (P3'ten önce):** Acil kural rehber olarak etiketlenen bölümlerde de çalışsın mı? Rehberin "kendine zarar vermeyi düşündün mü?" sorusu yanlış alarm üretir; yanlış etiketlenmiş öğrenci bölümünü atlamak ise kaçırmaya yol açar.
 - **GitHub uzak deposu:** bağlanmayacak; push yok (kullanıcı kararı, 19.12.2026).
 
 ## Notlar
