@@ -24,6 +24,21 @@ powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1 -Gercek
 | Veli | `veli1` (Defne), `veli2` (Mert) | `kopru-veli-demo` |
 | Öğrenci | `ogrenci1` (Defne), `ogrenci2` (Mert) | `kopru-ogrenci-demo` |
 
+## Kullanılan modeller
+
+Hepsi bu bilgisayarda çalışır; görüşme sesi ve metni dışarı gönderilmez. **Model dosyaları bu depoda yoktur**, `data\modeller` klasörüne ayrıca indirilir. Demo kipinde model çalışmaz, hazır sentetik sonuçlar kullanılır.
+
+| Görev | Model | `data\modeller` altındaki klasör |
+|---|---|---|
+| Konuşulan bölümleri bulma | Silero VAD (`silero-vad` 6.3) | yok, Python paketiyle gelir |
+| Konuşmacı ayırma (diarization) | WeSpeaker ResNet34 (`pyannote/wespeaker-voxceleb-resnet34-LM`) | `konusmaci_wespeaker` |
+| Konuşma tanıma | Whisper `large-v3` (`faster-whisper`) | `stt_large_v3` |
+| Sesten duygu analizi | emotion2vec+ large (`emotion2vec/emotion2vec_plus_large`) | `duygu_large` |
+| Türkçe metinde konu analizi | Bilge-embedding-1B (`BILGEM-AI/Bilge-embedding-1B`) | `bilge_embedding_1b` |
+| Ad ve yer gizleme | Türkçe BERT NER (`saribasmetehan/bert-base-turkish-uncased-ner`) | `ner_saribas_uncased` |
+
+Metindeki endişe ifadeleri ve acil durumlar model ile değil, ifade kurallarıyla bulunur. Modeller şimdilik yalnızca sentetik seslerle denendi; gerçek çocuk konuşmasındaki doğruluk bilinmiyor.
+
 ## Ses dosyaları (`data\demo-sesler`)
 
 - `demo_*.wav`: demo kipi içindir. Sesin kendisi boştur, içindeki imza hazır senaryoyu seçer.
