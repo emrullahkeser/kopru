@@ -5,14 +5,18 @@
   Her şey depodaki .venv içine kurulur; sistem geneline kurulum yapılmaz.
 .PARAMETER YapayZeka
   GPU'lu yapay zekâ bileşenlerini de kurar (PyTorch CUDA 12.8 + requirements-ai.txt) ve CUDA'yı sınar.
+.PARAMETER Demo
+  Uydurma demo verisini ve demo hesaplarını yükler (app.seed --demo). Verilmezse ve .env içinde
+  DEMO_MODE=true değilse seed atlanır.
 .PARAMETER EnvAtla
   .env dosyası oluşturma adımını atlar.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1 -YapayZeka
+  powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1 -YapayZeka -Demo
 #>
 [CmdletBinding()]
 param(
     [switch]$YapayZeka,
+    [switch]$Demo,
     [switch]$EnvAtla
 )
 
@@ -156,9 +160,11 @@ print('CUDA duman testi gecti:', torch.__version__, torch.cuda.get_device_name(0
         $eksik = @('JWT_SECRET', 'ALAN_SIFRELEME_ANAHTARI', 'KASA_ANA_ANAHTAR' | Where-Object { -not (Env-Degeri-Dolu $envDosyasi $_) })
         if ($eksik.Count -gt 0) {
             Write-Host ".env içinde boş anahtar var ($($eksik -join ', ')); seed çalıştırılmadı. Doldurup betiği yeniden çalıştırın." -ForegroundColor Yellow
+        } elseif (-not $Demo -and -not (Select-String -LiteralPath $envDosyasi -Pattern '^\s*DEMO_MODE\s*=\s*true' -Quiet)) {
+            Write-Host 'Demo verisi yüklenmedi (parolaları herkesçe bilinen hesaplar açar). İstiyorsanız betiği -Demo ile çalıştırın.' -ForegroundColor Yellow
         } else {
             Push-Location -LiteralPath $api
-            try { Calistir 'Seed' $VenvPython @('-m', 'app.seed') } finally { Pop-Location }
+            try { Calistir 'Seed' $VenvPython @('-m', 'app.seed', '--demo') } finally { Pop-Location }
         }
     }
 

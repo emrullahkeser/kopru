@@ -23,25 +23,26 @@
 - [x] Geçiş denetimi (`docs/10` B) ve ADR-045 düzeltmeleri
 - [x] **P0a Sanal ortam ve PyTorch** (20.12.2026): Python 3.13.14, torch/torchaudio 2.11.0+cu128, torchcodec 1.0.0, ctranslate2 4.9.4, `av` 18.1.1 (19.x faster-whisper 1.2.1 ile uyumsuz). GPU hesabı CPU ile eşleşiyor, `pip check` temiz. `scripts/kurulum.ps1` (`-YapayZeka`, `-EnvAtla`) çalışıyor; `-YapayZeka` ile tek seferde sıfırdan kurulum ve gerçek web/seed dalları henüz sınanmadı. `guvenlik-etik` incelemesi P0b ile birlikte yapılacak.
 - [x] **P2a Menü ve metinler** (20.12.2026): `apps/web/lib/menu.ts`, `docs/ux/` (5 dosya). `guvenlik-etik` incelemesi başladı.
+- [x] **P1a API iskeleti** (20.12.2026): config, SQLite (WAL), 26 tablo, AES-GCM alan şifreleme, hash zincirli denetim, işçi iskeleti, seed. Başlatma: `apps/api` içinde `python -m app.main`. Elle sınandı; kalıcı testler yazılıyor.
 
 ## Süren
 Kullanıcı kararı (20.12.2026): model indirmeleri sürerken geliştirme paralel ilerler. Aynı anda yürüyen paketler ayrı sahiplik alanlarında kalır; her biri bitince ayrı test, inceleme ve commit görür.
 - **P0b [ai-ml] Modeller ve GPU duman testi.** Dosyalar: `eval_lab/p0/`, `data/modeller/` (git dışı). İlk tur 6 modele (~6,4 GB) daraltıldı; yedekler yalnızca gerekirse iner. İndirme kesilirse: `.venv\Scripts\python.exe eval_lab/p0/olcum.py indir` kaldığı yerden sürer.
-- **P1a [backend]** `apps/api` iskeleti: config, db (SQLite WAL), modeller, seed (M1). Dosyalar: `apps/api/` (ai-ml alanları ve `tests/` hariç).
+- **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3). Dosyalar: `apps/api/app/` (`routers/`, `services/auth`, `services/ogrenci_atama`, `schemas/`).
+- **P1a testleri [qa-test]** `apps/api/tests/`; ardından P1a ve P1b birlikte `guvenlik-etik` incelemesine girer.
 - **P2b-1 [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol yerleşimleri, menü, `/api` yeniden yazma. API'ye bağlı ekranlar (giriş, öğrenci listesi) ve tip üretimi P1b'den sonra (P2b-2). Dosyalar: `apps/web/`.
 - **Ollama** 0.40.24 kurulu, yalnızca 127.0.0.1'i dinliyor; `gemma4:12b-it-qat` iniyor (yarıda kalırsa: `ollama pull gemma4:12b-it-qat`).
 - **P3 [ai-ml]** Adaptör arayüzleri ve mock'lar, sentetik senaryolar, acil ve mecaz sözlüğü. Dosyalar: `apps/api/app/ai/`, `apps/api/app/services/acil/sozluk/`, `eval_lab/senaryolar/`.
 
 ## Sıradaki (sırayla; her satır tek persona, tek paket)
-1. **P1b [backend]** Argon2id + JWT, RBAC, öğrenci listesi ve üstlenme (M2, M3).
-2. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
-3. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
-4. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
-5. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
-6. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
-7. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
-8. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
-9. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
+1. **P2b [frontend]** `apps/web` iskeleti: Next.js, shadcn, rol route grupları, `/api` yeniden yazma, giriş ve öğrenci listesi; `packages/shared` tip üretimi (M1-M3).
+2. **P4a [backend]** Rıza, türe göre silme, DEK yönetimi (M4, M10). **P4b [backend]** Görüşme yükleme, şifreli disk, iş tablosu, işçi, saklama görevi, yazılı not, yeniden deneme (M6).
+3. **P5a [ai-ml]** Gerçek VAD, konuşmacı ayırma, STT, NER adaptörleri (M7, M8). **P5b [backend]** Acil kural motoru, maskeleme, kasa, `dokum_kural_maske` işi (M9, M10).
+4. **P6 [ai-ml]** Sinyaller, referans çizgisi, `rubric_v1`, kaynak uyumsuzluğu, kart (M5, M11, M12).
+5. **P7a [backend]** Acil kuyruğu, vaka ve SLA, trend uçları, görüşme istekleri (M9, M13, M14, M17). **P7b [frontend]** Kart, acil, vaka ve trend ekranları (M12-M14).
+6. **P8a [backend]** Veli onay akışı, LLM zinciri, özet taslağı, ölçek modülü (M15, M16, M18). **P8b [frontend]** Veli ve öğrenci portalı, onay kutusu, ölçek ekranları (M15-M18).
+7. **P9a [ai-ml]** `eval_lab`: veri hazırlama, beş ölçüm, akustik katkı, rapor (M19). **P9b [frontend]** Kalite raporu ve sistem durumu ekranları (M19, M20).
+8. **P10a [qa-test]** Uçtan uca Playwright, internet kesme ve demo modu testi. **P10b [guvenlik-etik]** Genel inceleme. **P10c [demo-pitch]** Prova ve yedek video.
 
 Her uygulama paketinden sonra `qa-test` ve `guvenlik-etik` döngüsü çalışır (`CLAUDE.md` 2).
 
@@ -58,6 +59,7 @@ Ayrıntılı liste: `docs/10` A bölümü. Özet:
 - **GitHub uzak deposu:** bağlanmayacak; push yok (kullanıcı kararı, 19.12.2026).
 - **P2a'nın bulduğu kullanıcı kararları (öneri parantezde):** (a) Döküm, kart, akustik değer ve form yanıtlarının üst saklama süresi (öneri: ders yılı sonu, ayarlanabilir). (b) Rehbersiz öğrencinin acil uyarısı üstlenilene kadar herkeste açık kalsın mı (öneri: evet). (c) Açık acil vaka varken öğrenciyi bırakma (öneri: engelle). (d) 18 yaşını doldurmuş öğrencinin velisine mesaj (öneri: yalnızca öğrencinin izniyle).
 - **P2a'nın bulduğu teknik açıklar (ilgili paketin özetine eklenir):** ADR-039 süre dolunca akustik veriyi de silerken `docs/04` yalnızca sesi siliyor (P4a); `duraksama_oncesi_sn` akustik rıza yoksa boş kalmalı (P4b); rıza uçları saklama günü ve acil süresini, öğrenci detayı rıza durumunu döndürmeli (P4a); vaka gerekçesi gibi serbest alanlar maskelenmeli (P5b, P7a); kalibrasyon ayrı kayıt mı görüşmenin bölümü mü ve `notr_acilis` ucu (P4b); eksik uçlar: öğrencinin isteğinin durumu, velinin çocuk listesi, atanmış rehberin adı, tekrar doldurma daveti (P7a, P8a); `gorusme_tercihi`, `yanit_kodu` değerleri ve "aile" konusunun `destek_turu` karşılığı (P8a); 60 dakikalık oturumda uzun form kaybı (P1b, P8b).
+- **P1a'nın bulduğu açık noktalar:** denetim zinciri anahtarsız SHA-256, dosyaya yazabilen biri baştan hesaplayabilir (HMAC önerisi, güvenlik incelemesinde karara bağlanacak); `alt_puanlar_json`, kart eksenleri ve gerekçeler şifresiz (P5b, P6, P8a'dan önce karar); geri bildirim notu acil kuralın girişleri arasında değil (P7a); "ses henüz yüklenmedi" görüşme durumu yok (P4b); RDÖ alt boyut eşlemesi yer tutucu; `create_all` var olan tabloyu güncellemez, şema değişince geliştirme veritabanı silinip seed yeniden çalıştırılır; `scripts/baslat.ps1` P2b'den sonra yazılacak.
 
 ## Notlar
 - **Yapay zekâ kodu için teknik kurallar (P0a ölçümü):** (1) ctranslate2/faster-whisper GPU'da kullanılmadan önce aynı süreçte `import torch` yapılır, yoksa `cublas64_12.dll` bulunamaz. (2) Sesler `av` veya `soundfile` ile bellekte çözülür; torchcodec dosya açamıyor (paylaşımlı FFmpeg DLL'i yok), bu yüzden pyannote ve torchaudio'ya dosya yolu verilmez. (3) Seed `apps/api` klasöründen `python -m app.seed` ile çalışır; `.env` ve `DATABASE_URL` depo köküne göre çözülmelidir.

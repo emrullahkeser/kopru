@@ -92,7 +92,7 @@ Rehber yanlış atanmış bölümü arayüzden düzeltebilir; düzeltme acil dur
 - Bu modülde LLM, gömme modeli veya ağ çağrısı yoktur.
 
 ### 3.4 Maskeleme ve şifreli kasa (ADR-039)
-- **Tespit:** Düzenli ifadeler (telefon, e-posta, 11 haneli sayılar, adres kalıpları) + Türkçe NER modeli (aday ilk pakette seçilir) + okulun öğrenci/personel ad listesi (seed'den).
+- **Tespit:** Düzenli ifadeler (telefon, e-posta, 11 haneli sayılar, adres kalıpları; kimlik numarası olabilecek sayı yalnızca etiketlenir, kasaya yazılmaz: `CLAUDE.md` 4.18) + Türkçe NER modeli (aday ilk pakette seçilir) + okulun öğrenci/personel ad listesi (seed'den).
 - **Rol korumalı etiketler:** `[OGRENCI]`, `[REHBER]`, `[AKRAN_1]`, `[AILE_1]`, `[MEKAN_1]`, `[OKUL]`, `[TARIH_1]`. Aynı görüşmede aynı değer aynı etiketi alır.
 - **Kasa:** `kasa_token(token, tur, deger_sifreli)`; değer öğrenci başına veri anahtarı (DEK, AES-256-GCM) ile şifreli; DEK ana anahtarla (KEK = `KASA_ANA_ANAHTAR`) sarılı olarak `kasa_anahtar` tablosunda. Her öğrencinin amaca göre ayrı üç DEK'i vardır (ADR-045): `kasa` (token değerleri), `ses` (ses dosyaları), `akustik` (akustik vektörler ve referans çizgisi). KEK yoksa uygulama başlamaz.
 - **Acil açma:** `POST /rehber/kasa/ac` yalnızca atanmış rehber; en az 20 karakter gerekçe zorunlu; tek token döner; `kasa_denetim` kaydı hash zinciriyle (`onceki_ozet` → SHA-256) yazılır, güncelleme ve silme uç noktası yoktur. `GET /sistem/denetim/dogrula` zinciri doğrular.
@@ -163,7 +163,7 @@ kullanici(id, kullanici_adi UNIQUE, parola_ozeti, rol[rehber|ogrenci|veli], goru
 ogrenci(id, kullanici_id, takma_ad, yas_grubu[ortaokul|lise|universite], resit_degil, sinif,
         rehber_id NULL, atama_zamani, yedek_rehber_id NULL)
 veli_ogrenci(veli_id, ogrenci_id)
-riza(id, ogrenci_id, tur[ses_kaydi|akustik_analiz|olcek], veren[ogrenci|veli], durum[verildi|geri_cekildi], zaman, geri_cekme_zamani)
+riza(id, ogrenci_id, tur[ses_kaydi|akustik_analiz|olcek], veren[ogrenci|veli], veren_id, durum[verildi|geri_cekildi], zaman, geri_cekme_zamani)
 gorusme(id, ogrenci_id, rehber_id, tarih, tur[kalibrasyon|normal], durum[yuklendi|isleniyor|hazir|hata],
         ses_yolu NULL, ses_silinme_zamani, sure_sn, rehber_notu_maskeli NULL, ozet_taslak, ozet_onayli NULL, ozet_uretici, llm_kapali)
 is(id, gorusme_id, adim, durum[bekliyor|calisiyor|bitti|hata], deneme, hata, sure_ms,
@@ -173,24 +173,24 @@ segment(id, gorusme_id, sira, konusmaci[rehber|ogrenci|bilinmiyor], baslangic, b
 akustik_sinyal(id, segment_id, degerler_sifreli, model_surumu)     -- duygu olasılıkları, güven, perde, hız, enerji; akustik DEK
 rehber_ses_ornegi(rehber_id PK, gomme_sifreli, olusturma)          -- örnek sesin kendisi saklanmaz
 referans_cizgisi(id, ogrenci_id, istatistikler_sifreli, toplam_saniye, durum[yetersiz|hazir], guncelleme)
-kart(id, gorusme_id, rubric_surumu, eksen1_json, eksen2_json, eksen3_json, olusturma)
-geri_bildirim(id, kart_id, rehber_id, tur[gerekli|gereksiz|istisna], not, zaman)
-acil_uyari(id, gorusme_id NULL, ogrenci_id, kaynak[segment|olcek|ogrenci_notu|rehber_notu], kaynak_id, sira NULL,
+kart(id, gorusme_id, rubric_surumu, eksen1_json, eksen2_json, eksen3_json, olusturma, UNIQUE(gorusme_id, rubric_surumu))
+geri_bildirim(id, kart_id, rehber_id, tur[gerekli|gereksiz|istisna], not_sifreli NULL, zaman)
+acil_uyari(id, gorusme_id NULL, ogrenci_id, vaka_id, kaynak[segment|olcek|ogrenci_notu|rehber_notu], kaynak_id NULL, sira NULL,
            kural_kodu, kural_surumu,
            zaman, gorulme_zamani NULL, yukseltildi)
 vaka(id, ogrenci_id, durum, oncelik[acil|oncelikli|olagan], sla_bitis, sorumlu_rehber_id, llm_kapali, olusturma)
 vaka_gecmisi(id, vaka_id, onceki, sonraki, gerekce, kisi_id, zaman)
 kasa_anahtar(id, ogrenci_id, amac[kasa|ses|akustik], dek_sarili NULL, durum[aktif|silindi])   -- öğrenci ve amaç başına tek etkin
 kasa_token(id, ogrenci_id, token, tur, deger_sifreli, gorusme_id)
-kasa_denetim(id, kisi_id, token_id, gerekce, zaman, onceki_ozet, ozet)       -- yalnızca ekleme
-olcek(id, kod, ad, ogrenci_ekran_adi, yas_araligi, madde_sayisi, alt_boyutlar_json, ters_maddeler_json, kesmeler_json NULL, kaynak, izin_durumu)
+kasa_denetim(id, kisi_id, ogrenci_id, token_id, gerekce, zaman, onceki_ozet, ozet)       -- yalnızca ekleme
+olcek(id, kod, ad, ogrenci_ekran_adi, yas_grubu, madde_sayisi, maddeler_json, alt_boyutlar_json, ters_maddeler_json, kesmeler_json NULL, kaynak, izin_durumu)
 olcek_uygulama(id, ogrenci_id, olcek_id, atayan_id, durum, yanitlar_sifreli, madde_sureleri_json,
                alt_puanlar_json, kalite_durumu, zaman)
 hedef(id, ogrenci_id, metin, durum[aktif|tamam], olusturma)
 gorusme_istegi(id, ogrenci_id, not_sifreli NULL, zaman, durum[bekliyor|goruldu|planlandi|kapandi])
 veli_talebi(id, ogrenci_id, durum[onay_bekliyor|onaylandi|reddedildi], girdi_json, taslak, uretici,
             onaylanan_metin NULL, onaylayan_id NULL, zaman)
-veli_yaniti(id, talep_id, yanit_kodu, zaman)
+veli_yaniti(id, talep_id, veli_id, yanit_kodu, zaman)
 okul_verisi(id, ogrenci_id, hafta, devamsizlik_gun, not_ortalamasi NULL)     -- isteğe bağlı (M11 okul verisi alt sinyali)
 denetim_log(id, kisi_id, eylem, hedef, zaman, onceki_ozet, ozet)            -- görüntüleme, onay, kasa, rıza
 ```
@@ -294,7 +294,7 @@ Her bileşen bir Python `Protocol` arayüzü uygular; `*_ADAPTOR=gercek|mock` il
 
 ## 10. Çalıştırma
 - `scripts/kurulum.ps1`: Python **3.13** sanal ortamı (sürüm açıkça seçilir; `py` başka sürümü açabilir), `requirements.txt` (çekirdek) ve isteğe bağlı `requirements-ai.txt` (GPU; PyTorch CUDA 12.8 dizininden), Node bağımlılıkları, `.env` yoksa `.env.example`'dan kopya ve anahtar üretimi uyarısı, veritabanı + seed.
-- `scripts/baslat.ps1`: API (127.0.0.1:8000), işçi ve Next.js (:3000) birlikte; `-Demo` bayrağı bütün adaptörleri mock ve LLM'i şablon yapar.
+- `scripts/baslat.ps1`: API (127.0.0.1:8000), işçi ve Next.js (:3000) birlikte; `-Demo` bayrağı bütün adaptörleri mock ve LLM'i şablon yapar. `kurulum.ps1 -Demo` demo hesaplarını yükler; bayrak veya `DEMO_MODE=true` yoksa seed atlanır.
 - **Seed:** 2 rehber (biri yedek), 8 öğrenci (farklı yaş grupları, biri başka rehbere atanmış = kilitli örneği), 4 veli, rızalar, örnek kalibrasyon ve görüşme kayıtları (sentetik), RDÖ yer tutucu maddeleri. Demo kullanıcı adları ve parolaları yalnızca seed çıktısında ve `scripts/` içindeki demo notunda; gerçek ortamda kullanılmaz.
 - **Demo modu:** `DEMO_MODE=true` → mock adaptörler + şablon; internet ve GPU gerekmez.
 
