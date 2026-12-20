@@ -131,19 +131,28 @@ def tanidik_cihaz(istek: Request) -> dict | None:
     return _coz(_CIHAZ, istek.cookies.get(CIHAZ_CEREZI), "jti")
 
 
-def ortak_siniri_uygula(istek: Request) -> None:
-    """Yeni cihazlardan gelen girişleri sayar. Daha önce giriş yapılmış cihazlar,
-    başkasının doldurduğu ortak sınıra takılmaz."""
-    if tanidik_cihaz(istek) is None and not _denemeler.hit(YENI_CIHAZ_SINIRI, "yeni-cihaz"):
+def _kullanici_bul(vt: Session, kullanici_adi: str) -> Kullanici | None:
+    return vt.exec(select(Kullanici).where(Kullanici.kullanici_adi == kullanici_adi.strip().lower())).first()
+
+
+def _cihazin_sahibi(cihaz: dict | None, kullanici: Kullanici | None) -> bool:
+    return bool(cihaz and kullanici and cihaz["sub"] == str(kullanici.id))
+
+
+def ortak_siniri_uygula(istek: Request, vt: Session, kullanici_adi: str) -> None:
+    """Yeni cihazlardan gelen girişleri sayar. Cihaz yalnızca daha önce girdiği hesap için muaftır;
+    yoksa tek geçerli çerezle bütün hesaplara sınırsız deneme yapılabilirdi."""
+    bilinen = _cihazin_sahibi(tanidik_cihaz(istek), _kullanici_bul(vt, kullanici_adi))
+    if not bilinen and not _denemeler.hit(YENI_CIHAZ_SINIRI, "yeni-cihaz"):
         raise ApiHatasi(HataKodu.COK_FAZLA_DENEME)
 
 
 def giris_yap(istek: Request, yanit: Response, vt: Session, kullanici_adi: str, parola: str) -> tuple[Kullanici, int]:
     """Başarısızlığın nedeni (yok, yanlış, pasif, kilitli) yanıttan anlaşılmaz."""
     kullanici_adi = kullanici_adi.strip().lower()
-    kullanici = vt.exec(select(Kullanici).where(Kullanici.kullanici_adi == kullanici_adi)).first()
+    kullanici = _kullanici_bul(vt, kullanici_adi)
     cihaz = tanidik_cihaz(istek)
-    bilinen = bool(cihaz and kullanici and cihaz["sub"] == str(kullanici.id))
+    bilinen = _cihazin_sahibi(cihaz, kullanici)
     # Kullanıcının daha önce girdiği cihazın sayacı ayrıdır: başkasının hatalı
     # denemeleri hesabı yalnızca yeni cihazlara kapatır.
     sayac = (_CIHAZ, cihaz["jti"]) if bilinen else ("hesap", kullanici_adi)

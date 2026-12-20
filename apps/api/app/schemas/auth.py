@@ -15,5 +15,7 @@ class GirisIstegi(BaseModel):
 class BenYaniti(BaseModel):
     ad: str
     rol: Rol
+    # True ise analiz sonuçları sentetiktir; ekran bunu sürekli gösterir.
+    demo_modu: bool
     # Etkin kullanımda uzar; ekran bu zamandan önce uyarabilir.
     oturum_bitis: datetime

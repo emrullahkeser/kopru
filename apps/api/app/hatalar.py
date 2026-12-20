@@ -19,6 +19,14 @@ class HataKodu(StrEnum):
     YONTEM_DESTEKLENMIYOR = "yontem_desteklenmiyor"
     OGRENCI_USTLENILMIS = "ogrenci_ustlenilmis"
     ACIL_VAKA_ACIK = "acil_vaka_acik"
+    ACIL_VAKA_VELI = "acil_vaka_veli"
+    RIZA_YOK = "riza_yok"
+    VELI_IZNI_YOK = "veli_izni_yok"
+    TALEP_KAPANDI = "talep_kapandi"
+    SES_OKUNAMADI = "ses_okunamadi"
+    DEMO_SESI_DEGIL = "demo_sesi_degil"
+    UYGUNSUZ_IFADE = "uygunsuz_ifade"
+    MODEL_HAZIR_DEGIL = "model_hazir_degil"
     ISTEK_COK_BUYUK = "istek_cok_buyuk"
     GECERSIZ_ISTEK = "gecersiz_istek"
     COK_FAZLA_DENEME = "cok_fazla_deneme"
@@ -37,6 +45,24 @@ _TANIMLAR: dict[HataKodu, tuple[int, str]] = {
     HataKodu.YONTEM_DESTEKLENMIYOR: (405, "Bu işlem desteklenmiyor."),
     HataKodu.OGRENCI_USTLENILMIS: (409, "Bu öğrencinin bir rehber öğretmeni var. Listeyi yenileyin."),
     HataKodu.ACIL_VAKA_ACIK: (409, "Öğrencinin açık bir acil vakası var. Vaka kapanmadan öğrenciyi bırakamazsınız."),
+    HataKodu.ACIL_VAKA_VELI: (
+        409,
+        "Öğrencinin açık bir acil vakası var. Bu ekrandan veliye mesaj hazırlanmaz ve gönderilmez; "
+        "önce okulunuzun koruma sürecine danışın.",
+    ),
+    HataKodu.RIZA_YOK: (403, "Ses kaydı için gereken izinler tamamlanmamış. Kayıt yüklenmedi."),
+    HataKodu.VELI_IZNI_YOK: (409, "Bu öğrencinin velisine mesaj gönderilemez: bağlı veli yok veya öğrenci 18 yaşından büyük."),
+    HataKodu.TALEP_KAPANDI: (409, "Bu mesaj daha önce sonuçlandırılmış. Listeyi yenileyin."),
+    HataKodu.SES_OKUNAMADI: (422, "Ses dosyası okunamadı. WAV, MP3 veya M4A biçiminde bir kayıt seçin."),
+    HataKodu.DEMO_SESI_DEGIL: (
+        422,
+        "Demo modu yalnızca hazır demo seslerini tanır. Gerçek kayıt için yapay zekâ modellerini açın.",
+    ),
+    HataKodu.UYGUNSUZ_IFADE: (
+        422,
+        "Metinde veliye gönderilmemesi gereken bir ifade var (teşhis, suçlama veya risk dili). Düzenleyip yeniden deneyin.",
+    ),
+    HataKodu.MODEL_HAZIR_DEGIL: (503, "Yapay zekâ modelleri yüklenemedi. Sistem kurulumunu denetleyin."),
     HataKodu.ISTEK_COK_BUYUK: (413, "Gönderilen veri çok büyük."),
     HataKodu.GECERSIZ_ISTEK: (422, "Gönderilen bilgiler eksik veya geçersiz."),
     HataKodu.COK_FAZLA_DENEME: (429, "Çok fazla deneme yapıldı. Bir süre sonra yeniden deneyin."),

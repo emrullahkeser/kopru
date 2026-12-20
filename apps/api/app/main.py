@@ -10,11 +10,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import AyarHatasi, ayarlar
 from app.db import motor, tablolari_olustur
 from app.hatalar import BuyukGovdeYaniti, HataKodu, belge, hatalari_bagla
-from app.routers import auth, rehber_ogrenciler, sistem
+from app.routers import auth, ogrenci, rehber_acil, rehber_gorusmeler, rehber_ogrenciler, sistem, veli_mesajlari
 from app.yetki import kapi, rotalari_denetle
 
-ROUTERLAR = (auth.router, rehber_ogrenciler.router, sistem.router)
-# Router başına uygulanır; ses yükleme router'ı kendi sınırıyla (SES_MAKS_MB) bağlanacak.
+ROUTERLAR = (
+    auth.router,
+    rehber_ogrenciler.router,
+    rehber_acil.router,
+    rehber_gorusmeler.router,
+    veli_mesajlari.rehber_router,
+    veli_mesajlari.veli_router,
+    ogrenci.router,
+    sistem.router,
+)
+# Router başına uygulanır; ses yükleyen router'ın sınırı SES_MAKS_MB'dir.
 GOVDE_SINIRI = 1024 * 1024
 
 
@@ -49,7 +58,9 @@ def uygulama_olustur() -> FastAPI:
     hatalari_bagla(uygulama)
     for router in ROUTERLAR:
         rotalari_denetle(router)
-        uygulama.include_router(router, max_body_size=GOVDE_SINIRI)
+        # Çok parçalı gövdenin kendi payı için 1 MB eklenir.
+        sinir = (ayar.ses_maks_mb + 1) * GOVDE_SINIRI if router is rehber_gorusmeler.router else GOVDE_SINIRI
+        uygulama.include_router(router, max_body_size=sinir)
     return uygulama
 
 

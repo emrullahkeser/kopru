@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Request, Response
 
+from app.config import ayarlar
 from app.guvenlik import alan_coz
 from app.hatalar import HataKodu, belge
 from app.models import Kullanici
@@ -14,6 +15,7 @@ def _ben(kullanici: Kullanici, bitis: int) -> BenYaniti:
     return BenYaniti(
         ad=alan_coz(kullanici.gorunen_ad_sifreli, "kullanici.gorunen_ad"),
         rol=kullanici.rol,
+        demo_modu=ayarlar().demo_mode,
         oturum_bitis=auth.zamana_cevir(bitis),
     )
 
@@ -23,7 +25,7 @@ def _ben(kullanici: Kullanici, bitis: int) -> BenYaniti:
     responses=belge(HataKodu.GIRIS_BASARISIZ, HataKodu.KAYNAK_REDDEDILDI, HataKodu.COK_FAZLA_DENEME),
 )
 def giris(request: Request, response: Response, girdi: GirisIstegi, vt: Vt) -> BenYaniti:
-    auth.ortak_siniri_uygula(request)
+    auth.ortak_siniri_uygula(request, vt, girdi.kullanici_adi)
     kullanici, bitis = auth.giris_yap(request, response, vt, girdi.kullanici_adi, girdi.parola.get_secret_value())
     return _ben(kullanici, bitis)
 

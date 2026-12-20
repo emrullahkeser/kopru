@@ -34,6 +34,8 @@ class GommeSonucu:
 
 
 class Gomme(Adaptor, Protocol):
+    konu_esigi: float  # konu eşleşmesi sayılan en düşük kosinüs; modele özgüdür
+
     def kodla(self, metinler: Sequence[str], tur: Literal["metin", "sorgu"] = "metin") -> GommeSonucu:
         """`sorgu`: konu prototipleri; `metin`: görüşme bölümleri. Boş listede (0, boyut) döner."""
         ...
@@ -46,6 +48,7 @@ def metin_guveni(metin: str) -> float:
 
 class MockGomme(MockTemeli):
     bilesen = "gomme"
+    konu_esigi = 0.5
 
     def kodla(self, metinler: Sequence[str], tur: Literal["metin", "sorgu"] = "metin") -> GommeSonucu:
         vektorler = np.zeros((len(metinler), len(KONU_SOZLUGU) + _KARMA_BOYUTU), dtype=np.float32)

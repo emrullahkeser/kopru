@@ -1,0 +1,23 @@
+{%- set govde = {
+  "okula_uyum": {
+    "gorusmeye_davet": ad ~ " için okulda kendini daha rahat hissedeceği bir düzen kurmak istiyoruz. Siz onu en iyi tanıyanlardansınız. Birlikte küçük bir plan yapmak için sizi kısa bir görüşmeye davet ediyorum.",
+    "evde_konusma": ad ~ " için okul günlerini kolaylaştıracak küçük adımlar üzerinde çalışıyoruz. Bu hafta uygun bir akşam, gününün nasıl geçtiğini sorup yalnızca dinlemeniz iyi bir başlangıç olur.",
+    "okul_etkinligi": ad ~ " için okulda kendini rahat hissedeceği yeni ortamlar açmak istiyoruz. Okuldaki etkinliklerden hangisinin ilgisini çekebileceğini birlikte konuşup seçimi ona bırakabilirsiniz.",
+  },
+  "akran_iliskileri": {
+    "gorusmeye_davet": ad ~ " için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Sizin gözlemleriniz bize yol gösterir. Birlikte konuşmak için sizi kısa bir görüşmeye davet ediyorum.",
+    "evde_konusma": ad ~ " için okulda arkadaşlıklarını destekleyecek adımlar planlıyoruz. Bu hafta birlikte vakit geçirirken neler yapmaktan hoşlandığını sorabilirsiniz. Öğüt vermeden dinlemeniz yeterli.",
+    "okul_etkinligi": ad ~ " için yaşıtlarıyla ortak ilgi alanlarında buluşabileceği ortamlar arıyoruz. Katılmak isteyebileceği bir okul etkinliğini birlikte seçmeniz güzel bir adım olur.",
+  },
+  "ders_motivasyonu": {
+    "gorusmeye_davet": ad ~ " için derslere ilgisini destekleyecek bir çalışma düzeni planlıyoruz. Ona nasıl bir çalışma düzeninin iyi geldiğini sizden dinlemek bize yardımcı olur. Bunun için sizi kısa bir görüşmeye davet ediyorum.",
+    "evde_konusma": ad ~ " için derslere ilgisini destekleyecek küçük hedefler belirliyoruz. Bu hafta hangi konuyu öğrenmekten keyif aldığını sorabilir, gösterdiği çabayı fark ettiğinizi söyleyebilirsiniz.",
+    "okul_etkinligi": ad ~ " için öğrendiklerini kullanabileceği etkinlikler arıyoruz. Okuldaki kulüp ve etkinliklerden ilgisini çekeni birlikte konuşup seçimi ona bırakabilirsiniz.",
+  },
+} -%}
+Merhaba,
+
+{{ govde[destek_turu][onerilen_adim] }}{% if onerilen_adim == "gorusmeye_davet" %} Okulda veya telefonla, size nasıl uygunsa öyle görüşebiliriz.{% endif %}
+
+
+İlginiz için teşekkür ederim.

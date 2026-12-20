@@ -18,7 +18,7 @@ from sqlmodel import Session, select
 from app.config import ayarlar
 from app.db import oturum_al
 from app.hatalar import ApiHatasi, HataKodu
-from app.models import Kullanici, Ogrenci, Rol, VeliOgrenci
+from app.models import AcilUyari, Gorusme, Kullanici, Ogrenci, Rol, VeliOgrenci, VeliTalebi
 from app.services import auth
 
 ACIK_UCLAR = {("POST", "/auth/giris"), ("POST", "/auth/cikis"), ("GET", "/sistem/saglik")}
@@ -101,6 +101,32 @@ def _cocuk(ogrenci_id: KayitNo, kullanici: Girisli, vt: Vt) -> Ogrenci:
     return cocugu_bul(vt, kullanici, ogrenci_id)
 
 
+def _atanmis_gorusme(gorusme_id: KayitNo, kullanici: Girisli, vt: Vt) -> Gorusme:
+    gorusme = vt.get(Gorusme, gorusme_id)
+    if gorusme is None:
+        raise ApiHatasi(HataKodu.BULUNAMADI)
+    atanmis_ogrenciyi_bul(vt, kullanici, gorusme.ogrenci_id)
+    return gorusme
+
+
+def _atanmis_talep(talep_id: KayitNo, kullanici: Girisli, vt: Vt) -> VeliTalebi:
+    talep = vt.get(VeliTalebi, talep_id)
+    if talep is None:
+        raise ApiHatasi(HataKodu.BULUNAMADI)
+    atanmis_ogrenciyi_bul(vt, kullanici, talep.ogrenci_id)
+    return talep
+
+
+def _gorunen_uyari(uyari_id: KayitNo, kullanici: Girisli, vt: Vt) -> AcilUyari:
+    # Döngüsel içe aktarma olmasın diye burada.
+    from app.services.acil import vaka
+
+    uyari = vt.get(AcilUyari, uyari_id)
+    if uyari is None or vaka.gorunum(vt.get(Ogrenci, uyari.ogrenci_id), uyari, kullanici.id) is None:
+        raise ApiHatasi(HataKodu.BULUNAMADI)
+    return uyari
+
+
 def _kendi_kaydi(kullanici: Girisli, vt: Vt) -> Ogrenci:
     ogrenci = vt.exec(select(Ogrenci).where(Ogrenci.kullanici_id == kullanici.id)).first()
     if kullanici.rol is not Rol.OGRENCI or ogrenci is None:
@@ -110,10 +136,13 @@ def _kendi_kaydi(kullanici: Girisli, vt: Vt) -> Ogrenci:
 
 AtanmisOgrenci = Annotated[Ogrenci, Depends(_atanmis_ogrenci)]
 Cocugum = Annotated[Ogrenci, Depends(_cocuk)]
+AtanmisGorusme = Annotated[Gorusme, Depends(_atanmis_gorusme)]
+AtanmisTalep = Annotated[VeliTalebi, Depends(_atanmis_talep)]
+GorunenUyari = Annotated[AcilUyari, Depends(_gorunen_uyari)]
 KendiKaydim = Annotated[Ogrenci, Depends(_kendi_kaydi)]
 
 # Yeni sahiplik bağımlılıkları (görüşme, vaka, veli talebi...) buraya eklenir.
-SAHIPLIK = {_atanmis_ogrenci, _cocuk, _kendi_kaydi}
+SAHIPLIK = {_atanmis_ogrenci, _cocuk, _kendi_kaydi, _atanmis_gorusme, _atanmis_talep, _gorunen_uyari}
 
 
 def _sahiplik_var(bagimlilik: Dependant) -> bool:

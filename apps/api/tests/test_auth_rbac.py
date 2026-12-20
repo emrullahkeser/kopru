@@ -99,7 +99,7 @@ def test_dogru_parola_ile_giris(yeni_istemci):
     yanit = giris(yeni_istemci(), "rehber1")
     assert yanit.status_code == 200
     govde = yanit.json()
-    assert set(govde) == {"ad", "rol", "oturum_bitis"}
+    assert set(govde) == {"ad", "rol", "oturum_bitis", "demo_modu"}
     assert govde["rol"] == "rehber" and govde["ad"] == REHBERLER["rehber1"]
 
 
