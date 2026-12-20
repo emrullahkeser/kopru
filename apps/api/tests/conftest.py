@@ -105,6 +105,12 @@ def _ortam_kur(mp: pytest.MonkeyPatch, klasor: Path) -> None:
         mp.setenv(ad, deger)
 
 
+def _deneme_sayaclarini_sifirla() -> None:
+    from app.services import auth
+
+    auth._denemeler.storage.reset()
+
+
 def _sifirla() -> None:
     if db.motor.cache_info().currsize:
         db.motor().dispose()
@@ -118,7 +124,10 @@ def ortam(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[pytest.Mo
     ihlaller.clear()
     _sifirla()
     _ortam_kur(monkeypatch, tmp_path)
-    monkeypatch.chdir(tmp_path)  # çalışma klasöründeki .env dosyasını okuyan kütüphaneler var (slowapi)
+    # Bazı kütüphaneler çalışma klasöründeki .env dosyasını kendiliğinden okur (ör. pydantic-settings
+    # varsayılanı, python-dotenv kullananlar); geçici klasörde böyle dosya yoktur.
+    monkeypatch.chdir(tmp_path)
+    _deneme_sayaclarini_sifirla()  # giriş sınırı sayaçları süreç belleğindedir; testler birbirini etkilemesin
     yield monkeypatch
     _sifirla()
     assert not ihlaller, f"Test yalıtımı ihlali: {ihlaller}"
