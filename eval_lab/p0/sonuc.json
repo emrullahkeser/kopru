@@ -1,0 +1,808 @@
+{
+ "uyari": "Sentetik veri: yerel TTS sesi ve uydurma cümleler. Gerçek konuşma ve çocuk konuşması doğruluğu ÖLÇÜLMEDİ. VRAM değerleri NVML farkıdır ve CUDA bağlamını içerir. İlk yükleme, işletim sistemi dosya önbelleği boşaltılmadan ölçüldü. Ağ denetiminde Python soket denemeleri kaydedilip engellendi.",
+ "ortam": {
+  "tarih": "2026-12-20",
+  "python": "3.13.14",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 621.47, 12227 MiB",
+  "paketler": {
+   "torch": "2.11.0+cu128",
+   "ctranslate2": "4.9.4",
+   "faster-whisper": "1.2.1",
+   "funasr": "1.4.29",
+   "transformers": "5.27.1",
+   "sentence-transformers": "6.3.0",
+   "pyannote.audio": "4.2.0",
+   "silero-vad": "6.3"
+  }
+ },
+ "modeller": {
+  "stt_large_v3": {
+   "depo": "Systran/faster-whisper-large-v3",
+   "revizyon": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "kart_lisansi": "mit",
+   "disk_mb": 3090.8,
+   "depoda_kod_dosyasi": []
+  },
+  "stt_turbo": {
+   "depo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+   "revizyon": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: large-v3 5 dk kayıtta 2 dakika hedefini tutturamazsa veya VRAM'e sığmazsa)"
+  },
+  "duygu_large": {
+   "depo": "emotion2vec/emotion2vec_plus_large",
+   "revizyon": "6c303ba987b86b93193de93e34bb2b077a6bedc4",
+   "kart_lisansi": "other",
+   "disk_mb": 1945.8,
+   "depoda_kod_dosyasi": []
+  },
+  "duygu_base": {
+   "depo": "emotion2vec/emotion2vec_plus_base",
+   "revizyon": "b318240bfe67db81a8c572ecb37ce9c3759b81c9",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: duygu_large VRAM'e sığmazsa)"
+  },
+  "konusmaci_wespeaker": {
+   "depo": "pyannote/wespeaker-voxceleb-resnet34-LM",
+   "revizyon": "837717ddb9ff5507820346191109dc79c958d614",
+   "kart_lisansi": "cc-by-4.0",
+   "disk_mb": 26.6,
+   "depoda_kod_dosyasi": []
+  },
+  "ner_akdeniz_bert": {
+   "depo": "akdeniz27/bert-base-turkish-cased-ner",
+   "revizyon": "99995f7d2be4b3a28c74f0d36ee97f8c04ee0571",
+   "kart_lisansi": "mit",
+   "disk_mb": 440.9,
+   "depoda_kod_dosyasi": []
+  },
+  "ner_akdeniz_xlmr": {
+   "depo": "akdeniz27/xlm-roberta-base-turkish-ner",
+   "revizyon": "d720eb0bc37c1c877a8554c4eab4cc2fe56d60a8",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_saribas_uncased": {
+   "depo": "saribasmetehan/bert-base-turkish-uncased-ner",
+   "revizyon": "1205fa402ed58a34907a6d481543a0e6a57d7d04",
+   "kart_lisansi": "mit",
+   "disk_mb": 441.3,
+   "depoda_kod_dosyasi": []
+  },
+  "ner_yeniguno_cased": {
+   "depo": "yeniguno/bert-ner-turkish-cased",
+   "revizyon": "fd25542fee9bde83b991a4997c8ca22d2706c4a7",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_isakulaksiz_pii": {
+   "depo": "isakulaksiz/turkish-pii-detection",
+   "revizyon": "70d4894a35fafebca351414f72cc6821dc8e7618",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_btniq_kvkk": {
+   "depo": "btniq/kvkk-ner-bert-turkish",
+   "revizyon": "b39d1ab59661caacedeb96c548bc54adf752b4a6",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_openmed_279m": {
+   "depo": "OpenMed/OpenMed-PII-Turkish-mSuperClinical-Large-279M-v1",
+   "revizyon": "6abc655ae45905578b55f96daeb993a113480b12",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "gomme_minilm": {
+   "depo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "revizyon": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "kart_lisansi": "apache-2.0",
+   "disk_mb": 484.8,
+   "depoda_kod_dosyasi": []
+  },
+  "gomme_e5_base": {
+   "depo": "intfloat/multilingual-e5-base",
+   "revizyon": "d128750597153bb5987e10b1c3493a34e5a4502a",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  },
+  "gomme_bge_m3": {
+   "depo": "BAAI/bge-m3",
+   "revizyon": "5617a9f61b028005a4858fdac845db406aefb181",
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  }
+ },
+ "ses": {
+  "tts": "Microsoft Tolga|Microsoft Zira Desktop",
+  "ses_60sn": {
+   "saniye": 60.2,
+   "tumce_grubu": 9
+  },
+  "ses_5dk": {
+   "saniye": 303.9,
+   "tumce_grubu": 43
+  }
+ },
+ "guvenlik": {
+  "stt_large_v3": {
+   "agirlik": {
+    "model.bin": "CTranslate2 ikili (pickle değil)"
+   },
+   "yerelde_kod_dosyasi": []
+  },
+  "duygu_large": {
+   "agirlik": {
+    "model.pt": {
+     "bicim": "pickle",
+     "izin_disi_turler": []
+    }
+   },
+   "yerelde_kod_dosyasi": []
+  },
+  "konusmaci_wespeaker": {
+   "agirlik": {
+    "pytorch_model.bin": {
+     "bicim": "pickle",
+     "izin_disi_turler": [
+      "pyannote.audio.core.task.Problem",
+      "pyannote.audio.core.task.Resolution",
+      "pyannote.audio.core.task.Specifications",
+      "torch.torch_version.TorchVersion"
+     ]
+    }
+   },
+   "yerelde_kod_dosyasi": []
+  },
+  "ner_akdeniz_bert": {
+   "agirlik": {
+    "model.safetensors": "safetensors"
+   },
+   "yerelde_kod_dosyasi": []
+  },
+  "ner_saribas_uncased": {
+   "agirlik": {
+    "model.safetensors": "safetensors"
+   },
+   "yerelde_kod_dosyasi": []
+  },
+  "gomme_minilm": {
+   "agirlik": {
+    "model.safetensors": "safetensors"
+   },
+   "yerelde_kod_dosyasi": []
+  }
+ },
+ "ner": {
+  "cumle": 32,
+  "kapsam": "Uydurma, elle yazılmış cümleler; küçük örneklem; seçim aynı küme üzerinde yapıldı.",
+  "modeller": {
+   "ner_akdeniz_bert": {
+    "yazili": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 20,
+      "maskelenen": 20
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 8,
+      "maskelenen": 8
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 3,
+      "maskelenen": 3
+     },
+     "yanlis_alarm": 0,
+     "yanlis_alarm_kelimeler": [],
+     "kacan": []
+    },
+    "dokum": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 16,
+      "maskelenen": 16
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 2,
+      "maskelenen": 2
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 0,
+      "maskelenen": 0
+     },
+     "yanlis_alarm": 0,
+     "yanlis_alarm_kelimeler": [],
+     "kacan": [
+      "ahmet",
+      "keçiören",
+      "yıldıztepe ortaokulu",
+      "çınarlı anadolu lisesi",
+      "izmir",
+      "umut",
+      "barış",
+      "almanya",
+      "bağlıca",
+      "melisa",
+      "eskişehir",
+      "gökkuşağı dershanesi",
+      "mamak"
+     ]
+    },
+    "dokum_buyuk_bas": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 18,
+      "maskelenen": 18
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 4,
+      "maskelenen": 4
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 1,
+      "maskelenen": 1
+     },
+     "yanlis_alarm": 0,
+     "yanlis_alarm_kelimeler": [],
+     "kacan": [
+      "Keçiören",
+      "Yıldıztepe Ortaokulu",
+      "Umut",
+      "Almanya",
+      "Bağlıca",
+      "Melisa",
+      "Gökkuşağı Dershanesi",
+      "Mamak"
+     ]
+    },
+    "dokum_birlesim": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 18,
+      "maskelenen": 18
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 4,
+      "maskelenen": 4
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 1,
+      "maskelenen": 1
+     },
+     "yanlis_alarm": 0,
+     "yanlis_alarm_kelimeler": [],
+     "kacan": [
+      "keçiören",
+      "yıldıztepe ortaokulu",
+      "umut",
+      "almanya",
+      "bağlıca",
+      "melisa",
+      "gökkuşağı dershanesi",
+      "mamak"
+     ]
+    },
+    "etiketler": [
+     "LOC",
+     "O",
+     "ORG",
+     "PER"
+    ]
+   },
+   "ner_akdeniz_xlmr": {
+    "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+   },
+   "ner_saribas_uncased": {
+    "yazili": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 20,
+      "maskelenen": 20
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 8,
+      "maskelenen": 8
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 3,
+      "maskelenen": 3
+     },
+     "yanlis_alarm": 11,
+     "yanlis_alarm_kelimeler": [
+      "a",
+      "nda",
+      "ne",
+      "Hanım",
+      "abi",
+      "e",
+      "teyze",
+      "Bey",
+      "e",
+      "ne",
+      "ta"
+     ],
+     "kacan": []
+    },
+    "dokum": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 19,
+      "maskelenen": 19
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 7,
+      "maskelenen": 7
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 3,
+      "maskelenen": 3
+     },
+     "yanlis_alarm": 4,
+     "yanlis_alarm_kelimeler": [
+      "hanım",
+      "abi",
+      "teyze",
+      "bey"
+     ],
+     "kacan": [
+      "barış",
+      "bağlıca"
+     ]
+    },
+    "dokum_buyuk_bas": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 19,
+      "maskelenen": 19
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 7,
+      "maskelenen": 7
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 3,
+      "maskelenen": 3
+     },
+     "yanlis_alarm": 4,
+     "yanlis_alarm_kelimeler": [
+      "Hanım",
+      "Abi",
+      "Teyze",
+      "Bey"
+     ],
+     "kacan": [
+      "Barış",
+      "Bağlıca"
+     ]
+    },
+    "dokum_birlesim": {
+     "PER": {
+      "toplam": 20,
+      "tur_dogru": 19,
+      "maskelenen": 19
+     },
+     "LOC": {
+      "toplam": 8,
+      "tur_dogru": 7,
+      "maskelenen": 7
+     },
+     "ORG": {
+      "toplam": 3,
+      "tur_dogru": 3,
+      "maskelenen": 3
+     },
+     "yanlis_alarm": 4,
+     "yanlis_alarm_kelimeler": [
+      "hanım",
+      "abi",
+      "teyze",
+      "bey"
+     ],
+     "kacan": [
+      "barış",
+      "bağlıca"
+     ]
+    },
+    "etiketler": [
+     "CARDINAL",
+     "DATE",
+     "EVENT",
+     "FAC",
+     "GPE",
+     "LANGUAGE",
+     "LAW",
+     "LOC",
+     "MONEY",
+     "NORP",
+     "O",
+     "ORDINAL",
+     "ORG",
+     "PERCENT",
+     "PERSON",
+     "PRODUCT",
+     "QUANTITY",
+     "TIME",
+     "TITLE",
+     "WORK_OF_ART"
+    ]
+   },
+   "ner_yeniguno_cased": {
+    "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+   },
+   "ner_isakulaksiz_pii": {
+    "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+   },
+   "ner_btniq_kvkk": {
+    "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+   },
+   "ner_openmed_279m": {
+    "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+   }
+  }
+ },
+ "gomme": {
+  "gomme_minilm": {
+   "boyut": 384,
+   "dogru": 20,
+   "toplam": 24,
+   "ortanca_marj": 0.174,
+   "konulu_benzerlik_ortanca": 0.601,
+   "notr_benzerlik_ortanca": 0.295,
+   "konulu_notr_auc": 0.979,
+   "hatalar": [
+    "kardeşime daha çok ilgi gösteriyorlar -> okul_disi_cevre (beklenen aile)",
+    "beni gruptan çıkardılar -> guvenlik (beklenen akranlar_dislanma)",
+    "çıkışta seni bekleyeceğiz dediler -> okul_disi_cevre (beklenen guvenlik)",
+    "üniversiteyi kazanamazsam hayatım biter gibi geliyor -> okul_uyumu (beklenen gelecek_kaygisi)"
+   ]
+  },
+  "gomme_e5_base": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  },
+  "gomme_bge_m3": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  }
+ },
+ "konusmaci": {
+  "parca": 24,
+  "ayni_ses_kosinus_min": 0.531,
+  "ayni_ses_kosinus_ortanca": 0.786,
+  "farkli_ses_kosinus_maks": 0.381,
+  "farkli_ses_kosinus_ortanca": 0.244,
+  "iki_kume_dogruluk": 1.0,
+  "kapsam": "İki yerel TTS sesi (biri İngilizce ses); yalnızca duman testi."
+ },
+ "tek": {
+  "vad": {
+   "ithal_sn": 0.01,
+   "yukleme_ilk_sn": 0.05,
+   "yukleme_ikinci_sn": 0.03,
+   "vram_yuklu_mib": 0,
+   "vram_tepe_mib": 0,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.363,
+   "tekrarlar": [
+    0.363,
+    0.354,
+    0.368
+   ],
+   "tur_sapmalari": [
+    0.038
+   ]
+  },
+  "stt_large_v3": {
+   "ithal_sn": 2.1,
+   "yukleme_ilk_sn": 6.25,
+   "yukleme_ikinci_sn": 5.07,
+   "vram_yuklu_mib": 1641,
+   "vram_tepe_mib": 2133,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 3.815,
+   "tekrarlar": [
+    3.803,
+    3.815,
+    3.859
+   ],
+   "tur_sapmalari": [
+    0.015
+   ],
+   "wer_60sn": {
+    "kelime": 114,
+    "hata": 4,
+    "wer": 0.0351
+   },
+   "wer_5dk": {
+    "kelime": 535,
+    "hata": 5,
+    "wer": 0.0093
+   },
+   "sure_5dk_sn": 18.3,
+   "stt_guven_min": 0.816,
+   "dokum_ornegi": " Hoş geldin, bugün seninle biraz sohbet etmek istiyorum.  Dün okuldan sonra neler yaptın?  Dün eve gittim, biraz dinlendim, sonra kardeşimle parkta top oynadık.  Akşam da annem mercimek çorbası yapmıştı.  En sevdiğin yemek hangisi, evde en çok neyi pişiriyorsunuz?  Ben en çok mantıyı severim ama yapması uzun sürdüğü için ancak hafta sonları yiyebiliyoruz.  Peki bu dönem derslerin nasıl gidiyor?  Z"
+  },
+  "stt_turbo": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: large-v3 5 dk kayıtta 2 dakika hedefini tutturamazsa veya VRAM'e sığmazsa)"
+  },
+  "duygu_large": {
+   "ithal_sn": 9.5,
+   "yukleme_ilk_sn": 5.05,
+   "yukleme_ikinci_sn": 1.24,
+   "vram_yuklu_mib": 765,
+   "vram_tepe_mib": 995,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.24,
+   "tekrarlar": [
+    0.24,
+    0.24,
+    0.251
+   ],
+   "tur_sapmalari": [
+    0.046
+   ],
+   "torch_load_weights_only": [
+    "verilmedi (torch varsayılanı True)"
+   ],
+   "siniflar": [
+    "生气/angry",
+    "厌恶/disgusted",
+    "恐惧/fearful",
+    "开心/happy",
+    "中立/neutral",
+    "其他/other",
+    "难过/sad",
+    "吃惊/surprised",
+    "<unk>"
+   ],
+   "bolum": 21,
+   "ornek": {
+    "生气/angry": 0.091,
+    "厌恶/disgusted": 0.005,
+    "恐惧/fearful": 0.006,
+    "开心/happy": 0.096,
+    "中立/neutral": 0.758,
+    "其他/other": 0.0,
+    "难过/sad": 0.002,
+    "吃惊/surprised": 0.042,
+    "<unk>": 0.0
+   }
+  },
+  "duygu_base": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: duygu_large VRAM'e sığmazsa)"
+  },
+  "konusmaci_wespeaker": {
+   "ithal_sn": 3.11,
+   "yukleme_ilk_sn": 0.87,
+   "yukleme_ikinci_sn": 0.04,
+   "vram_yuklu_mib": 167,
+   "vram_tepe_mib": 269,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.082,
+   "tekrarlar": [
+    0.082,
+    0.082,
+    0.081
+   ],
+   "tur_sapmalari": [
+    0.018
+   ],
+   "torch_load_weights_only": [
+    true
+   ],
+   "boyut": 256
+  },
+  "ner_akdeniz_bert": {
+   "ithal_sn": 0.5,
+   "yukleme_ilk_sn": 2.64,
+   "yukleme_ikinci_sn": 0.37,
+   "vram_yuklu_mib": 593,
+   "vram_tepe_mib": 665,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.009,
+   "tekrarlar": [
+    0.009,
+    0.009,
+    0.008
+   ],
+   "tur_sapmalari": [
+    0.06
+   ]
+  },
+  "ner_akdeniz_xlmr": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_saribas_uncased": {
+   "ithal_sn": 0.48,
+   "yukleme_ilk_sn": 2.63,
+   "yukleme_ikinci_sn": 0.36,
+   "vram_yuklu_mib": 593,
+   "vram_tepe_mib": 665,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.009,
+   "tekrarlar": [
+    0.01,
+    0.009,
+    0.009
+   ],
+   "tur_sapmalari": [
+    0.137
+   ]
+  },
+  "ner_yeniguno_cased": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_isakulaksiz_pii": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_btniq_kvkk": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "ner_openmed_279m": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: ilk iki NER adayı küçük harfli dökümde yetersiz kalırsa)"
+  },
+  "gomme_minilm": {
+   "ithal_sn": 2.42,
+   "yukleme_ilk_sn": 1.78,
+   "yukleme_ikinci_sn": 0.87,
+   "vram_yuklu_mib": 599,
+   "vram_tepe_mib": 669,
+   "vram_taban_mib": 283,
+   "sn_dakika_ses": 0.008,
+   "tekrarlar": [
+    0.008,
+    0.008,
+    0.007
+   ],
+   "tur_sapmalari": [
+    0.162,
+    0.064
+   ]
+  },
+  "gomme_e5_base": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  },
+  "gomme_bge_m3": {
+   "durum": "ölçülmedi, ertelendi (indirme koşulu: MiniLM 8 konuyu ayırt edemezse)"
+  }
+ },
+ "birlikte": {
+  "secim": {
+   "stt": "stt_large_v3",
+   "duygu": "duygu_large",
+   "konusmaci": "konusmaci_wespeaker",
+   "ner": "ner_akdeniz_bert",
+   "gomme": "gomme_minilm"
+  },
+  "ses_saniye": 303.9,
+  "gpu_toplam_mib": 12227,
+  "kumulatif_vram_mib": {
+   "stt_large_v3": 1641,
+   "duygu_large": 2269,
+   "konusmaci_wespeaker": 2299,
+   "ner_akdeniz_bert": 2753,
+   "gomme_minilm": 3213
+  },
+  "vram_yuklu_mib": 3213,
+  "vram_tepe_mib": 3831,
+  "sigiyor": true,
+  "nvidia_smi_sonda": "3416 MiB, 12227 MiB",
+  "yukleme_hepsi_sn": 14.9,
+  "ilk_calisma": {
+   "vad": 1.84,
+   "stt": 19.4,
+   "duygu": 1.89,
+   "ner": 0.23,
+   "cekirdek_toplam": 23.37,
+   "ek_konusmaci": 1.25,
+   "ek_gomme": 0.46
+  },
+  "ortanca_calisma": {
+   "vad": 1.85,
+   "stt": 18.2,
+   "duygu": 1.21,
+   "ner": 0.05,
+   "cekirdek_toplam": 21.31,
+   "ek_konusmaci": 0.43,
+   "ek_gomme": 0.04
+  },
+  "tekrarlar_cekirdek_sn": [
+   21.26,
+   21.31,
+   21.43
+  ],
+  "tur_sapmalari": [
+   0.008
+  ],
+  "soguk_baslangic_toplam_sn": 38.2,
+  "wer_5dk": {
+   "kelime": 535,
+   "hata": 6,
+   "wer": 0.0112
+  },
+  "cikti": {
+   "vad_bolum": 109,
+   "duygu_bolum": 107,
+   "ner": [
+    "Elif",
+    "Kerem"
+   ]
+  }
+ },
+ "ag": {
+  "korumali": {
+   "degiskenler": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "PYANNOTE_METRICS_ENABLED": "false"
+   },
+   "asamalar": {
+    "vad_yukle": "tamam",
+    "stt_yukle": "tamam",
+    "duygu_yukle": "tamam",
+    "konusmaci_yukle": "tamam",
+    "ner_yukle": "tamam",
+    "gomme_yukle": "tamam",
+    "pyannote_telemetri_acik": false,
+    "pyannote_telemetri": "tamam",
+    "hat": "tamam"
+   },
+   "python_dis_deneme": 0,
+   "denemeler": {},
+   "surec_tcp_dis_baglanti": [],
+   "surec_tcp_okuma_sayisi": 1682
+  },
+  "yalniz_degisken": {
+   "degiskenler": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "PYANNOTE_METRICS_ENABLED": "false"
+   },
+   "asamalar": {
+    "vad_yukle": "tamam",
+    "stt_yukle": "tamam",
+    "duygu_yukle": "tamam",
+    "konusmaci_yukle": "tamam",
+    "ner_yukle": "tamam",
+    "gomme_yukle": "tamam",
+    "pyannote_telemetri_acik": false,
+    "pyannote_telemetri": "tamam",
+    "hat": "tamam"
+   },
+   "python_dis_deneme": 1,
+   "denemeler": {
+    "duygu_yukle | socket.getaddrinfo | pypi.org | funasr > requests > urllib3": 1
+   },
+   "surec_tcp_dis_baglanti": [],
+   "surec_tcp_okuma_sayisi": 1662
+  },
+  "varsayilan": {
+   "degiskenler": {
+    "HF_HUB_OFFLINE": null,
+    "HF_HUB_DISABLE_TELEMETRY": null,
+    "PYANNOTE_METRICS_ENABLED": "true"
+   },
+   "asamalar": {
+    "vad_yukle": "tamam",
+    "stt_yukle": "tamam",
+    "duygu_yukle": "tamam",
+    "konusmaci_yukle": "tamam",
+    "ner_yukle": "tamam",
+    "gomme_yukle": "tamam",
+    "pyannote_telemetri_acik": true,
+    "pyannote_telemetri": "tamam",
+    "hat": "tamam"
+   },
+   "python_dis_deneme": 7,
+   "denemeler": {
+    "duygu_yukle | socket.getaddrinfo | pypi.org | funasr > requests > urllib3": 1,
+    "pyannote_telemetri | socket.getaddrinfo | otel.pyannote.ai | opentelemetry > requests > urllib3": 6
+   },
+   "surec_tcp_dis_baglanti": [],
+   "surec_tcp_okuma_sayisi": 1793
+  }
+ }
+}
